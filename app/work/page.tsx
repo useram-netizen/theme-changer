@@ -21,11 +21,11 @@ export default async function WorkPage() {
   );
 
   return (
-    <main className="min-h-screen bg-black px-8 pb-24 pt-36">
+    <main className="min-h-screen bg-[var(--page-bg)] px-8 pb-24 pt-36">
       <div className="mx-auto max-w-7xl">
         <Link
           href="/"
-          className="mb-12 inline-flex items-center gap-2 text-sm text-gray-500 transition-colors hover:text-white"
+          className="mb-12 inline-flex items-center gap-2 text-sm text-[var(--text-subtle)] transition-colors hover:text-[var(--text-primary)]"
         >
           <svg viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 stroke-current">
             <line x1="19" y1="12" x2="5" y2="12" />
@@ -35,7 +35,7 @@ export default async function WorkPage() {
         </Link>
 
         <div className="mb-16">
-          <h1 className="text-6xl font-black leading-none tracking-tight text-white lg:text-7xl">
+          <h1 className="text-6xl font-black leading-none tracking-tight text-[var(--text-primary)] lg:text-7xl">
             Our{" "}
             <span style={{ color: "#FEC503" }}>Work</span>
           </h1>

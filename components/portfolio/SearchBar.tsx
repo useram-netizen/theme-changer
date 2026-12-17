@@ -56,19 +56,23 @@ export default function SearchBar({
 
   return (
     <div
-      className="relative flex h-11 items-center w-full max-w-lg rounded-full px-5 transition-all duration-300 focus-within:border-white/30 shadow-[0_4px_16px_rgba(0,0,0,0.4)]"
+      className="relative flex h-11 items-center w-full max-w-lg rounded-full px-5 transition-all duration-300"
       style={{
-        background: "rgba(255,255,255,0.03)",
-        border: "1px solid rgba(255,255,255,0.2)",
+        background: "var(--surface-glass)",
+        border: "1px solid var(--border-glass-strong)",
         backdropFilter: "blur(20px)",
+        boxShadow: "var(--shadow-glass)",
         opacity: disabled ? 0.5 : 1,
       }}
     >
       {/* top shimmer — same as navbar */}
-      <div className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent" />
+      <div
+        className="pointer-events-none absolute inset-x-6 top-0 h-px"
+        style={{ background: "linear-gradient(to right, transparent, var(--shimmer-line), transparent)" }}
+      />
       {/* Search icon */}
       <svg
-        className="mr-3 h-4 w-4 shrink-0 text-gray-500"
+        className="mr-3 h-4 w-4 shrink-0 text-[var(--text-subtle)]"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -87,17 +91,17 @@ export default function SearchBar({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           disabled={disabled}
-          className="w-full bg-transparent text-sm text-white outline-none placeholder-transparent disabled:cursor-not-allowed"
+          className="w-full bg-transparent text-sm text-[var(--text-primary)] outline-none placeholder-transparent disabled:cursor-not-allowed"
           spellCheck={false}
         />
         {/* Static message while disabled, animated placeholder otherwise (only when input is empty) */}
         {disabled ? (
-          <span className="pointer-events-none absolute inset-0 flex items-center text-sm text-gray-500 select-none">
+          <span className="pointer-events-none absolute inset-0 flex items-center text-sm text-[var(--text-subtle)] select-none">
             {disabledMessage}
           </span>
         ) : (
           !value && (
-            <span className="pointer-events-none absolute inset-0 flex items-center text-sm text-gray-500 select-none">
+            <span className="pointer-events-none absolute inset-0 flex items-center text-sm text-[var(--text-subtle)] select-none">
               Try &quot;{displayed}
               <span className="animate-pulse">|</span>&quot;
             </span>
@@ -112,7 +116,7 @@ export default function SearchBar({
             onChange("");
             inputRef.current?.focus();
           }}
-          className="ml-2 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-gray-400 transition-colors hover:bg-white/10 hover:text-white"
+          className="ml-2 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-glass-hover)] hover:text-[var(--text-primary)]"
         >
           <svg
             viewBox="0 0 24 24"

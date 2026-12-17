@@ -57,7 +57,7 @@ export default function TechStack() {
   const INNER_BEGIN = "1s";
 
   return (
-    <section className="relative bg-black px-4 py-20 sm:px-8">
+    <section className="relative bg-[var(--page-bg)] px-4 py-20 sm:px-8">
       <div className="mx-auto max-w-[1780px] text-center">
         <motion.h2
           {...(reduce
@@ -68,7 +68,7 @@ export default function TechStack() {
                 viewport: { once: true },
                 transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
               })}
-          className="mb-4 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl"
+          className="mb-4 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-5xl"
         >
           Deep Expertise.
           <br />
@@ -88,7 +88,7 @@ export default function TechStack() {
                   ease: [0.16, 1, 0.3, 1],
                 },
               })}
-          className="mx-auto mb-12 max-w-3xl text-sm leading-relaxed text-gray-400 sm:text-base"
+          className="mx-auto mb-12 max-w-3xl text-sm leading-relaxed text-[var(--text-muted)] sm:text-base"
         >
           Our technical prowess goes beyond surface-level trends. We build
           dependable, high-performance systems by mastering the core languages
@@ -368,13 +368,14 @@ export default function TechStack() {
           {LEFT_ICONS.map((icon, i) => (
             <div
               key={`left-${i}`}
-              className="absolute flex items-center justify-center rounded-[18%] border border-[#2c2c33] bg-white transition-all duration-300 hover:border-[#37ca37] hover:shadow-[0_0_24px_rgba(55,202,55,0.3)]"
+              className="absolute flex items-center justify-center rounded-[18%] border border-[var(--tech-icon-border)] bg-white transition-all duration-300 hover:border-[#37ca37] hover:shadow-[0_0_24px_rgba(55,202,55,0.3)]"
               style={{
                 width: "6.3%",
                 aspectRatio: "1/1",
                 left: "10.96%",
                 top: `${[13.33, 37.78, 62.22, 86.67][i]}%`,
                 transform: "translate(-50%, -50%)",
+                boxShadow: "var(--tech-icon-shadow)",
                 zIndex: 3,
               }}
             >
@@ -405,13 +406,14 @@ export default function TechStack() {
           {RIGHT_ICONS.map((icon, i) => (
             <div
               key={`right-${i}`}
-              className="absolute flex items-center justify-center rounded-[18%] border border-[#2c2c33] bg-white transition-all duration-300 hover:border-[#188bf6] hover:shadow-[0_0_24px_rgba(24,139,246,0.3)]"
+              className="absolute flex items-center justify-center rounded-[18%] border border-[var(--tech-icon-border)] bg-white transition-all duration-300 hover:border-[#188bf6] hover:shadow-[0_0_24px_rgba(24,139,246,0.3)]"
               style={{
                 width: "6.3%",
                 aspectRatio: "1/1",
                 left: "89.04%",
                 top: `${[13.33, 37.78, 62.22, 86.67][i]}%`,
                 transform: "translate(-50%, -50%)",
+                boxShadow: "var(--tech-icon-shadow)",
                 zIndex: 3,
               }}
             >

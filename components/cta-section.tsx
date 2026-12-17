@@ -7,11 +7,15 @@ export default function CtaSection() {
   const reduce = useReducedMotion();
 
   return (
-    <section id="contact" className="relative bg-black px-8 py-14" style={{ fontFamily: "var(--font-outfit)" }}>
+    <section id="contact" className="relative bg-[var(--page-bg)] px-8 py-14" style={{ fontFamily: "var(--font-outfit)" }}>
       <div className="mx-auto max-w-7xl">
         <div
-          className="relative overflow-hidden rounded-3xl border border-white/10 px-6 py-10 sm:px-10 sm:py-12 lg:px-14"
-          style={{ background: "#0c0c0c" }}
+          className="relative overflow-hidden rounded-3xl px-6 py-10 sm:px-10 sm:py-12 lg:px-14"
+          style={{
+            background: "var(--cta-card-bg)",
+            border: "1.5px solid var(--cta-card-border)",
+            boxShadow: "var(--cta-card-shadow)",
+          }}
         >
           {/* soft multi-brand ambient glow behind the heading */}
           <div
@@ -34,7 +38,7 @@ export default function CtaSection() {
 
               <motion.h2
                 {...(reduce ? {} : { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true }, transition: { duration: 0.7, delay: 0.08, ease: [0.16, 1, 0.3, 1] } })}
-                className="mb-4 text-white font-semibold leading-tight tracking-tight"
+                className="mb-4 text-[var(--text-primary)] font-semibold leading-tight tracking-tight"
                 style={{ fontSize: "clamp(2rem, 3.5vw, 3rem)" }}
               >
                 Let&apos;s build something{" "}
@@ -45,7 +49,7 @@ export default function CtaSection() {
 
               <motion.p
                 {...(reduce ? {} : { initial: { opacity: 0, y: 20 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true }, transition: { duration: 0.6, delay: 0.16, ease: [0.16, 1, 0.3, 1] } })}
-                className="mx-auto max-w-[46ch] text-base leading-relaxed text-gray-400"
+                className="mx-auto max-w-[46ch] text-base leading-relaxed text-[var(--text-muted)]"
               >
                 From brand identity to full-stack automation - we turn your vision into a product that works and a brand people remember.
               </motion.p>

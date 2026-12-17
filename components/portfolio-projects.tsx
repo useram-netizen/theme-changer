@@ -52,17 +52,17 @@ export default function PortfolioProjects() {
   const reduce = useReducedMotion();
 
   return (
-    <section id="work" className="relative bg-black px-8 py-24">
+    <section id="work" className="relative bg-[var(--section-alt-bg)] px-8 py-24">
       <div className="mx-auto max-w-7xl">
         {/* Heading */}
         <div className="relative mb-16 flex flex-col items-center gap-1">
           <span
-            className="text-2xl text-gray-500"
+            className="text-2xl text-[var(--alt-text-subtle)]"
             style={{ fontFamily: "var(--font-caveat)", transform: "rotate(-2deg)", display: "block" }}
           >
             from 2020 till today
           </span>
-          <h2 className="text-4xl font-black tracking-tight text-white sm:text-5xl">
+          <h2 className="text-4xl font-black tracking-tight text-[var(--alt-text-primary)] sm:text-5xl">
             Recent Projects
           </h2>
         </div>

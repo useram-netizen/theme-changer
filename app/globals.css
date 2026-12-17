@@ -1,8 +1,162 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #000000;
+  --foreground: #ededed;
+
+  --page-bg: #000000;
+  --section-alt-bg: #000000;
+  --body-glow: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(120,119,198,0.15), transparent);
+
+  --text-primary: #ffffff;
+  --text-secondary: #d1d5db;
+  --text-muted: #9ca3af;
+  --text-subtle: #6b7280;
+  --text-faint: #374151;
+
+  --alt-text-primary: #ffffff;
+  --alt-text-secondary: #d1d5db;
+  --alt-text-muted: #9ca3af;
+  --alt-text-subtle: #6b7280;
+
+  --surface-glass: rgba(255,255,255,0.03);
+  --surface-glass-md: rgba(255,255,255,0.04);
+  --surface-glass-strong: rgba(255,255,255,0.06);
+  --surface-glass-hover: rgba(255,255,255,0.08);
+  --surface-pill-nav: rgba(255,255,255,0.03);
+  --nav-pill-border: rgba(255,255,255,0.2);
+  --nav-pill-text: rgba(255,255,255,0.8);
+  --nav-pill-hover-bg: rgba(255,255,255,0.06);
+  --nav-pill-hover-text: #ffffff;
+  --surface-icon-box: rgba(255,255,255,0.05);
+
+  --border-glass: rgba(255,255,255,0.1);
+  --border-glass-strong: rgba(255,255,255,0.2);
+  --border-subtle: rgba(255,255,255,0.06);
+  --border-faint: rgba(255,255,255,0.07);
+  --border-icon-box: rgba(255,255,255,0.15);
+
+  --shadow-glass: 0 4px 16px rgba(0,0,0,0.4);
+  --shadow-tile: none;
+  --shimmer-line: rgba(255,255,255,0.5);
+
+  --card-bg: #0c120c;
+  --card-bg-inner: #0a120a;
+  --card-media-bg: #0d1a0d;
+  --card-border: #1a2e1a;
+  --card-tag-bg: #0e0b12;
+  --card-tag-border: #1a3a1a;
+  --card-desc: #9a94a3;
+  --card-quote: #c9c3ce;
+
+  --cta-card-bg: #0c0c0c;
+  --cta-card-border: rgba(255,255,255,0.1);
+  --cta-card-shadow: none;
+
+  --btn-primary-bg: #ffffff;
+  --btn-primary-fg: #000000;
+  --btn-primary-border: transparent;
+  --btn-primary-shadow: 0 1px 2px rgba(0,0,0,0.2);
+
+  --btn-blue-bg: rgba(0,152,253,0.18);
+  --btn-blue-border: rgba(0,152,253,0.4);
+  --btn-blue-fg: #ffffff;
+
+  --tech-icon-border: #2c2c33;
+  --tech-icon-shadow: none;
+
+  --testimonials-card-bg: rgba(255,255,255,0.05);
+  --testimonials-border: rgba(255,255,255,0.1);
+  --testimonials-fade: #000000;
+  --dot-inactive: rgba(255,255,255,0.25);
+
+  --sheet-bg: #0a1a0a;
+  --sheet-cell-head: #1a2e1a;
+  --sheet-cell-alt: #1e3a1e;
+  --sheet-cell: #111d11;
+}
+
+:root[data-theme="light"] {
+  --background: #FFF8E9;
+  --foreground: #0a0a0a;
+
+  --page-bg: #FFF8E9;
+  --section-alt-bg: #050505;
+  --body-glow: none;
+
+  --text-primary: #0a0a0a;
+  --text-secondary: #1f2937;
+  --text-muted: #4b5563;
+  --text-subtle: #6b7280;
+  --text-faint: #6b7280;
+
+  /* Dark-section text stays crisp white inside alternating dark sections */
+  --alt-text-primary: #ffffff;
+  --alt-text-secondary: #d1d5db;
+  --alt-text-muted: #9ca3af;
+  --alt-text-subtle: #6b7280;
+
+  --surface-glass: #ffffff;
+  --surface-glass-md: #ffffff;
+  --surface-glass-strong: #ffffff;
+  --surface-glass-hover: rgba(10,10,10,0.06);
+
+  /* Signature solid black pill navbar from reference */
+  --surface-pill-nav: #0a0a0a;
+  --nav-pill-border: #0a0a0a;
+  --nav-pill-text: rgba(255,255,255,0.85);
+  --nav-pill-hover-bg: rgba(255,255,255,0.12);
+  --nav-pill-hover-text: #ffffff;
+  --surface-icon-box: #FFF8E9;
+
+  --border-glass: rgba(10,10,10,0.16);
+  --border-glass-strong: #111111;
+  --border-subtle: rgba(10,10,10,0.12);
+  --border-faint: #111111;
+  --border-icon-box: #111111;
+
+  --shadow-glass: 0 3px 0 #111111;
+  --shadow-tile: 0 3px 0 #111111;
+  --shimmer-line: transparent;
+
+  /* Alternating dark cards in Recent Projects stay rich dark on #050505 */
+  --card-bg: #0c120c;
+  --card-bg-inner: #0a120a;
+  --card-media-bg: #0d1a0d;
+  --card-border: #1a2e1a;
+  --card-tag-bg: #0e0b12;
+  --card-tag-border: #1a3a1a;
+  --card-desc: #9a94a3;
+  --card-quote: #c9c3ce;
+
+  /* CTA card on cream: crisp white with bold black border + offset shadow */
+  --cta-card-bg: #ffffff;
+  --cta-card-border: #111111;
+  --cta-card-shadow: 0 4px 0 #111111;
+
+  /* Warm gold CTA button from reference ("Book Free Strategy Call") */
+  --btn-primary-bg: #F6DF8D;
+  --btn-primary-fg: #0a0a0a;
+  --btn-primary-border: #111111;
+  --btn-primary-shadow: 0 2px 0 #111111;
+
+  --btn-blue-bg: #0098FD;
+  --btn-blue-border: #111111;
+  --btn-blue-fg: #ffffff;
+
+  --tech-icon-border: #111111;
+  --tech-icon-shadow: 0 3px 0 #111111;
+
+  /* Alternating dark Testimonials section */
+  --testimonials-card-bg: rgba(255,255,255,0.05);
+  --testimonials-border: rgba(255,255,255,0.1);
+  --testimonials-fade: #050505;
+  --dot-inactive: rgba(255,255,255,0.25);
+
+  --sheet-bg: #F5EEDB;
+  --sheet-cell-head: #E5DEC9;
+  --sheet-cell-alt: #EDE6D1;
+  --sheet-cell: #FAF4E4;
 }
 
 @theme inline {
@@ -12,17 +166,11 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--page-bg);
+  color: var(--text-primary);
   font-family: var(--font-outfit), Arial, sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 @keyframes shimmer {

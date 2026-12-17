@@ -78,10 +78,10 @@ export default function CategoryGrid({ categories }: { categories: Category[] })
           disabled={navigatingNiche}
           className="flex h-11 shrink-0 items-center gap-2 rounded-full px-4 text-xs font-semibold transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-70"
           style={{
-            background: "rgba(0,152,253,0.18)",
-            border: "1px solid rgba(0,152,253,0.4)",
+            background: "var(--btn-blue-bg)",
+            border: "1px solid var(--btn-blue-border)",
             backdropFilter: "blur(10px)",
-            color: "#fff",
+            color: "var(--btn-blue-fg)",
           }}
         >
           <span className="relative inline-flex h-4 w-7 shrink-0 items-center rounded-full" style={{ background: "rgba(0,152,253,0.35)" }}>
@@ -93,7 +93,7 @@ export default function CategoryGrid({ categories }: { categories: Category[] })
           Niche Systems
         </button>
 
-        <p className="ml-auto shrink-0 text-sm text-gray-500">
+        <p className="ml-auto shrink-0 text-sm text-[var(--text-subtle)]">
           {filtered.length} {filtered.length === 1 ? "category" : "categories"}
           {query && ` for "${query}"`}
         </p>
@@ -109,16 +109,16 @@ export default function CategoryGrid({ categories }: { categories: Category[] })
                 key={i}
                 className="animate-pulse rounded-[20px] p-6 flex flex-col gap-4"
                 style={{
-                  background: "rgba(255,255,255,0.03)",
-                  border: "1px solid rgba(255,255,255,0.1)",
+                  background: "var(--surface-glass)",
+                  border: "1px solid var(--border-glass)",
                   animationDelay: `${(i % 3) * 0.15}s`,
                 }}
               >
                 <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 shrink-0 rounded-xl" style={{ background: "rgba(255,255,255,0.08)" }} />
-                  <div className={`h-4 ${titleWidths[i]} rounded`} style={{ background: "rgba(255,255,255,0.08)" }} />
+                  <div className="h-10 w-10 shrink-0 rounded-xl" style={{ background: "var(--surface-glass-hover)" }} />
+                  <div className={`h-4 ${titleWidths[i]} rounded`} style={{ background: "var(--surface-glass-hover)" }} />
                 </div>
-                <div className={`h-3 ${subWidths[i]} rounded`} style={{ background: "rgba(255,255,255,0.06)" }} />
+                <div className={`h-3 ${subWidths[i]} rounded`} style={{ background: "var(--surface-glass-strong)" }} />
                 <div className="mt-auto h-10 w-full rounded-xl" style={{ background: "rgba(0,152,253,0.12)" }} />
               </div>
             );
@@ -133,28 +133,31 @@ export default function CategoryGrid({ categories }: { categories: Category[] })
           key={cat.id}
           className="relative rounded-[20px] p-6 flex flex-col gap-4 transition-all duration-300"
           style={{
-            background: "rgba(255,255,255,0.03)",
-            border: "1px solid rgba(255,255,255,0.2)",
+            background: "var(--surface-glass)",
+            border: "1px solid var(--border-glass-strong)",
             backdropFilter: "blur(20px)",
-            boxShadow: "0 4px 16px rgba(0,0,0,0.4)",
+            boxShadow: "var(--shadow-glass)",
           }}
         >
           {/* top shimmer — same as the search bar / navbar */}
-          <div className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent" />
+          <div
+            className="pointer-events-none absolute inset-x-6 top-0 h-px"
+            style={{ background: "linear-gradient(to right, transparent, var(--shimmer-line), transparent)" }}
+          />
 
           <div className="flex items-center gap-3">
             <div
               className="flex h-10 w-10 items-center justify-center rounded-xl"
-              style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.15)", backdropFilter: "blur(10px)" }}
+              style={{ background: "var(--surface-icon-box)", border: "1px solid var(--border-icon-box)", backdropFilter: "blur(10px)" }}
             >
-              <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 stroke-white">
+              <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 stroke-[var(--text-primary)]">
                 <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
               </svg>
             </div>
-            <h2 className="text-lg font-bold text-white">{cat.name}</h2>
+            <h2 className="text-lg font-bold text-[var(--text-primary)]">{cat.name}</h2>
           </div>
 
-          <div className="flex items-center gap-3 text-xs" style={{ color: "#6b7280" }}>
+          <div className="flex items-center gap-3 text-xs" style={{ color: "var(--text-subtle)" }}>
             <span>{cat.subfolderCount} subfolders</span>
             <span style={{ opacity: 0.3 }}>·</span>
             <span>{cat.fileCount} files</span>
@@ -163,21 +166,22 @@ export default function CategoryGrid({ categories }: { categories: Category[] })
           <button
             onClick={() => handleOpenFolder(cat.id)}
             disabled={loadingFolderId !== null}
-            className="mt-auto flex cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="mt-auto flex cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
             style={{
-              background: "rgba(0,152,253,0.18)",
-              border: "1px solid rgba(0,152,253,0.4)",
+              background: "var(--btn-blue-bg)",
+              border: "1px solid var(--btn-blue-border)",
+              color: "var(--btn-blue-fg)",
               backdropFilter: "blur(10px)",
             }}
           >
             {loadingFolderId === cat.id ? (
               <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path stroke="white" d="M21 12a9 9 0 1 1-6.219-8.56" />
+                <path stroke="currentColor" d="M21 12a9 9 0 1 1-6.219-8.56" />
               </svg>
             ) : (
               <>
                 Open Folder
-                <svg viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 stroke-white">
+                <svg viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 stroke-current">
                   <line x1="5" y1="12" x2="19" y2="12" />
                   <polyline points="12 5 19 12 12 19" />
                 </svg>

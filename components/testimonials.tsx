@@ -96,10 +96,10 @@ function ScrollingCards() {
     >
       {/* top fade */}
       <div className="absolute top-0 left-0 right-0 h-16 z-10 pointer-events-none"
-        style={{ background: "linear-gradient(to bottom, #000, transparent)" }} />
+        style={{ background: "linear-gradient(to bottom, var(--testimonials-fade), transparent)" }} />
       {/* bottom fade */}
       <div className="absolute bottom-0 left-0 right-0 h-16 z-10 pointer-events-none"
-        style={{ background: "linear-gradient(to top, #000, transparent)" }} />
+        style={{ background: "linear-gradient(to top, var(--testimonials-fade), transparent)" }} />
 
       <div ref={trackRef} className="flex flex-col gap-4 will-change-transform">
         {items.map((t, i) => (
@@ -108,7 +108,7 @@ function ScrollingCards() {
             className="relative rounded-2xl p-5 overflow-hidden"
             style={{
               background: "rgba(255,255,255,0.03)",
-              border: `1px solid ${t.glow}30`,
+              border: `1px solid ${t.glow}35`,
               boxShadow: `0 0 24px ${t.glow}10`,
             }}
           >
@@ -118,17 +118,17 @@ function ScrollingCards() {
               style={{ background: t.glow, opacity: 0.12 }}
             />
             <Stars count={t.stars} />
-            <p className="text-gray-300 text-sm leading-relaxed mb-4">"{t.text}"</p>
+            <p className="text-[var(--alt-text-secondary)] text-sm leading-relaxed mb-4">"{t.text}"</p>
             <div className="flex items-center gap-2">
               <div
-                className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0"
+                className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-[var(--alt-text-primary)] shrink-0"
                 style={{ background: `${t.glow}30`, border: `1px solid ${t.glow}50` }}
               >
                 {t.name[0].toUpperCase()}
               </div>
               <div>
-                <p className="text-white text-xs font-semibold">{t.name}</p>
-                <p className="text-gray-500 text-[10px]">{t.role}</p>
+                <p className="text-[var(--alt-text-primary)] text-xs font-semibold">{t.name}</p>
+                <p className="text-[var(--alt-text-subtle)] text-[10px]">{t.role}</p>
               </div>
             </div>
           </div>
@@ -194,7 +194,7 @@ export default function Testimonials() {
     return (
       <div
         className="relative rounded-2xl overflow-hidden w-full"
-        style={{ aspectRatio: "9/16", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)" }}
+        style={{ aspectRatio: "9/16", background: "var(--surface-glass-md)", border: "1px solid var(--border-glass)" }}
       >
         <AnimatePresence mode="wait">
           <motion.video
@@ -220,9 +220,15 @@ export default function Testimonials() {
   }
 
   return (
-    <section id="testimonials" className="relative bg-black px-8 py-24" style={{ fontFamily: "var(--font-outfit)" }}>
+    <section id="testimonials" className="relative bg-[var(--section-alt-bg)] px-8 py-24" style={{ fontFamily: "var(--font-outfit)" }}>
       <div className="mx-auto max-w-7xl">
-        <div className="relative rounded-3xl border border-white/10 bg-white/5 backdrop-blur-2xl overflow-hidden shadow-[0_0_80px_rgba(0,152,253,0.06),0_0_80px_rgba(254,197,3,0.06)] px-6 py-14 sm:px-10 lg:px-16">
+        <div
+          className="relative rounded-3xl backdrop-blur-2xl overflow-hidden shadow-[0_0_80px_rgba(0,152,253,0.06),0_0_80px_rgba(254,197,3,0.06)] px-6 py-14 sm:px-10 lg:px-16"
+          style={{
+            border: "1px solid var(--testimonials-border)",
+            background: "var(--testimonials-card-bg)",
+          }}
+        >
           {/* inner tint */}
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#0098FD]/5 via-transparent to-[#FEC503]/5" />
 
@@ -238,7 +244,7 @@ export default function Testimonials() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="text-white font-semibold leading-tight tracking-tight"
+              className="text-[var(--alt-text-primary)] font-semibold leading-tight tracking-tight"
               style={{ fontSize: "clamp(2rem, 3.5vw, 3rem)" }}
             >
               What Our Clients Say About VA Force
@@ -272,15 +278,15 @@ export default function Testimonials() {
               {/* controls */}
               <div className="flex items-center justify-between px-1">
                 <div className="flex gap-2">
-                  <button onClick={prev} className="w-9 h-9 rounded-full flex items-center justify-center text-white text-lg transition-all hover:scale-110"
+                  <button onClick={prev} className="w-9 h-9 rounded-full flex items-center justify-center text-[var(--alt-text-primary)] text-lg transition-all hover:scale-110"
                     style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.15)" }}>‹</button>
-                  <button onClick={next} className="w-9 h-9 rounded-full flex items-center justify-center text-white text-lg transition-all hover:scale-110"
+                  <button onClick={next} className="w-9 h-9 rounded-full flex items-center justify-center text-[var(--alt-text-primary)] text-lg transition-all hover:scale-110"
                     style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.15)" }}>›</button>
                 </div>
                 <div className="flex gap-1.5 items-center">
                   {VIDEOS.map((_, i) => (
                     <button key={i} onClick={() => goTo(i)} className="rounded-full transition-all"
-                      style={{ width: i === videoIndex ? 20 : 6, height: 6, background: i === videoIndex ? "#0098FD" : "rgba(255,255,255,0.25)" }} />
+                      style={{ width: i === videoIndex ? 20 : 6, height: 6, background: i === videoIndex ? "#0098FD" : "var(--dot-inactive)" }} />
                   ))}
                 </div>
                 <div className="w-9" />

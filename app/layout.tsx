@@ -42,7 +42,12 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${caveat.variable} ${outfit.variable} h-full antialiased`}
       suppressHydrationWarning={true}
     >
-      <body suppressHydrationWarning className="min-h-full flex flex-col bg-black" style={{ backgroundImage: 'radial-gradient(ellipse 80% 50% at 50% -20%, rgba(120,119,198,0.15), transparent)' }}>
+      <body suppressHydrationWarning className="min-h-full flex flex-col bg-[var(--page-bg)]" style={{ backgroundImage: 'var(--body-glow)' }}>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('vaf-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}else{document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();`,
+          }}
+        />
         <Navbar />
         {children}
       </body>

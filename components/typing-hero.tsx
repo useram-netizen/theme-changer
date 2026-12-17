@@ -55,11 +55,11 @@ function MobileTile({
     <div
       className="relative flex flex-col items-center gap-2 rounded-2xl p-3 overflow-hidden"
       style={{
-        background: active ? `${cat.glow}15` : "rgba(255,255,255,0.04)",
+        background: active ? `${cat.glow}18` : "var(--surface-glass-md)",
         border: active
-          ? `1.5px solid ${cat.glow}55`
-          : "1px solid rgba(255,255,255,0.08)",
-        boxShadow: active ? `0 0 20px ${cat.glow}18` : "none",
+          ? `1.5px solid ${cat.glow}`
+          : "1.5px solid var(--border-glass-strong)",
+        boxShadow: active ? `0 0 20px ${cat.glow}18` : "var(--shadow-tile)",
       }}
     >
       {active && (
@@ -87,10 +87,10 @@ function MobileTile({
           position: "relative",
         }}
       />
-      <p className="text-white text-xs font-semibold text-center leading-tight">
+      <p className="text-[var(--text-primary)] text-xs font-semibold text-center leading-tight">
         {cat.label}
       </p>
-      <p className="text-gray-500 text-[10px] text-center leading-tight">
+      <p className="text-[var(--text-subtle)] text-[10px] text-center leading-tight">
         {cat.desc}
       </p>
       {active && (
@@ -134,7 +134,7 @@ export default function TypingHero() {
   return (
     <section
       id="typing-hero"
-      className="relative w-full bg-black lg:h-screen lg:overflow-hidden"
+      className="relative w-full bg-[var(--page-bg)] lg:h-screen lg:overflow-hidden"
       style={{ fontFamily: "var(--font-outfit)" }}
     >
       <div className="flex flex-col lg:flex-row lg:absolute lg:inset-0 items-center gap-6 px-6 sm:px-10 lg:px-20 pt-48 pb-12 lg:pt-24 lg:pb-0">
@@ -144,10 +144,10 @@ export default function TypingHero() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="mb-5 inline-flex w-fit items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-white/60"
+            className="mb-5 inline-flex w-fit items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-[var(--text-muted)]"
             style={{
-              background: "rgba(255,255,255,0.05)",
-              border: "1px solid rgba(255,255,255,0.1)",
+              background: "var(--surface-glass-md)",
+              border: "1px solid var(--border-glass)",
             }}
           >
             <span className="h-1.5 w-1.5 rounded-full bg-[#00D001] animate-pulse" />
@@ -158,7 +158,7 @@ export default function TypingHero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.15 }}
-            className="font-semibold leading-tight tracking-tight text-white mb-5"
+            className="font-semibold leading-tight tracking-tight text-[var(--text-primary)] mb-5"
             style={{ fontSize: "clamp(2rem, 3.6vw, 3.5rem)" }}
           >
             The Force Behind
@@ -168,8 +168,8 @@ export default function TypingHero() {
               <span
                 className="inline-flex items-center rounded-2xl"
                 style={{
-                  background: "rgba(255,255,255,0.06)",
-                  border: "1px solid rgba(255,255,255,0.15)",
+                  background: "var(--surface-glass-md)",
+                  border: "1px solid var(--border-glass-strong)",
                   backdropFilter: "blur(12px)",
                   padding: "0.05em 0.4em",
                   whiteSpace: "nowrap",
@@ -185,7 +185,7 @@ export default function TypingHero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="text-gray-400 leading-relaxed mb-8"
+            className="text-[var(--text-muted)] leading-relaxed mb-8"
             style={{
               fontSize: "clamp(0.9rem, 1.1vw, 1.05rem)",
               maxWidth: "40ch",
@@ -233,10 +233,11 @@ export default function TypingHero() {
             </a>
             <a
               href="#contact"
-              className="flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-medium text-white transition-all duration-300 hover:scale-105"
+              className="flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-medium text-[var(--text-primary)] transition-all duration-300 hover:scale-105"
               style={{
-                background: "rgba(255,255,255,0.06)",
-                border: "1px solid rgba(255,255,255,0.15)",
+                background: "var(--surface-glass-strong)",
+                border: "1.5px solid var(--border-glass-strong)",
+                boxShadow: "var(--shadow-tile)",
                 backdropFilter: "blur(12px)",
               }}
             >
@@ -313,7 +314,7 @@ export default function TypingHero() {
                 gridRow: "1 / 3",
                 gridColumn: "1",
                 minHeight: 280,
-                background: "rgba(255,255,255,0.04)",
+                background: "var(--surface-glass-md)",
                 border: `1.5px solid ${active.glow}50`,
                 boxShadow: `0 0 40px ${active.glow}20`,
               }}
@@ -332,10 +333,10 @@ export default function TypingHero() {
                 >
                   Active
                 </span>
-                <p className="text-white font-semibold text-lg leading-snug">
+                <p className="text-[var(--text-primary)] font-semibold text-lg leading-snug">
                   {active.label}
                 </p>
-                <p className="text-gray-500 text-sm mt-1">{active.desc}</p>
+                <p className="text-[var(--text-subtle)] text-sm mt-1">{active.desc}</p>
               </div>
               {/* floating icon */}
               <motion.div
@@ -374,8 +375,9 @@ export default function TypingHero() {
               transition={{ duration: 0.4, delay: i * 0.08 }}
               className="relative flex items-center gap-3 rounded-2xl p-4 overflow-hidden"
               style={{
-                background: "rgba(255,255,255,0.03)",
-                border: "1px solid rgba(255,255,255,0.07)",
+                background: "var(--surface-glass)",
+                border: "1.5px solid var(--border-faint)",
+                boxShadow: "var(--shadow-tile)",
                 gridColumn:
                   isOtherCatsOdd && i === otherCats.length - 1
                     ? "1 / -1"
@@ -408,10 +410,10 @@ export default function TypingHero() {
                 />
               </motion.div>
               <div className="min-w-0">
-                <p className="text-white text-sm font-medium truncate">
+                <p className="text-[var(--text-primary)] text-sm font-medium truncate">
                   {cat.label}
                 </p>
-                <p className="text-gray-500 text-xs truncate mt-0.5">
+                <p className="text-[var(--text-subtle)] text-xs truncate mt-0.5">
                   {cat.desc}
                 </p>
               </div>

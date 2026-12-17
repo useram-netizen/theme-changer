@@ -63,11 +63,11 @@ export default function ProjectCard({
     <div
       className="w-full rounded-[20px] overflow-hidden cursor-pointer transition-all duration-300"
       style={{
-        background: "#0c120c",
-        border: cardHovered ? "1.5px solid #FEC503" : "1.5px solid #1a2e1a",
+        background: "var(--card-bg)",
+        border: cardHovered ? "1.5px solid #FEC503" : "1.5px solid var(--card-border)",
         boxShadow: cardHovered
           ? "0 0 0 1px rgba(254,197,3,0.45), 0 20px 40px -20px rgba(254,197,3,0.45)"
-          : "none",
+          : "var(--shadow-glass)",
       }}
       onMouseEnter={() => setCardHovered(true)}
       onMouseLeave={() => setCardHovered(false)}
@@ -77,8 +77,8 @@ export default function ProjectCard({
         {tags.map((t) => (
           <span
             key={t}
-            className="text-[11px] font-bold tracking-[0.04em] text-white px-[14px] py-[7px] rounded-full"
-            style={{ background: "#0e0b12", border: "1px solid #1a3a1a" }}
+            className="text-[11px] font-bold tracking-[0.04em] text-[var(--alt-text-primary)] px-[14px] py-[7px] rounded-full"
+            style={{ background: "var(--card-tag-bg)", border: "1px solid var(--card-tag-border)" }}
           >
             {t}
           </span>
@@ -94,7 +94,7 @@ export default function ProjectCard({
               ? "relative mx-[22px] mt-4 rounded-[14px] overflow-hidden md:mt-[18px] md:mb-[18px] md:w-[42%] md:flex-shrink-0"
               : "relative mx-[22px] mt-4 rounded-[14px] overflow-hidden"
           }
-          style={{ aspectRatio: "16/9", background: "#0d1a0d" }}
+          style={{ aspectRatio: "16/9", background: "var(--card-media-bg)" }}
           onMouseEnter={() => setMediaHovered(true)}
           onMouseLeave={() => setMediaHovered(false)}
         >
@@ -122,15 +122,15 @@ export default function ProjectCard({
             >
               {eyebrow}
             </p>
-            <span className="text-[13px] text-[#9a94a3] whitespace-nowrap">{duration}</span>
+            <span className="text-[13px] text-[var(--card-desc)] whitespace-nowrap">{duration}</span>
           </div>
 
-          <h3 className="text-[26px] font-extrabold tracking-[0.01em] text-white mb-3">{title}</h3>
+          <h3 className="text-[26px] font-extrabold tracking-[0.01em] text-[var(--alt-text-primary)] mb-3">{title}</h3>
           <p
             className={
               horizontal
-                ? "text-[14.5px] leading-[1.55] text-[#9a94a3] mb-[22px] max-w-[520px] md:max-w-none"
-                : "text-[14.5px] leading-[1.55] text-[#9a94a3] mb-[22px] max-w-[520px]"
+                ? "text-[14.5px] leading-[1.55] text-[var(--card-desc)] mb-[22px] max-w-[520px] md:max-w-none"
+                : "text-[14.5px] leading-[1.55] text-[var(--card-desc)] mb-[22px] max-w-[520px]"
             }
           >
             {description}
@@ -139,20 +139,20 @@ export default function ProjectCard({
           {/* Stats */}
           <div
             className="grid grid-cols-3 gap-2 rounded-[14px] px-2.5 py-[22px] mb-[22px]"
-            style={{ background: "#0a120a", border: "1px solid #1a2e1a" }}
+            style={{ background: "var(--card-bg-inner)", border: "1px solid var(--card-border)" }}
           >
             {stats.map((s) => (
               <div key={s.label} className="flex flex-col items-center text-center px-1.5">
                 {icons[s.icon]}
-                <div className="text-[19px] font-extrabold text-white mb-1">{s.value}</div>
-                <div className="text-[10.5px] font-bold tracking-[0.04em] text-[#9a94a3]">{s.label}</div>
+                <div className="text-[19px] font-extrabold text-[var(--alt-text-primary)] mb-1">{s.value}</div>
+                <div className="text-[10.5px] font-bold tracking-[0.04em] text-[var(--card-desc)]">{s.label}</div>
               </div>
             ))}
           </div>
 
           {/* Quote */}
           <p
-            className="text-[14px] italic leading-[1.6] text-[#c9c3ce] pl-4"
+            className="text-[14px] italic leading-[1.6] text-[var(--card-quote)] pl-4"
             style={{ borderLeft: "3px solid #FEC503" }}
           >
             {quote}

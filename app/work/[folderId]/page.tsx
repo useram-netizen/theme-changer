@@ -29,25 +29,25 @@ export default async function FolderPage({ params }: { params: Promise<{ folderI
   }
 
   return (
-    <main className="min-h-screen bg-black px-8 pb-24 pt-36">
+    <main className="min-h-screen bg-[var(--page-bg)] px-8 pb-24 pt-36">
       <div className="mx-auto max-w-7xl">
         {/* Breadcrumb */}
-        <nav className="mb-10 flex flex-wrap items-center gap-1.5 text-sm text-gray-500">
-          <Link href="/" className="transition-colors hover:text-white">Home</Link>
+        <nav className="mb-10 flex flex-wrap items-center gap-1.5 text-sm text-[var(--text-subtle)]">
+          <Link href="/" className="transition-colors hover:text-[var(--text-primary)]">Home</Link>
           <span>/</span>
-          <Link href="/work" className="transition-colors hover:text-white">Work</Link>
+          <Link href="/work" className="transition-colors hover:text-[var(--text-primary)]">Work</Link>
           {crumbs.map((c) => (
             <span key={c.id} className="flex items-center gap-1.5">
               <span>/</span>
-              <Link href={`/work/${c.id}`} className="transition-colors hover:text-white">{c.name}</Link>
+              <Link href={`/work/${c.id}`} className="transition-colors hover:text-[var(--text-primary)]">{c.name}</Link>
             </span>
           ))}
           <span>/</span>
-          <span className="text-white">{folder.name}</span>
+          <span className="text-[var(--text-primary)]">{folder.name}</span>
         </nav>
 
         <div className="mb-12">
-          <h1 className="text-5xl font-black leading-none tracking-tight text-white lg:text-6xl">
+          <h1 className="text-5xl font-black leading-none tracking-tight text-[var(--text-primary)] lg:text-6xl">
             {folder.name}
           </h1>
         </div>
@@ -55,7 +55,7 @@ export default async function FolderPage({ params }: { params: Promise<{ folderI
         {/* Subfolders */}
         {subfolders && subfolders.length > 0 && (
           <section className="mb-14">
-            <h2 className="mb-6 text-xs font-bold uppercase tracking-widest text-gray-500">Folders</h2>
+            <h2 className="mb-6 text-xs font-bold uppercase tracking-widest text-[var(--text-subtle)]">Folders</h2>
             <FolderGrid folders={subfolders} />
           </section>
         )}
@@ -63,13 +63,13 @@ export default async function FolderPage({ params }: { params: Promise<{ folderI
         {/* Files */}
         {files && files.length > 0 && (
           <section>
-            <h2 className="mb-6 text-xs font-bold uppercase tracking-widest text-gray-500">Files</h2>
+            <h2 className="mb-6 text-xs font-bold uppercase tracking-widest text-[var(--text-subtle)]">Files</h2>
             <FilesGrid files={files} />
           </section>
         )}
 
         {(!subfolders?.length && !files?.length) && (
-          <p className="text-gray-500">This folder is empty.</p>
+          <p className="text-[var(--text-subtle)]">This folder is empty.</p>
         )}
       </div>
     </main>

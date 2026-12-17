@@ -35,16 +35,16 @@ function pdfThumbnail(url: string) {
 
 function SpreadsheetMock() {
   return (
-    <div className="h-full w-full p-3 flex flex-col gap-1.5" style={{ background: "#0a1a0a" }}>
+    <div className="h-full w-full p-3 flex flex-col gap-1.5" style={{ background: "var(--sheet-bg)" }}>
       <div className="flex gap-1.5">
         {[40, 70, 55].map((w, i) => (
-          <div key={i} className="h-4 rounded" style={{ width: `${w}%`, background: "#1a2e1a" }} />
+          <div key={i} className="h-4 rounded" style={{ width: `${w}%`, background: "var(--sheet-cell-head)" }} />
         ))}
       </div>
       {[0, 1, 2, 3, 4].map((row) => (
         <div key={row} className="flex gap-1.5">
           {[35, 65, 50].map((w, i) => (
-            <div key={i} className="h-3 rounded" style={{ width: `${w}%`, background: row === 0 ? "#1e3a1e" : "#111d11" }} />
+            <div key={i} className="h-3 rounded" style={{ width: `${w}%`, background: row === 0 ? "var(--sheet-cell-alt)" : "var(--sheet-cell)" }} />
           ))}
         </div>
       ))}
@@ -71,7 +71,7 @@ export default function FilesGrid({ files }: { files: FileItem[] }) {
             key={file.id}
             onClick={() => handleClick(file)}
             className="group rounded-[16px] overflow-hidden text-left transition-all duration-200 hover:scale-[1.02]"
-            style={{ background: "#0c120c", border: "1.5px solid #1a2e1a" }}
+            style={{ background: "var(--card-bg)", border: "1.5px solid var(--card-border)", boxShadow: "var(--shadow-glass)" }}
           >
             {/* Thumbnail */}
             <div className="relative overflow-hidden" style={{ aspectRatio: "16/10" }}>
@@ -85,7 +85,7 @@ export default function FilesGrid({ files }: { files: FileItem[] }) {
               )}
               {isSheet(file.mime_type) && <SpreadsheetMock />}
               {!isImage(file.mime_type) && !isPdf(file.mime_type) && !isSheet(file.mime_type) && (
-                <div className="flex h-full w-full items-center justify-center" style={{ background: "#0a1a0a" }}>
+                <div className="flex h-full w-full items-center justify-center" style={{ background: "var(--sheet-bg)" }}>
                   <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-10 w-10 stroke-gray-600">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                     <polyline points="14 2 14 8 20 8" />
@@ -100,8 +100,8 @@ export default function FilesGrid({ files }: { files: FileItem[] }) {
 
             {/* Info */}
             <div className="px-4 py-3">
-              <p className="truncate text-sm font-semibold text-white">{file.name}</p>
-              <p className="mt-0.5 text-xs text-gray-500">{formatSize(file.size)}</p>
+              <p className="truncate text-sm font-semibold text-[var(--text-primary)]">{file.name}</p>
+              <p className="mt-0.5 text-xs text-[var(--text-subtle)]">{formatSize(file.size)}</p>
             </div>
           </button>
         ))}
