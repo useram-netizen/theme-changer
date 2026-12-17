@@ -107,11 +107,11 @@ export default function ImpactMetrics() {
               Why Automation Wins
             </p>
             <h2
-              className="font-semibold tracking-tight text-[var(--text-primary)]"
-              style={{ fontSize: "clamp(1.9rem, 3.4vw, 3rem)" }}
+              className="font-bold tracking-tight text-[var(--text-primary)]"
+              style={{ fontSize: "clamp(1.75rem, 3.2vw, 2.75rem)" }}
             >
               Built for{" "}
-              <span className="font-editorial text-[1.12em]" style={{ color: "var(--accent-blue-text)" }}>
+              <span style={{ color: "var(--accent-blue-text)" }}>
                 Speed &amp; Scale
               </span>
             </h2>

@@ -106,7 +106,7 @@ export default function TechStack() {
         >
           Deep Expertise.
           <br />
-          <span className="font-editorial font-normal" style={{ color: "var(--accent-blue-text)" }}>Future-Proof</span> Technology Stack.
+          <span style={{ color: "var(--accent-blue-text)" }}>Future-Proof</span> Technology Stack.
         </motion.h2>
 
         <motion.p

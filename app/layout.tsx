@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Caveat, Outfit, Instrument_Serif } from "next/font/google";
+import { Geist, Geist_Mono, Caveat, Outfit } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/navbar";
 import ScrollProgress from "@/components/scroll-progress";
@@ -24,13 +24,6 @@ const outfit = Outfit({
   subsets: ["latin"],
 });
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-serif",
-  weight: "400",
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
   title: "VA Force - AI Powered Business Automation & CRM Solutions",
   description: "VA Force helps businesses scale faster with powerful automation, AI systems, and custom software integrations. From GoHighLevel bots to advanced AI workflows.",
@@ -47,7 +40,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${caveat.variable} ${outfit.variable} ${instrumentSerif.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${caveat.variable} ${outfit.variable} h-full antialiased`}
       suppressHydrationWarning={true}
     >
       <body suppressHydrationWarning className="min-h-full flex flex-col bg-[var(--page-bg)]" style={{ backgroundImage: 'var(--body-glow)' }}>

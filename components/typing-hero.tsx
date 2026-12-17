@@ -194,13 +194,13 @@ export default function TypingHero() {
             <span className="inline-flex items-center gap-3 flex-wrap mt-1 min-h-[2.6em] sm:min-h-[1.35em]">
               <span>Your</span>
               <span
-                className="inline-flex items-center rounded-2xl min-h-[1.25em] min-w-[2ch] font-editorial"
+                className="inline-flex items-center rounded-2xl min-h-[1.25em] min-w-[2ch]"
                 style={{
                   background: isLight ? `${active.glow}1A` : "var(--hero-pill-bg)",
                   border: `1px solid ${isLight ? `${active.glow}55` : "var(--border-glass-strong)"}`,
                   boxShadow: isLight ? "0 8px 24px -10px rgba(28,25,23,0.12)" : "none",
                   backdropFilter: "blur(12px)",
-                  padding: "0.02em 0.42em",
+                  padding: "0.05em 0.4em",
                   whiteSpace: "nowrap",
                   color: isLight ? active.lightText : active.glow,
                 }}
