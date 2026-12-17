@@ -29,7 +29,7 @@ export default async function FolderPage({ params }: { params: Promise<{ folderI
   }
 
   return (
-    <main className="min-h-screen bg-[var(--page-bg)] px-8 pb-24 pt-36">
+    <main className="min-h-screen bg-[var(--page-bg)] studio-canvas px-8 pb-24 pt-36">
       <div className="mx-auto max-w-7xl">
         {/* Breadcrumb */}
         <nav className="mb-10 flex flex-wrap items-center gap-1.5 text-sm text-[var(--text-subtle)]">

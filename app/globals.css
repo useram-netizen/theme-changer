@@ -6,6 +6,7 @@
 
   --page-bg: #000000;
   --section-alt-bg: #000000;
+  --canvas-pattern: none;
   --body-glow: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(120,119,198,0.15), transparent);
 
   --text-primary: #ffffff;
@@ -38,6 +39,9 @@
 
   --shadow-glass: 0 4px 16px rgba(0,0,0,0.4);
   --shadow-tile: none;
+  --tactile-border: 1px solid rgba(255,255,255,0.14);
+  --tactile-shadow: 0 4px 16px rgba(0,0,0,0.4);
+  --tactile-shadow-lg: 0 12px 32px rgba(0,0,0,0.45);
   --shimmer-line: rgba(255,255,255,0.5);
 
   --card-bg: #0c120c;
@@ -79,6 +83,7 @@
   --sheet-cell: #111d11;
 
   --accent-gold-text: #FEC503;
+  --marker-underline: transparent;
   --section-divider: rgba(255,255,255,0.06);
   --cta-ambient-glow: radial-gradient(ellipse at 50% 0%, rgba(0,152,253,0.3) 0%, rgba(0,208,1,0.15) 40%, rgba(254,197,3,0.1) 60%, transparent 75%);
   --hero-pill-bg: rgba(255,255,255,0.06);
@@ -88,22 +93,22 @@
   --background: #FFF8E9;
   --foreground: #18181b;
 
-  /* Cohesive warm beige palette across the whole site */
+  /* Cohesive warm beige palette + subtle studio dot-grid texture */
   --page-bg: #FFF8E9;
   --section-alt-bg: #F5ECD7;
-  --body-glow: radial-gradient(ellipse 75% 45% at 50% 0%, rgba(254,197,3,0.14), transparent);
+  --canvas-pattern: radial-gradient(rgba(24,24,27,0.07) 1px, transparent 1px);
+  --body-glow: radial-gradient(ellipse 75% 45% at 50% 0%, rgba(254,197,3,0.16), transparent);
 
   --text-primary: #18181b;
-  --text-secondary: #3f3f46;
+  --text-secondary: #27272a;
   --text-muted: #52525b;
-  --text-subtle: #71717a;
+  --text-subtle: #6b7280;
   --text-faint: #71717a;
 
-  /* Secondary sections now use warm dark-espresso text on #F5ECD7 sand */
   --alt-text-primary: #18181b;
-  --alt-text-secondary: #3f3f46;
+  --alt-text-secondary: #27272a;
   --alt-text-muted: #52525b;
-  --alt-text-subtle: #71717a;
+  --alt-text-subtle: #6b7280;
 
   --surface-glass: #FFFDF8;
   --surface-glass-md: #FFFDF8;
@@ -112,67 +117,71 @@
 
   /* Signature sleek charcoal pill navbar from reference */
   --surface-pill-nav: #18181b;
-  --nav-pill-border: rgba(24,24,27,0.9);
+  --nav-pill-border: #18181b;
   --nav-pill-text: rgba(255,255,255,0.88);
   --nav-pill-hover-bg: rgba(255,255,255,0.12);
   --nav-pill-hover-text: #ffffff;
   --surface-icon-box: #FFF8E9;
 
-  --border-glass: rgba(24,24,27,0.1);
-  --border-glass-strong: rgba(24,24,27,0.14);
+  --border-glass: rgba(24,24,27,0.14);
+  --border-glass-strong: #18181b;
   --border-subtle: rgba(24,24,27,0.1);
-  --border-faint: rgba(24,24,27,0.1);
-  --border-icon-box: rgba(24,24,27,0.12);
+  --border-faint: rgba(24,24,27,0.16);
+  --border-icon-box: #18181b;
 
-  --shadow-glass: 0 8px 28px -10px rgba(28,25,23,0.1);
-  --shadow-tile: 0 6px 20px -8px rgba(28,25,23,0.1);
+  --shadow-glass: 0 3px 0 #18181b;
+  --shadow-tile: 0 3px 0 #18181b;
+  --tactile-border: 1.5px solid #18181b;
+  --tactile-shadow: 3px 3px 0 #18181b;
+  --tactile-shadow-lg: 5px 5px 0 #18181b;
   --shimmer-line: rgba(255,255,255,0.35);
 
-  /* Warm ivory project cards on #F5ECD7 sand */
+  /* Tactile warm ivory project cards on #F5ECD7 sand */
   --card-bg: #FFFDF8;
   --card-bg-inner: #FFF8E9;
-  --card-media-bg: #F5ECD7;
-  --card-border: rgba(24,24,27,0.1);
+  --card-media-bg: #EFE5CE;
+  --card-border: #18181b;
   --card-tag-bg: #FFF8E9;
-  --card-tag-border: rgba(24,24,27,0.12);
+  --card-tag-border: rgba(24,24,27,0.22);
   --card-desc: #52525b;
-  --card-quote: #3f3f46;
+  --card-quote: #27272a;
 
   /* Crisp warm ivory CTA card on #FFF8E9 */
   --cta-card-bg: #FFFDF8;
-  --cta-card-border: rgba(24,24,27,0.1);
-  --cta-card-shadow: 0 18px 45px -20px rgba(28,25,23,0.12);
+  --cta-card-border: #18181b;
+  --cta-card-shadow: 5px 5px 0 #18181b;
 
   /* Warm gold CTA button */
   --btn-primary-bg: #FEC503;
   --btn-primary-fg: #18181b;
-  --btn-primary-border: rgba(24,24,27,0.15);
-  --btn-primary-shadow: 0 4px 14px -4px rgba(254,197,3,0.45);
+  --btn-primary-border: #18181b;
+  --btn-primary-shadow: 2px 2px 0 #18181b;
 
-  --btn-blue-bg: rgba(0,152,253,0.12);
-  --btn-blue-border: rgba(0,152,253,0.35);
-  --btn-blue-fg: #0369a1;
+  --btn-blue-bg: #0098FD;
+  --btn-blue-border: #18181b;
+  --btn-blue-fg: #ffffff;
 
-  --tech-icon-border: rgba(24,24,27,0.12);
-  --tech-icon-shadow: 0 8px 20px -8px rgba(28,25,23,0.12);
+  --tech-icon-border: #18181b;
+  --tech-icon-shadow: 3px 3px 0 #18181b;
 
   /* Warm ivory Testimonials container on #F5ECD7 sand */
   --testimonials-card-bg: #FFFDF8;
   --testimonials-item-bg: #FFF8E9;
-  --testimonials-border: rgba(24,24,27,0.1);
+  --testimonials-border: #18181b;
   --testimonials-fade: #FFFDF8;
   --testimonials-ctrl-bg: #FFF8E9;
-  --testimonials-ctrl-border: rgba(24,24,27,0.14);
-  --dot-inactive: rgba(24,24,27,0.2);
+  --testimonials-ctrl-border: #18181b;
+  --dot-inactive: rgba(24,24,27,0.22);
 
   --sheet-bg: #F5ECD7;
   --sheet-cell-head: #E6DCC3;
   --sheet-cell-alt: #EDE4CC;
   --sheet-cell: #FAF4E4;
 
-  --accent-gold-text: #B45309;
-  --section-divider: rgba(24,24,27,0.08);
-  --cta-ambient-glow: radial-gradient(ellipse at 50% 0%, rgba(254,197,3,0.22) 0%, rgba(0,152,253,0.12) 45%, transparent 75%);
+  --accent-gold-text: #18181b;
+  --marker-underline: rgba(254, 197, 3, 0.55);
+  --section-divider: rgba(24,24,27,0.12);
+  --cta-ambient-glow: radial-gradient(ellipse at 50% 0%, rgba(254,197,3,0.24) 0%, rgba(0,152,253,0.1) 45%, transparent 75%);
   --hero-pill-bg: #FFFDF8;
 }
 
@@ -190,6 +199,16 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
+.studio-canvas {
+  background-image: var(--canvas-pattern);
+  background-size: 22px 22px;
+}
+
 @keyframes shimmer {
   100% { transform: translateX(200%); }
+}
+
+@keyframes pulse-ring {
+  0%, 100% { transform: scale(1); opacity: 0.45; }
+  50% { transform: scale(1.12); opacity: 0.85; }
 }

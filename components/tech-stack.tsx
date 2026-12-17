@@ -57,7 +57,7 @@ export default function TechStack() {
   const INNER_BEGIN = "1s";
 
   return (
-    <section className="relative bg-[var(--page-bg)] px-4 py-20 sm:px-8" style={{ borderTop: "1px solid var(--section-divider)" }}>
+    <section className="relative bg-[var(--page-bg)] studio-canvas px-4 py-20 sm:px-8" style={{ borderTop: "1px solid var(--section-divider)" }}>
       <div className="mx-auto max-w-[1780px] text-center">
         <motion.h2
           {...(reduce
@@ -368,7 +368,7 @@ export default function TechStack() {
           {LEFT_ICONS.map((icon, i) => (
             <div
               key={`left-${i}`}
-              className="absolute flex items-center justify-center rounded-[18%] border border-[var(--tech-icon-border)] bg-white transition-all duration-300 hover:border-[#37ca37] hover:shadow-[0_0_24px_rgba(55,202,55,0.3)]"
+              className="absolute flex items-center justify-center rounded-[18%] border border-[var(--tech-icon-border)] bg-white transition-all duration-300 hover:scale-110 hover:border-[#37ca37] hover:shadow-[0_0_24px_rgba(55,202,55,0.3)]"
               style={{
                 width: "6.3%",
                 aspectRatio: "1/1",
@@ -406,7 +406,7 @@ export default function TechStack() {
           {RIGHT_ICONS.map((icon, i) => (
             <div
               key={`right-${i}`}
-              className="absolute flex items-center justify-center rounded-[18%] border border-[var(--tech-icon-border)] bg-white transition-all duration-300 hover:border-[#188bf6] hover:shadow-[0_0_24px_rgba(24,139,246,0.3)]"
+              className="absolute flex items-center justify-center rounded-[18%] border border-[var(--tech-icon-border)] bg-white transition-all duration-300 hover:scale-110 hover:border-[#188bf6] hover:shadow-[0_0_24px_rgba(24,139,246,0.3)]"
               style={{
                 width: "6.3%",
                 aspectRatio: "1/1",
@@ -456,7 +456,8 @@ export default function TechStack() {
               className="flex h-full w-full items-center justify-center rounded-full"
               style={{
                 background:
-                  "radial-gradient(circle, rgba(55,202,55,0.15) 0%, rgba(24,139,246,0.05) 60%, transparent 75%)",
+                  "radial-gradient(circle, rgba(55,202,55,0.18) 0%, rgba(24,139,246,0.08) 60%, transparent 75%)",
+                animation: "pulse-ring 3.5s ease-in-out infinite",
               }}
             >
               <div

@@ -21,7 +21,7 @@ export default async function WorkPage() {
   );
 
   return (
-    <main className="min-h-screen bg-[var(--page-bg)] px-8 pb-24 pt-36">
+    <main className="min-h-screen bg-[var(--page-bg)] studio-canvas px-8 pb-24 pt-36">
       <div className="mx-auto max-w-7xl">
         <Link
           href="/"
@@ -37,7 +37,15 @@ export default async function WorkPage() {
         <div className="mb-16">
           <h1 className="text-6xl font-black leading-none tracking-tight text-[var(--text-primary)] lg:text-7xl">
             Our{" "}
-            <span style={{ color: "var(--accent-gold-text)" }}>Work</span>
+            <span
+              className="inline-block px-1.5 rounded"
+              style={{
+                color: "var(--accent-gold-text)",
+                background: "linear-gradient(transparent 58%, var(--marker-underline) 58%)",
+              }}
+            >
+              Work
+            </span>
           </h1>
         </div>
 

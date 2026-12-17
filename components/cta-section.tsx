@@ -7,7 +7,7 @@ export default function CtaSection() {
   const reduce = useReducedMotion();
 
   return (
-    <section id="contact" className="relative bg-[var(--page-bg)] px-8 py-14" style={{ fontFamily: "var(--font-outfit)" }}>
+    <section id="contact" className="relative bg-[var(--page-bg)] studio-canvas px-8 py-14" style={{ fontFamily: "var(--font-outfit)", borderTop: "1px solid var(--section-divider)" }}>
       <div className="mx-auto max-w-7xl">
         <div
           className="relative overflow-hidden rounded-3xl px-6 py-10 sm:px-10 sm:py-12 lg:px-14"
@@ -39,7 +39,13 @@ export default function CtaSection() {
                 style={{ fontSize: "clamp(2rem, 3.5vw, 3rem)" }}
               >
                 Let&apos;s build something{" "}
-                <span className="inline-block break-words" style={{ color: "var(--accent-gold-text)" }}>
+                <span
+                  className="inline-block break-words px-1 rounded"
+                  style={{
+                    color: "var(--accent-gold-text)",
+                    background: "linear-gradient(transparent 58%, var(--marker-underline) 58%)",
+                  }}
+                >
                   remarkable.
                 </span>
               </motion.h2>

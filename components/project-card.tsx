@@ -61,13 +61,13 @@ export default function ProjectCard({
 
   return (
     <div
-      className="w-full rounded-[20px] overflow-hidden cursor-pointer transition-all duration-300"
+      className="w-full rounded-[20px] overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1"
       style={{
         background: "var(--card-bg)",
         border: cardHovered ? "1.5px solid #FEC503" : "1.5px solid var(--card-border)",
         boxShadow: cardHovered
           ? "0 0 0 1px rgba(254,197,3,0.45), 0 20px 40px -20px rgba(254,197,3,0.45)"
-          : "var(--shadow-glass)",
+          : "var(--tactile-shadow-lg)",
       }}
       onMouseEnter={() => setCardHovered(true)}
       onMouseLeave={() => setCardHovered(false)}

@@ -52,7 +52,7 @@ export default function PortfolioProjects() {
   const reduce = useReducedMotion();
 
   return (
-    <section id="work" className="relative bg-[var(--section-alt-bg)] px-8 py-24" style={{ borderTop: "1px solid var(--section-divider)" }}>
+    <section id="work" className="relative bg-[var(--section-alt-bg)] studio-canvas px-8 py-24" style={{ borderTop: "1px solid var(--section-divider)" }}>
       <div className="mx-auto max-w-7xl">
         {/* Heading */}
         <div className="relative mb-16 flex flex-col items-center gap-1">
@@ -98,8 +98,12 @@ export default function PortfolioProjects() {
         <div className="mt-16 flex justify-center">
           <a
             href="/work"
-            className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full px-8 py-4 text-sm font-bold transition-colors duration-300"
-            style={{ background: "#FEC503" }}
+            className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full px-8 py-4 text-sm font-bold transition-all duration-300 hover:-translate-y-0.5"
+            style={{
+              background: "#FEC503",
+              border: "1.5px solid var(--btn-primary-border)",
+              boxShadow: "var(--tactile-shadow)",
+            }}
           >
             <span
               className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"

@@ -131,7 +131,7 @@ export default function CategoryGrid({ categories }: { categories: Category[] })
       {filtered.map((cat) => (
         <div
           key={cat.id}
-          className="relative rounded-[20px] p-6 flex flex-col gap-4 transition-all duration-300"
+          className="relative rounded-[20px] p-6 flex flex-col gap-4 transition-all duration-300 hover:-translate-y-1"
           style={{
             background: "var(--surface-glass)",
             border: "1px solid var(--border-glass-strong)",

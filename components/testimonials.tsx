@@ -220,13 +220,14 @@ export default function Testimonials() {
   }
 
   return (
-    <section id="testimonials" className="relative bg-[var(--section-alt-bg)] px-8 py-24" style={{ fontFamily: "var(--font-outfit)", borderTop: "1px solid var(--section-divider)" }}>
+    <section id="testimonials" className="relative bg-[var(--section-alt-bg)] studio-canvas px-8 py-24" style={{ fontFamily: "var(--font-outfit)", borderTop: "1px solid var(--section-divider)" }}>
       <div className="mx-auto max-w-7xl">
         <div
-          className="relative rounded-3xl backdrop-blur-2xl overflow-hidden shadow-[0_0_80px_rgba(0,152,253,0.06),0_0_80px_rgba(254,197,3,0.06)] px-6 py-14 sm:px-10 lg:px-16"
+          className="relative rounded-3xl backdrop-blur-2xl overflow-hidden px-6 py-14 sm:px-10 lg:px-16"
           style={{
-            border: "1px solid var(--testimonials-border)",
+            border: "1.5px solid var(--testimonials-border)",
             background: "var(--testimonials-card-bg)",
+            boxShadow: "var(--tactile-shadow-lg)",
           }}
         >
           {/* inner tint */}
@@ -278,10 +279,10 @@ export default function Testimonials() {
               {/* controls */}
               <div className="flex items-center justify-between px-1">
                 <div className="flex gap-2">
-                  <button onClick={prev} className="w-9 h-9 rounded-full flex items-center justify-center text-[var(--alt-text-primary)] text-lg transition-all hover:scale-110"
-                    style={{ background: "var(--testimonials-ctrl-bg)", border: "1px solid var(--testimonials-ctrl-border)" }}>‹</button>
-                  <button onClick={next} className="w-9 h-9 rounded-full flex items-center justify-center text-[var(--alt-text-primary)] text-lg transition-all hover:scale-110"
-                    style={{ background: "var(--testimonials-ctrl-bg)", border: "1px solid var(--testimonials-ctrl-border)" }}>›</button>
+                  <button onClick={prev} className="w-9 h-9 rounded-full flex items-center justify-center text-[var(--alt-text-primary)] text-lg transition-all hover:scale-110 active:scale-95 cursor-pointer"
+                    style={{ background: "var(--testimonials-ctrl-bg)", border: "1.5px solid var(--testimonials-ctrl-border)", boxShadow: "var(--shadow-tile)" }}>‹</button>
+                  <button onClick={next} className="w-9 h-9 rounded-full flex items-center justify-center text-[var(--alt-text-primary)] text-lg transition-all hover:scale-110 active:scale-95 cursor-pointer"
+                    style={{ background: "var(--testimonials-ctrl-bg)", border: "1.5px solid var(--testimonials-ctrl-border)", boxShadow: "var(--shadow-tile)" }}>›</button>
                 </div>
                 <div className="flex gap-1.5 items-center">
                   {VIDEOS.map((_, i) => (

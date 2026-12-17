@@ -52,14 +52,18 @@ function MobileTile({
   cat,
   active,
   i,
+  onClick,
 }: {
   cat: (typeof CATEGORIES)[0];
   active: boolean;
   i: number;
+  onClick: () => void;
 }) {
   return (
-    <div
-      className="relative flex flex-col items-center gap-2 rounded-2xl p-3 overflow-hidden"
+    <button
+      type="button"
+      onClick={onClick}
+      className="relative flex flex-col items-center gap-2 rounded-2xl p-3 overflow-hidden text-left transition-transform duration-200 active:scale-95 cursor-pointer"
       style={{
         background: active ? `${cat.glow}18` : "var(--surface-glass-md)",
         border: active
@@ -105,7 +109,7 @@ function MobileTile({
           style={{ background: cat.glow }}
         />
       )}
-    </div>
+    </button>
   );
 }
 
@@ -146,10 +150,16 @@ export default function TypingHero() {
   const otherCats = CATEGORIES.filter((_, i) => i !== wordIndex);
   const isOtherCatsOdd = otherCats.length % 2 === 1;
 
+  function selectCategory(idx: number) {
+    setWordIndex(idx);
+    setSubIndex(CATEGORIES[idx].label.length);
+    setDeleting(false);
+  }
+
   return (
     <section
       id="typing-hero"
-      className="relative w-full bg-[var(--page-bg)] lg:h-screen lg:overflow-hidden"
+      className="relative w-full bg-[var(--page-bg)] studio-canvas lg:h-screen lg:overflow-hidden"
       style={{ fontFamily: "var(--font-outfit)" }}
     >
       <div className="flex flex-col lg:flex-row lg:absolute lg:inset-0 items-center gap-6 px-6 sm:px-10 lg:px-20 pt-48 pb-12 lg:pt-24 lg:pb-0">
@@ -184,8 +194,8 @@ export default function TypingHero() {
                 className="inline-flex items-center rounded-2xl"
                 style={{
                   background: "var(--hero-pill-bg)",
-                  border: `1px solid ${isLight ? `${active.glow}80` : "var(--border-glass-strong)"}`,
-                  boxShadow: isLight ? "0 4px 14px -4px rgba(28,25,23,0.1)" : "none",
+                  border: `1.5px solid ${isLight ? "#18181b" : "var(--border-glass-strong)"}`,
+                  boxShadow: isLight ? "3px 3px 0 #18181b" : "none",
                   backdropFilter: "blur(12px)",
                   padding: "0.05em 0.4em",
                   whiteSpace: "nowrap",
@@ -193,6 +203,7 @@ export default function TypingHero() {
                 }}
               >
                 {typedText}
+                <span className="ml-0.5 inline-block w-[2px] h-[0.85em] align-middle animate-pulse" style={{ background: isLight ? active.lightText : active.glow }} />
               </span>
             </span>
           </motion.h1>
@@ -225,10 +236,11 @@ export default function TypingHero() {
                   .getElementById("work")
                   ?.scrollIntoView({ behavior: "smooth" });
               }}
-              className="flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-medium text-black transition-all duration-300 hover:scale-105"
+              className="flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold text-black transition-all duration-300 hover:scale-105 active:scale-95"
               style={{
                 background: "#FEC503",
-                boxShadow: "0 0 24px rgba(254,197,3,0.35)",
+                border: isLight ? "1.5px solid #18181b" : "none",
+                boxShadow: isLight ? "3px 3px 0 #18181b" : "0 0 24px rgba(254,197,3,0.35)",
               }}
             >
               <svg
@@ -290,6 +302,7 @@ export default function TypingHero() {
                 cat={cat}
                 active={i === wordIndex}
                 i={i}
+                onClick={() => selectCategory(i)}
               />
             ))}
           </div>
@@ -301,6 +314,7 @@ export default function TypingHero() {
                 cat={cat}
                 active={3 + i === wordIndex}
                 i={3 + i}
+                onClick={() => selectCategory(3 + i)}
               />
             ))}
           </div>
@@ -331,8 +345,8 @@ export default function TypingHero() {
                 gridColumn: "1",
                 minHeight: 280,
                 background: "var(--surface-glass-md)",
-                border: `1.5px solid ${active.glow}50`,
-                boxShadow: `0 0 40px ${active.glow}20`,
+                border: isLight ? "1.5px solid #18181b" : `1.5px solid ${active.glow}50`,
+                boxShadow: isLight ? `5px 5px 0 #18181b` : `0 0 40px ${active.glow}20`,
               }}
             >
               {/* ambient glow */}
@@ -386,13 +400,17 @@ export default function TypingHero() {
           </AnimatePresence>
 
           {/* smaller cards — every other category */}
-          {otherCats.map((cat, i) => (
-            <motion.div
+          {otherCats.map((cat, i) => {
+            const catIndex = CATEGORIES.findIndex((c) => c.label === cat.label);
+            return (
+            <motion.button
+              type="button"
               key={cat.label}
+              onClick={() => selectCategory(catIndex)}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: i * 0.08 }}
-              className="relative flex items-center gap-3 rounded-2xl p-4 overflow-hidden"
+              className="relative flex items-center gap-3 rounded-2xl p-4 overflow-hidden text-left cursor-pointer transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0"
               style={{
                 background: "var(--surface-glass)",
                 border: "1.5px solid var(--border-faint)",
@@ -441,8 +459,9 @@ export default function TypingHero() {
                 className="absolute top-3 right-3 h-1.5 w-1.5 rounded-full"
                 style={{ background: cat.glow, opacity: 0.6 }}
               />
-            </motion.div>
-          ))}
+            </motion.button>
+            );
+          })}
         </motion.div>
       </div>
     </section>
