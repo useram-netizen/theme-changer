@@ -57,7 +57,7 @@ export default function TechStack() {
   const INNER_BEGIN = "1s";
 
   return (
-    <section className="relative bg-[var(--page-bg)] px-4 py-20 sm:px-8">
+    <section className="relative bg-[var(--page-bg)] px-4 py-20 sm:px-8" style={{ borderTop: "1px solid var(--section-divider)" }}>
       <div className="mx-auto max-w-[1780px] text-center">
         <motion.h2
           {...(reduce

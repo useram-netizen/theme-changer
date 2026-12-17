@@ -52,7 +52,7 @@ export default function PortfolioProjects() {
   const reduce = useReducedMotion();
 
   return (
-    <section id="work" className="relative bg-[var(--section-alt-bg)] px-8 py-24">
+    <section id="work" className="relative bg-[var(--section-alt-bg)] px-8 py-24" style={{ borderTop: "1px solid var(--section-divider)" }}>
       <div className="mx-auto max-w-7xl">
         {/* Heading */}
         <div className="relative mb-16 flex flex-col items-center gap-1">

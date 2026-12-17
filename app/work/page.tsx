@@ -37,7 +37,7 @@ export default async function WorkPage() {
         <div className="mb-16">
           <h1 className="text-6xl font-black leading-none tracking-tight text-[var(--text-primary)] lg:text-7xl">
             Our{" "}
-            <span style={{ color: "#FEC503" }}>Work</span>
+            <span style={{ color: "var(--accent-gold-text)" }}>Work</span>
           </h1>
         </div>
 

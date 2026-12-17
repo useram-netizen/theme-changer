@@ -20,10 +20,7 @@ export default function CtaSection() {
           {/* soft multi-brand ambient glow behind the heading */}
           <div
             className="pointer-events-none absolute -top-24 left-1/2 h-72 w-[80%] -translate-x-1/2"
-            style={{
-              background:
-                "radial-gradient(ellipse at 50% 0%, rgba(0,152,253,0.3) 0%, rgba(0,208,1,0.15) 40%, rgba(254,197,3,0.1) 60%, transparent 75%)",
-            }}
+            style={{ background: "var(--cta-ambient-glow)" }}
           />
 
           <div className="relative flex flex-col items-center gap-10 text-center">
@@ -42,7 +39,7 @@ export default function CtaSection() {
                 style={{ fontSize: "clamp(2rem, 3.5vw, 3rem)" }}
               >
                 Let&apos;s build something{" "}
-                <span className="inline-block break-words" style={{ color: "#FEC503" }}>
+                <span className="inline-block break-words" style={{ color: "var(--accent-gold-text)" }}>
                   remarkable.
                 </span>
               </motion.h2>

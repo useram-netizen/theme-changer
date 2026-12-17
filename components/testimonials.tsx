@@ -220,7 +220,7 @@ export default function Testimonials() {
   }
 
   return (
-    <section id="testimonials" className="relative bg-[var(--section-alt-bg)] px-8 py-24" style={{ fontFamily: "var(--font-outfit)" }}>
+    <section id="testimonials" className="relative bg-[var(--section-alt-bg)] px-8 py-24" style={{ fontFamily: "var(--font-outfit)", borderTop: "1px solid var(--section-divider)" }}>
       <div className="mx-auto max-w-7xl">
         <div
           className="relative rounded-3xl backdrop-blur-2xl overflow-hidden shadow-[0_0_80px_rgba(0,152,253,0.06),0_0_80px_rgba(254,197,3,0.06)] px-6 py-14 sm:px-10 lg:px-16"

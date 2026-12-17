@@ -8,36 +8,42 @@ const CATEGORIES = [
     label: "GoHighLevel",
     icon: "https://res.cloudinary.com/k73rnh8k/image/upload/v1784647671/kycw5ubzqp7konos4jve.png",
     glow: "#FEC503",
+    lightText: "#B45309",
     desc: "CRM & pipeline automation",
   },
   {
     label: "Automations",
     icon: "https://res.cloudinary.com/k73rnh8k/image/upload/v1784645972/snv5cwiwfnryo4jsxvna.png",
     glow: "#0098FD",
+    lightText: "#0369A1",
     desc: "End-to-end workflow systems",
   },
   {
     label: "Integrations",
     icon: "https://res.cloudinary.com/k73rnh8k/image/upload/v1784647154/epv8f94x2un0hlrnlh7t.png",
     glow: "#00D001",
+    lightText: "#15803D",
     desc: "Connect your entire stack",
   },
   {
     label: "AI Agents",
     icon: "https://res.cloudinary.com/k73rnh8k/image/upload/v1784647153/lhj6mbdb66kptnayrvne.png",
     glow: "#FEC503",
+    lightText: "#B45309",
     desc: "Intelligent autonomous systems",
   },
   {
     label: "Conversational AI",
     icon: "https://res.cloudinary.com/k73rnh8k/image/upload/v1784647153/g96arvfo3x0gokttlvyp.png",
     glow: "#0098FD",
+    lightText: "#0369A1",
     desc: "AI that talks, sells & supports",
   },
   {
     label: "CMS",
     icon: "https://res.cloudinary.com/k73rnh8k/image/upload/v1784665373/hhvio24z2gerdl494a1w.png",
     glow: "#00D001",
+    lightText: "#15803D",
     desc: "CMS website builds & management",
   },
 ];
@@ -107,6 +113,15 @@ export default function TypingHero() {
   const [wordIndex, setWordIndex] = useState(0);
   const [subIndex, setSubIndex] = useState(0);
   const [deleting, setDeleting] = useState(false);
+  const [isLight, setIsLight] = useState(false);
+
+  useEffect(() => {
+    const sync = () => setIsLight(document.documentElement.getAttribute("data-theme") === "light");
+    sync();
+    const obs = new MutationObserver(sync);
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => obs.disconnect();
+  }, []);
 
   useEffect(() => {
     const currentWord = CATEGORIES[wordIndex].label;
@@ -168,12 +183,13 @@ export default function TypingHero() {
               <span
                 className="inline-flex items-center rounded-2xl"
                 style={{
-                  background: "var(--surface-glass-md)",
-                  border: "1px solid var(--border-glass-strong)",
+                  background: "var(--hero-pill-bg)",
+                  border: `1px solid ${isLight ? `${active.glow}80` : "var(--border-glass-strong)"}`,
+                  boxShadow: isLight ? "0 4px 14px -4px rgba(28,25,23,0.1)" : "none",
                   backdropFilter: "blur(12px)",
                   padding: "0.05em 0.4em",
                   whiteSpace: "nowrap",
-                  color: active.glow,
+                  color: isLight ? active.lightText : active.glow,
                 }}
               >
                 {typedText}
@@ -329,7 +345,10 @@ export default function TypingHero() {
               <div>
                 <span
                   className="inline-block rounded-full px-3 py-1 text-xs font-semibold mb-4"
-                  style={{ background: `${active.glow}20`, color: active.glow }}
+                  style={{
+                    background: `${active.glow}22`,
+                    color: isLight ? active.lightText : active.glow,
+                  }}
                 >
                   Active
                 </span>
