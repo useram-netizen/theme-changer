@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import gsap from "gsap";
 
 export interface ProjectStat {
   icon: "users" | "eye" | "trending";
@@ -58,19 +59,52 @@ export default function ProjectCard({
 }: ProjectCardProps) {
   const [mediaHovered, setMediaHovered] = useState(false);
   const [cardHovered, setCardHovered] = useState(false);
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
+    const el = cardRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    gsap.to(el, {
+      rotateY: x * 6,
+      rotateX: -y * 6,
+      transformPerspective: 1000,
+      duration: 0.35,
+      ease: "power2.out",
+      overwrite: "auto",
+    });
+  }
+
+  function handleMouseLeave() {
+    setCardHovered(false);
+    const el = cardRef.current;
+    if (!el) return;
+    gsap.to(el, {
+      rotateY: 0,
+      rotateX: 0,
+      duration: 0.45,
+      ease: "power3.out",
+      overwrite: "auto",
+    });
+  }
 
   return (
     <div
-      className="w-full rounded-[20px] overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1"
+      ref={cardRef}
+      className="w-full rounded-[20px] overflow-hidden cursor-pointer transition-shadow duration-300"
       style={{
         background: "var(--card-bg)",
         border: cardHovered ? "1.5px solid #FEC503" : "1.5px solid var(--card-border)",
         boxShadow: cardHovered
           ? "0 0 0 1px rgba(254,197,3,0.45), 0 20px 40px -20px rgba(254,197,3,0.45)"
           : "var(--tactile-shadow-lg)",
+        transformStyle: "preserve-3d",
       }}
       onMouseEnter={() => setCardHovered(true)}
-      onMouseLeave={() => setCardHovered(false)}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
     >
       {/* Tags */}
       <div className="flex gap-2.5 px-[22px] pt-[18px] flex-wrap">

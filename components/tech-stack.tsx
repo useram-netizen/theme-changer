@@ -1,6 +1,9 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "motion/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const LEFT_ICONS = [
   {
@@ -47,6 +50,48 @@ const RIGHT_ICONS = [
 
 export default function TechStack() {
   const reduce = useReducedMotion();
+  const diagramRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (reduce) return;
+    gsap.registerPlugin(ScrollTrigger);
+    const root = diagramRef.current;
+    if (!root) return;
+
+    const ctx = gsap.context(() => {
+      const paths = root.querySelectorAll<SVGPathElement>("svg path");
+      paths.forEach((p) => {
+        const len = p.getTotalLength();
+        gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
+        gsap.to(p, {
+          strokeDashoffset: 0,
+          duration: 1.35,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: root,
+            start: "top 78%",
+            once: true,
+          },
+        });
+      });
+
+      const tiles = root.querySelectorAll<HTMLElement>("[data-tech-tile]");
+      gsap.from(tiles, {
+        scale: 0.75,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.08,
+        ease: "back.out(1.6)",
+        scrollTrigger: {
+          trigger: root,
+          start: "top 78%",
+          once: true,
+        },
+      });
+    }, root);
+
+    return () => ctx.revert();
+  }, [reduce]);
 
   // Two sync groups:
   // OUTER = row-1 (top) + row-4 (bottom) — move together
@@ -100,6 +145,7 @@ export default function TechStack() {
 
         {/* Diagram */}
         <div
+          ref={diagramRef}
           className="relative mx-auto w-full"
           style={{ maxWidth: 1780, aspectRatio: "1780 / 900" }}
         >
@@ -368,6 +414,7 @@ export default function TechStack() {
           {LEFT_ICONS.map((icon, i) => (
             <motion.div
               key={`left-${i}`}
+              data-tech-tile
               animate={reduce ? undefined : { y: [0, -5, 0] }}
               transition={reduce ? undefined : { duration: 3.2 + i * 0.35, repeat: Infinity, ease: "easeInOut", delay: i * 0.2 }}
               className="absolute flex items-center justify-center rounded-[18%] border border-[var(--tech-icon-border)] bg-white transition-all duration-300 hover:scale-110 hover:border-[#37ca37] hover:shadow-[0_0_24px_rgba(55,202,55,0.3)]"
@@ -408,6 +455,7 @@ export default function TechStack() {
           {RIGHT_ICONS.map((icon, i) => (
             <motion.div
               key={`right-${i}`}
+              data-tech-tile
               animate={reduce ? undefined : { y: [0, -5, 0] }}
               transition={reduce ? undefined : { duration: 3.2 + i * 0.35, repeat: Infinity, ease: "easeInOut", delay: 0.4 + i * 0.2 }}
               className="absolute flex items-center justify-center rounded-[18%] border border-[var(--tech-icon-border)] bg-white transition-all duration-300 hover:scale-110 hover:border-[#188bf6] hover:shadow-[0_0_24px_rgba(24,139,246,0.3)]"
@@ -460,24 +508,24 @@ export default function TechStack() {
               className="flex h-full w-full items-center justify-center rounded-full"
               style={{
                 background:
-                  "radial-gradient(circle, rgba(55,202,55,0.18) 0%, rgba(24,139,246,0.08) 60%, transparent 75%)",
-                animation: "pulse-ring 3.5s ease-in-out infinite",
+                  "radial-gradient(circle, rgba(55,202,55,0.22) 0%, rgba(24,139,246,0.12) 55%, transparent 72%)",
               }}
             >
               <div
                 className="flex items-center justify-center rounded-full"
                 style={{
-                  width: "78%",
-                  height: "78%",
+                  width: "80%",
+                  height: "80%",
                   background:
                     "linear-gradient(135deg, #37ca37 0%, #188bf6 100%)",
+                  border: "2px solid var(--tech-icon-border)",
                   boxShadow:
-                    "0 0 55px rgba(55,202,55,0.45), 0 0 110px rgba(24,139,246,0.25)",
+                    "0 0 36px rgba(55,202,55,0.35), 0 0 70px rgba(24,139,246,0.25)",
                 }}
               >
                 <div
                   className="flex items-center justify-center overflow-hidden rounded-full bg-white"
-                  style={{ width: "73%", height: "73%" }}
+                  style={{ width: "78%", height: "78%", border: "1.5px solid rgba(24,24,27,0.12)" }}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
