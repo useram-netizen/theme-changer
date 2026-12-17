@@ -107,16 +107,11 @@ export default function ImpactMetrics() {
               Why Automation Wins
             </p>
             <h2
-              className="font-black tracking-tight text-[var(--text-primary)]"
-              style={{ fontSize: "clamp(1.75rem, 3.2vw, 2.75rem)" }}
+              className="font-semibold tracking-tight text-[var(--text-primary)]"
+              style={{ fontSize: "clamp(1.9rem, 3.4vw, 3rem)" }}
             >
               Built for{" "}
-              <span
-                className="inline-block px-1.5 rounded"
-                style={{
-                  background: "linear-gradient(transparent 62%, var(--marker-underline) 62%)",
-                }}
-              >
+              <span className="font-editorial text-[1.12em]" style={{ color: "var(--accent-blue-text)" }}>
                 Speed &amp; Scale
               </span>
             </h2>
@@ -126,30 +121,33 @@ export default function ImpactMetrics() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {METRICS.map((m) => (
+        <div
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-b"
+          style={{ borderColor: "var(--section-divider)" }}
+        >
+          {METRICS.map((m, i) => (
             <div
               key={m.label}
               data-metric-card
-              className="relative flex flex-col justify-between rounded-2xl p-6 transition-transform duration-300 hover:-translate-y-1"
-              style={{
-                background: "var(--surface-glass)",
-                border: "var(--tactile-border)",
-                boxShadow: "var(--tactile-shadow)",
-              }}
+              className={`relative flex flex-col justify-between py-8 px-6 transition-colors duration-300 hover:bg-[var(--surface-glass)] ${
+                i > 0 ? "border-t sm:border-t-0 lg:border-l" : ""
+              } ${i === 2 ? "sm:border-t lg:border-t-0" : ""} ${
+                i === 1 || i === 3 ? "sm:border-l" : ""
+              }`}
+              style={{ borderColor: "var(--section-divider)" }}
             >
               <div
-                className="mb-5 h-1.5 w-12 rounded-full"
+                className="mb-6 h-1 w-8 rounded-full"
                 style={{ background: m.accent }}
               />
-              <div className="mb-2 text-4xl font-black tracking-tight text-[var(--text-primary)]">
+              <div className="mb-2 text-5xl font-semibold tracking-tight tabular-nums text-[var(--text-primary)]">
                 {m.prefix}
                 <span data-counter data-target={m.target}>
                   {m.target}
                 </span>
                 {m.suffix}
               </div>
-              <p className="text-sm font-bold text-[var(--text-primary)]">
+              <p className="text-sm font-semibold text-[var(--text-primary)]">
                 {m.label}
               </p>
               <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)]">

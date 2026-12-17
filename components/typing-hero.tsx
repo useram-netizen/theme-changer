@@ -162,10 +162,10 @@ export default function TypingHero() {
   return (
     <section
       id="typing-hero"
-      className="relative w-full bg-[var(--page-bg)] studio-canvas lg:min-h-[100dvh] lg:overflow-hidden"
+      className="relative w-full bg-[var(--page-bg)] overflow-x-hidden lg:h-[100dvh] lg:min-h-[680px] lg:max-h-[960px] lg:overflow-hidden"
       style={{ fontFamily: "var(--font-outfit)" }}
     >
-      <div className="relative z-10 flex flex-col lg:flex-row lg:min-h-[100dvh] items-center gap-6 px-6 sm:px-10 lg:px-20 pt-36 pb-12 lg:pt-24 lg:pb-12">
+      <div className="relative z-10 flex flex-col lg:flex-row lg:h-full items-center gap-6 px-6 sm:px-10 lg:px-20 pt-36 pb-12 lg:pt-24 lg:pb-12">
         {/* ── LEFT — text ── */}
         <div className="flex flex-col justify-center w-full lg:w-1/2 shrink-0">
           <motion.div
@@ -191,16 +191,16 @@ export default function TypingHero() {
           >
             The Force Behind
             <br />
-            <span className="inline-flex items-center gap-3 flex-wrap mt-1">
+            <span className="inline-flex items-center gap-3 flex-wrap mt-1 min-h-[2.6em] sm:min-h-[1.35em]">
               <span>Your</span>
               <span
-                className="inline-flex items-center rounded-2xl"
+                className="inline-flex items-center rounded-2xl min-h-[1.25em] min-w-[2ch] font-editorial"
                 style={{
                   background: isLight ? `${active.glow}1A` : "var(--hero-pill-bg)",
                   border: `1px solid ${isLight ? `${active.glow}55` : "var(--border-glass-strong)"}`,
                   boxShadow: isLight ? "0 8px 24px -10px rgba(28,25,23,0.12)" : "none",
                   backdropFilter: "blur(12px)",
-                  padding: "0.05em 0.4em",
+                  padding: "0.02em 0.42em",
                   whiteSpace: "nowrap",
                   color: isLight ? active.lightText : active.glow,
                 }}
@@ -339,19 +339,17 @@ export default function TypingHero() {
             gridTemplateRows: "auto auto auto",
           }}
         >
-          {/* Large featured card — active category, spans 2 rows */}
+          {/* Large featured card — active category, spans 2 rows (fixed height prevents layout shift) */}
+          <div style={{ gridRow: "1 / 3", gridColumn: "1", height: 290 }}>
           <AnimatePresence mode="wait">
             <motion.div
               key={`featured-${wordIndex}`}
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.4 }}
-              className="relative flex flex-col justify-between rounded-3xl p-6 overflow-hidden"
+              transition={{ duration: 0.35 }}
+              className="relative flex h-full flex-col justify-between rounded-3xl p-6 overflow-hidden"
               style={{
-                gridRow: "1 / 3",
-                gridColumn: "1",
-                minHeight: 280,
                 background: isLight ? "#FFFDF9" : "var(--surface-glass-md)",
                 border: isLight ? `1px solid ${active.glow}55` : `1.5px solid ${active.glow}50`,
                 boxShadow: isLight
@@ -408,6 +406,7 @@ export default function TypingHero() {
               </motion.div>
             </motion.div>
           </AnimatePresence>
+          </div>
 
           {/* smaller cards — every other category */}
           {otherCats.map((cat, i) => {

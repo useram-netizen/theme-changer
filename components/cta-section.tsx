@@ -40,11 +40,8 @@ export default function CtaSection() {
               >
                 Let&apos;s build something{" "}
                 <span
-                  className="inline-block break-words px-1.5 rounded"
-                  style={{
-                    color: "var(--accent-blue-text)",
-                    background: "linear-gradient(transparent 66%, var(--marker-underline) 66%)",
-                  }}
+                  className="inline-block break-words font-editorial text-[1.14em]"
+                  style={{ color: "var(--accent-blue-text)" }}
                 >
                   remarkable.
                 </span>

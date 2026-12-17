@@ -97,11 +97,11 @@ export default function AutomationWorkflow() {
             Live System Blueprint
           </span>
           <h2
-            className="font-black tracking-tight text-[var(--text-primary)]"
+            className="font-semibold tracking-tight text-[var(--text-primary)]"
             style={{ fontSize: "clamp(2rem, 3.6vw, 3.1rem)" }}
           >
             Let{" "}
-            <span style={{ color: "var(--accent-blue-text)" }}>Automation</span>{" "}
+            <span className="font-editorial text-[1.12em]" style={{ color: "var(--accent-blue-text)" }}>Automation</span>{" "}
             Handle the Busywork
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">

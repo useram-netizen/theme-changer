@@ -106,7 +106,7 @@ export default function TechStack() {
         >
           Deep Expertise.
           <br />
-          <span style={{ color: "var(--accent-blue-text)" }}>Future-Proof</span> Technology Stack.
+          <span className="font-editorial font-normal" style={{ color: "var(--accent-blue-text)" }}>Future-Proof</span> Technology Stack.
         </motion.h2>
 
         <motion.p
@@ -401,11 +401,9 @@ export default function TechStack() {
 
           {/* LEFT ICONS */}
           {LEFT_ICONS.map((icon, i) => (
-            <motion.div
+            <div
               key={`left-${i}`}
               data-tech-tile
-              animate={reduce ? undefined : { y: [0, -5, 0] }}
-              transition={reduce ? undefined : { duration: 3.2 + i * 0.35, repeat: Infinity, ease: "easeInOut", delay: i * 0.2 }}
               className="absolute flex items-center justify-center rounded-[18%] border border-[var(--tech-icon-border)] bg-white transition-all duration-300 hover:scale-110 hover:border-[#37ca37] hover:shadow-[0_0_24px_rgba(55,202,55,0.3)]"
               style={{
                 width: "6.3%",
@@ -418,9 +416,11 @@ export default function TechStack() {
               }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <motion.img
                 src={icon.src}
                 alt={icon.alt}
+                animate={reduce ? undefined : { y: [0, -3, 0] }}
+                transition={reduce ? undefined : { duration: 3.2 + i * 0.35, repeat: Infinity, ease: "easeInOut", delay: i * 0.2 }}
                 style={{ width: "56%", height: "56%", objectFit: "contain" }}
               />
               {/* dot on right edge, synced with icon */}
@@ -437,16 +437,14 @@ export default function TechStack() {
                   opacity: i === 0 || i === 3 ? 1 : 0.5,
                 }}
               />
-            </motion.div>
+            </div>
           ))}
 
           {/* RIGHT ICONS */}
           {RIGHT_ICONS.map((icon, i) => (
-            <motion.div
+            <div
               key={`right-${i}`}
               data-tech-tile
-              animate={reduce ? undefined : { y: [0, -5, 0] }}
-              transition={reduce ? undefined : { duration: 3.2 + i * 0.35, repeat: Infinity, ease: "easeInOut", delay: 0.4 + i * 0.2 }}
               className="absolute flex items-center justify-center rounded-[18%] border border-[var(--tech-icon-border)] bg-white transition-all duration-300 hover:scale-110 hover:border-[#188bf6] hover:shadow-[0_0_24px_rgba(24,139,246,0.3)]"
               style={{
                 width: "6.3%",
@@ -459,9 +457,11 @@ export default function TechStack() {
               }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <motion.img
                 src={icon.src}
                 alt={icon.alt}
+                animate={reduce ? undefined : { y: [0, -3, 0] }}
+                transition={reduce ? undefined : { duration: 3.2 + i * 0.35, repeat: Infinity, ease: "easeInOut", delay: 0.4 + i * 0.2 }}
                 style={{ width: "56%", height: "56%", objectFit: "contain" }}
               />
               {/* dot on left edge, synced with icon */}
@@ -478,7 +478,7 @@ export default function TechStack() {
                   opacity: i === 0 || i === 3 ? 1 : 0.5,
                 }}
               />
-            </motion.div>
+            </div>
           ))}
 
           {/* CENTER LOGO */}

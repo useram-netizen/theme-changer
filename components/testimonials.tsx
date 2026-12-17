@@ -253,7 +253,7 @@ export default function Testimonials() {
               style={{ fontSize: "clamp(2rem, 3.5vw, 3rem)" }}
             >
               What Our Clients Say About{" "}
-              <span style={{ color: "var(--accent-blue-text)" }}>VA Force</span>
+              <span className="font-editorial text-[1.12em]" style={{ color: "var(--accent-blue-text)" }}>VA Force</span>
             </motion.h2>
           </div>
 

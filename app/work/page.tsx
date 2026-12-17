@@ -38,11 +38,8 @@ export default async function WorkPage() {
           <h1 className="text-6xl font-black leading-none tracking-tight text-[var(--text-primary)] lg:text-7xl">
             Our{" "}
             <span
-              className="inline-block px-1.5 rounded"
-              style={{
-                color: "var(--accent-blue-text)",
-                background: "linear-gradient(transparent 66%, var(--marker-underline) 66%)",
-              }}
+              className="inline-block font-editorial text-[1.12em]"
+              style={{ color: "var(--accent-blue-text)" }}
             >
               Work
             </span>
