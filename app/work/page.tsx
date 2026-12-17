@@ -40,8 +40,8 @@ export default async function WorkPage() {
             <span
               className="inline-block px-1.5 rounded"
               style={{
-                color: "var(--accent-gold-text)",
-                background: "linear-gradient(transparent 58%, var(--marker-underline) 58%)",
+                color: "var(--accent-blue-text)",
+                background: "linear-gradient(transparent 66%, var(--marker-underline) 66%)",
               }}
             >
               Work

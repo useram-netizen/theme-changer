@@ -27,8 +27,8 @@ export default function CtaSection() {
             <div className="max-w-2xl">
               <motion.p
                 {...(reduce ? {} : { initial: { opacity: 0, y: 20 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true }, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } })}
-                className="mb-4 text-lg"
-                style={{ fontFamily: "var(--font-caveat)", color: "#FEC503" }}
+                className="mb-4 inline-block rounded-full px-4 py-1 text-base font-bold"
+                style={{ fontFamily: "var(--font-caveat)", background: "#FEC503", color: "#18181b", border: "1.5px solid #18181b" }}
               >
                 Ready when you are
               </motion.p>
@@ -40,10 +40,10 @@ export default function CtaSection() {
               >
                 Let&apos;s build something{" "}
                 <span
-                  className="inline-block break-words px-1 rounded"
+                  className="inline-block break-words px-1.5 rounded"
                   style={{
-                    color: "var(--accent-gold-text)",
-                    background: "linear-gradient(transparent 58%, var(--marker-underline) 58%)",
+                    color: "var(--accent-blue-text)",
+                    background: "linear-gradient(transparent 66%, var(--marker-underline) 66%)",
                   }}
                 >
                   remarkable.

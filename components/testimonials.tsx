@@ -108,8 +108,9 @@ function ScrollingCards() {
             className="relative rounded-2xl p-5 overflow-hidden"
             style={{
               background: "var(--testimonials-item-bg)",
-              border: `1px solid ${t.glow}40`,
-              boxShadow: `0 6px 20px -10px ${t.glow}25`,
+              border: `1.5px solid ${t.glow}65`,
+              borderLeft: `4px solid ${t.glow}`,
+              boxShadow: `0 6px 20px -10px ${t.glow}30`,
             }}
           >
             {/* glow blob */}
@@ -121,8 +122,12 @@ function ScrollingCards() {
             <p className="text-[var(--alt-text-secondary)] text-sm leading-relaxed mb-4">"{t.text}"</p>
             <div className="flex items-center gap-2">
               <div
-                className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-[var(--alt-text-primary)] shrink-0"
-                style={{ background: `${t.glow}30`, border: `1px solid ${t.glow}50` }}
+                className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0"
+                style={{
+                  background: t.glow,
+                  color: t.glow === "#FEC503" ? "#18181b" : "#ffffff",
+                  border: "1.5px solid #18181b",
+                }}
               >
                 {t.name[0].toUpperCase()}
               </div>
@@ -248,7 +253,8 @@ export default function Testimonials() {
               className="text-[var(--alt-text-primary)] font-semibold leading-tight tracking-tight"
               style={{ fontSize: "clamp(2rem, 3.5vw, 3rem)" }}
             >
-              What Our Clients Say About VA Force
+              What Our Clients Say About{" "}
+              <span style={{ color: "var(--accent-blue-text)" }}>VA Force</span>
             </motion.h2>
           </div>
 

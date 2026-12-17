@@ -74,15 +74,18 @@ export default function ProjectCard({
     >
       {/* Tags */}
       <div className="flex gap-2.5 px-[22px] pt-[18px] flex-wrap">
-        {tags.map((t) => (
+        {tags.map((t, idx) => {
+          const accents = ["rgba(0,152,253,0.14)", "rgba(254,197,3,0.22)", "rgba(0,208,1,0.14)"];
+          return (
           <span
             key={t}
             className="text-[11px] font-bold tracking-[0.04em] text-[var(--alt-text-primary)] px-[14px] py-[7px] rounded-full"
-            style={{ background: "var(--card-tag-bg)", border: "1px solid var(--card-tag-border)" }}
+            style={{ background: accents[idx % accents.length], border: "1px solid var(--card-tag-border)" }}
           >
             {t}
           </span>
-        ))}
+          );
+        })}
       </div>
 
       {/* Media + Body wrapper — becomes a row on md+ when horizontal */}

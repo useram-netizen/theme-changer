@@ -63,7 +63,8 @@ export default function PortfolioProjects() {
             from 2020 till today
           </span>
           <h2 className="text-4xl font-black tracking-tight text-[var(--alt-text-primary)] sm:text-5xl">
-            Recent Projects
+            Recent{" "}
+            <span style={{ color: "var(--accent-blue-text)" }}>Projects</span>
           </h2>
         </div>
 
