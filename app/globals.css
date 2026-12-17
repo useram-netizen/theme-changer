@@ -66,8 +66,11 @@
   --tech-icon-shadow: none;
 
   --testimonials-card-bg: rgba(255,255,255,0.05);
+  --testimonials-item-bg: rgba(255,255,255,0.03);
   --testimonials-border: rgba(255,255,255,0.1);
   --testimonials-fade: #000000;
+  --testimonials-ctrl-bg: rgba(255,255,255,0.08);
+  --testimonials-ctrl-border: rgba(255,255,255,0.15);
   --dot-inactive: rgba(255,255,255,0.25);
 
   --sheet-bg: #0a1a0a;
@@ -78,84 +81,88 @@
 
 :root[data-theme="light"] {
   --background: #FFF8E9;
-  --foreground: #0a0a0a;
+  --foreground: #18181b;
 
+  /* Cohesive warm beige palette across the whole site */
   --page-bg: #FFF8E9;
-  --section-alt-bg: #050505;
-  --body-glow: none;
+  --section-alt-bg: #F5ECD7;
+  --body-glow: radial-gradient(ellipse 75% 45% at 50% 0%, rgba(254,197,3,0.14), transparent);
 
-  --text-primary: #0a0a0a;
-  --text-secondary: #1f2937;
-  --text-muted: #4b5563;
-  --text-subtle: #6b7280;
-  --text-faint: #6b7280;
+  --text-primary: #18181b;
+  --text-secondary: #3f3f46;
+  --text-muted: #52525b;
+  --text-subtle: #71717a;
+  --text-faint: #71717a;
 
-  /* Dark-section text stays crisp white inside alternating dark sections */
-  --alt-text-primary: #ffffff;
-  --alt-text-secondary: #d1d5db;
-  --alt-text-muted: #9ca3af;
-  --alt-text-subtle: #6b7280;
+  /* Secondary sections now use warm dark-espresso text on #F5ECD7 sand */
+  --alt-text-primary: #18181b;
+  --alt-text-secondary: #3f3f46;
+  --alt-text-muted: #52525b;
+  --alt-text-subtle: #71717a;
 
-  --surface-glass: #ffffff;
-  --surface-glass-md: #ffffff;
-  --surface-glass-strong: #ffffff;
-  --surface-glass-hover: rgba(10,10,10,0.06);
+  --surface-glass: #FFFDF8;
+  --surface-glass-md: #FFFDF8;
+  --surface-glass-strong: #FFFDF8;
+  --surface-glass-hover: rgba(24,24,27,0.06);
 
-  /* Signature solid black pill navbar from reference */
-  --surface-pill-nav: #0a0a0a;
-  --nav-pill-border: #0a0a0a;
-  --nav-pill-text: rgba(255,255,255,0.85);
+  /* Signature sleek charcoal pill navbar from reference */
+  --surface-pill-nav: #18181b;
+  --nav-pill-border: rgba(24,24,27,0.9);
+  --nav-pill-text: rgba(255,255,255,0.88);
   --nav-pill-hover-bg: rgba(255,255,255,0.12);
   --nav-pill-hover-text: #ffffff;
   --surface-icon-box: #FFF8E9;
 
-  --border-glass: rgba(10,10,10,0.16);
-  --border-glass-strong: #111111;
-  --border-subtle: rgba(10,10,10,0.12);
-  --border-faint: #111111;
-  --border-icon-box: #111111;
+  --border-glass: rgba(24,24,27,0.1);
+  --border-glass-strong: rgba(24,24,27,0.14);
+  --border-subtle: rgba(24,24,27,0.1);
+  --border-faint: rgba(24,24,27,0.1);
+  --border-icon-box: rgba(24,24,27,0.12);
 
-  --shadow-glass: 0 3px 0 #111111;
-  --shadow-tile: 0 3px 0 #111111;
-  --shimmer-line: transparent;
+  --shadow-glass: 0 8px 28px -10px rgba(28,25,23,0.1);
+  --shadow-tile: 0 6px 20px -8px rgba(28,25,23,0.1);
+  --shimmer-line: rgba(255,255,255,0.35);
 
-  /* Alternating dark cards in Recent Projects stay rich dark on #050505 */
-  --card-bg: #0c120c;
-  --card-bg-inner: #0a120a;
-  --card-media-bg: #0d1a0d;
-  --card-border: #1a2e1a;
-  --card-tag-bg: #0e0b12;
-  --card-tag-border: #1a3a1a;
-  --card-desc: #9a94a3;
-  --card-quote: #c9c3ce;
+  /* Warm ivory project cards on #F5ECD7 sand */
+  --card-bg: #FFFDF8;
+  --card-bg-inner: #FFF8E9;
+  --card-media-bg: #F5ECD7;
+  --card-border: rgba(24,24,27,0.1);
+  --card-tag-bg: #FFF8E9;
+  --card-tag-border: rgba(24,24,27,0.12);
+  --card-desc: #52525b;
+  --card-quote: #3f3f46;
 
-  /* CTA card on cream: crisp white with bold black border + offset shadow */
-  --cta-card-bg: #ffffff;
-  --cta-card-border: #111111;
-  --cta-card-shadow: 0 4px 0 #111111;
+  /* Crisp warm ivory CTA card on #FFF8E9 */
+  --cta-card-bg: #FFFDF8;
+  --cta-card-border: rgba(24,24,27,0.1);
+  --cta-card-shadow: 0 18px 45px -20px rgba(28,25,23,0.12);
 
-  /* Warm gold CTA button from reference ("Book Free Strategy Call") */
-  --btn-primary-bg: #F6DF8D;
-  --btn-primary-fg: #0a0a0a;
-  --btn-primary-border: #111111;
-  --btn-primary-shadow: 0 2px 0 #111111;
+  /* Warm gold CTA button */
+  --btn-primary-bg: #FEC503;
+  --btn-primary-fg: #18181b;
+  --btn-primary-border: rgba(24,24,27,0.15);
+  --btn-primary-shadow: 0 4px 14px -4px rgba(254,197,3,0.45);
 
-  --btn-blue-bg: #0098FD;
-  --btn-blue-border: #111111;
-  --btn-blue-fg: #ffffff;
+  --btn-blue-bg: rgba(0,152,253,0.12);
+  --btn-blue-border: rgba(0,152,253,0.35);
+  --btn-blue-fg: #0369a1;
 
-  --tech-icon-border: #111111;
-  --tech-icon-shadow: 0 3px 0 #111111;
+  --tech-icon-border: rgba(24,24,27,0.12);
+  --tech-icon-shadow: 0 8px 20px -8px rgba(28,25,23,0.12);
 
-  /* Alternating dark Testimonials section */
-  --testimonials-card-bg: rgba(255,255,255,0.05);
-  --testimonials-border: rgba(255,255,255,0.1);
-  --testimonials-fade: #050505;
-  --dot-inactive: rgba(255,255,255,0.25);
+  /* Warm ivory Testimonials container on #F5ECD7 sand */
+  --testimonials-card-bg: #FFFDF8;
+  --testimonials-item-bg: #FFF8E9;
+  --testimonials-border: rgba(24,24,27,0.1);
+  --testimonials-fade: #FFFDF8;
+  --testimonials-ctrl-bg: #FFF8E9;
+  --testimonials-ctrl-border: rgba(24,24,27,0.14);
+  --dot-inactive: rgba(24,24,27,0.2);
 
-  --sheet-bg: #F5EEDB;
-  --sheet-cell-head: #E5DEC9;
-  --sheet-cell-alt: #EDE6D1;
+  --sheet-bg: #F5ECD7;
+  --sheet-cell-head: #E6DCC3;
+  --sheet-cell-alt: #EDE4CC;
   --sheet-cell: #FAF4E4;
 }
 

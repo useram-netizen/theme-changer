@@ -107,9 +107,9 @@ function ScrollingCards() {
             key={i}
             className="relative rounded-2xl p-5 overflow-hidden"
             style={{
-              background: "rgba(255,255,255,0.03)",
-              border: `1px solid ${t.glow}35`,
-              boxShadow: `0 0 24px ${t.glow}10`,
+              background: "var(--testimonials-item-bg)",
+              border: `1px solid ${t.glow}40`,
+              boxShadow: `0 6px 20px -10px ${t.glow}25`,
             }}
           >
             {/* glow blob */}
@@ -279,9 +279,9 @@ export default function Testimonials() {
               <div className="flex items-center justify-between px-1">
                 <div className="flex gap-2">
                   <button onClick={prev} className="w-9 h-9 rounded-full flex items-center justify-center text-[var(--alt-text-primary)] text-lg transition-all hover:scale-110"
-                    style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.15)" }}>‹</button>
+                    style={{ background: "var(--testimonials-ctrl-bg)", border: "1px solid var(--testimonials-ctrl-border)" }}>‹</button>
                   <button onClick={next} className="w-9 h-9 rounded-full flex items-center justify-center text-[var(--alt-text-primary)] text-lg transition-all hover:scale-110"
-                    style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.15)" }}>›</button>
+                    style={{ background: "var(--testimonials-ctrl-bg)", border: "1px solid var(--testimonials-ctrl-border)" }}>›</button>
                 </div>
                 <div className="flex gap-1.5 items-center">
                   {VIDEOS.map((_, i) => (
