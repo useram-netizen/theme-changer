@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import Magnetic from "./magnetic";
-import Hero3DFactory from "./hero-3d-factory";
+import Hero3DScene from "./hero-3d-scene";
 
 const CATEGORIES = [
   {
@@ -261,12 +261,12 @@ export default function TypingHero() {
           </motion.div>
         </div>
 
-        {/* ── RIGHT — Isometric 3D Automation Engine (desktop & mobile) ── */}
+        {/* ── RIGHT — Architectural Kinetic 3D Scene (desktop & mobile) ── */}
         <motion.div
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="relative w-full lg:w-1/2 shrink-0 h-[360px] sm:h-[440px] lg:h-[560px]"
+          className="relative w-full lg:w-1/2 shrink-0 h-[360px] sm:h-[440px] lg:h-[580px]"
           style={{
             WebkitMaskImage:
               "radial-gradient(ellipse 90% 88% at 50% 50%, black 60%, transparent 100%)",
@@ -274,7 +274,7 @@ export default function TypingHero() {
               "radial-gradient(ellipse 90% 88% at 50% 50%, black 60%, transparent 100%)",
           }}
         >
-          <Hero3DFactory />
+          <Hero3DScene activeColor={active.glow} />
         </motion.div>
       </div>
     </section>
