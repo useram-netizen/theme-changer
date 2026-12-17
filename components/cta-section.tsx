@@ -27,8 +27,8 @@ export default function CtaSection() {
             <div className="max-w-2xl">
               <motion.p
                 {...(reduce ? {} : { initial: { opacity: 0, y: 20 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true }, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } })}
-                className="mb-4 inline-block rounded-full px-4 py-1 text-base font-bold"
-                style={{ fontFamily: "var(--font-caveat)", background: "#FEC503", color: "#18181b", border: "1.5px solid #18181b" }}
+                className="mb-4 text-lg"
+                style={{ fontFamily: "var(--font-caveat)", color: "var(--accent-gold-text)" }}
               >
                 Ready when you are
               </motion.p>

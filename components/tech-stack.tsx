@@ -62,31 +62,20 @@ export default function TechStack() {
       const paths = root.querySelectorAll<SVGPathElement>("svg path");
       paths.forEach((p) => {
         const len = p.getTotalLength();
-        gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
-        gsap.to(p, {
-          strokeDashoffset: 0,
-          duration: 1.35,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: root,
-            start: "top 78%",
-            once: true,
+        gsap.fromTo(
+          p,
+          { strokeDasharray: len, strokeDashoffset: len },
+          {
+            strokeDashoffset: 0,
+            duration: 1.2,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: root,
+              start: "top 92%",
+              once: true,
+            },
           },
-        });
-      });
-
-      const tiles = root.querySelectorAll<HTMLElement>("[data-tech-tile]");
-      gsap.from(tiles, {
-        scale: 0.75,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.08,
-        ease: "back.out(1.6)",
-        scrollTrigger: {
-          trigger: root,
-          start: "top 78%",
-          once: true,
-        },
+        );
       });
     }, root);
 
@@ -518,9 +507,9 @@ export default function TechStack() {
                   height: "80%",
                   background:
                     "linear-gradient(135deg, #37ca37 0%, #188bf6 100%)",
-                  border: "2px solid var(--tech-icon-border)",
+                  border: "1px solid var(--tech-icon-border)",
                   boxShadow:
-                    "0 0 36px rgba(55,202,55,0.35), 0 0 70px rgba(24,139,246,0.25)",
+                    "0 8px 30px rgba(55,202,55,0.22), 0 8px 30px rgba(24,139,246,0.18)",
                 }}
               >
                 <div

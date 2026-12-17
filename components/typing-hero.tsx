@@ -196,9 +196,9 @@ export default function TypingHero() {
               <span
                 className="inline-flex items-center rounded-2xl"
                 style={{
-                  background: isLight ? `${active.glow}24` : "var(--hero-pill-bg)",
-                  border: `1.5px solid ${isLight ? "#18181b" : "var(--border-glass-strong)"}`,
-                  boxShadow: isLight ? "3px 3px 0 #18181b" : "none",
+                  background: isLight ? `${active.glow}1A` : "var(--hero-pill-bg)",
+                  border: `1px solid ${isLight ? `${active.glow}55` : "var(--border-glass-strong)"}`,
+                  boxShadow: isLight ? "0 8px 24px -10px rgba(28,25,23,0.12)" : "none",
                   backdropFilter: "blur(12px)",
                   padding: "0.05em 0.4em",
                   whiteSpace: "nowrap",
@@ -243,8 +243,9 @@ export default function TypingHero() {
                 className="flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold text-black transition-all duration-300 hover:scale-105 active:scale-95"
                 style={{
                   background: "#FEC503",
-                  border: isLight ? "1.5px solid #18181b" : "none",
-                  boxShadow: isLight ? "3px 3px 0 #18181b" : "0 0 24px rgba(254,197,3,0.35)",
+                  boxShadow: isLight
+                    ? "0 10px 26px -8px rgba(254,197,3,0.45)"
+                    : "0 0 24px rgba(254,197,3,0.35)",
                 }}
               >
                 <svg
@@ -351,9 +352,11 @@ export default function TypingHero() {
                 gridRow: "1 / 3",
                 gridColumn: "1",
                 minHeight: 280,
-                background: isLight ? `${active.glow}18` : "var(--surface-glass-md)",
-                border: isLight ? "1.5px solid #18181b" : `1.5px solid ${active.glow}50`,
-                boxShadow: isLight ? `5px 5px 0 ${active.glow}` : `0 0 40px ${active.glow}20`,
+                background: isLight ? "#FFFDF9" : "var(--surface-glass-md)",
+                border: isLight ? `1px solid ${active.glow}55` : `1.5px solid ${active.glow}50`,
+                boxShadow: isLight
+                  ? `0 22px 48px -18px ${active.glow}40, 0 4px 12px -2px rgba(28,25,23,0.05)`
+                  : `0 0 40px ${active.glow}20`,
               }}
             >
               {/* ambient glow */}
@@ -367,9 +370,8 @@ export default function TypingHero() {
                 <span
                   className="inline-block rounded-full px-3 py-1 text-xs font-semibold mb-4"
                   style={{
-                    background: isLight ? active.glow : `${active.glow}20`,
-                    color: isLight ? "#18181b" : active.glow,
-                    border: isLight ? "1.5px solid #18181b" : "none",
+                    background: `${active.glow}22`,
+                    color: isLight ? active.lightText : active.glow,
                   }}
                 >
                   Active
@@ -420,8 +422,8 @@ export default function TypingHero() {
               transition={{ duration: 0.4, delay: i * 0.08 }}
               className="relative flex items-center gap-3 rounded-2xl p-4 overflow-hidden text-left cursor-pointer transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0"
               style={{
-                background: isLight ? `${cat.glow}14` : "var(--surface-glass)",
-                border: "1.5px solid var(--border-faint)",
+                background: "var(--surface-glass)",
+                border: "1px solid var(--border-faint)",
                 boxShadow: "var(--shadow-tile)",
                 gridColumn:
                   isOtherCatsOdd && i === otherCats.length - 1

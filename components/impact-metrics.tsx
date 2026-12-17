@@ -51,18 +51,22 @@ export default function ImpactMetrics() {
 
     const ctx = gsap.context(() => {
       const cards = root.querySelectorAll<HTMLElement>("[data-metric-card]");
-      gsap.from(cards, {
-        y: 32,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.1,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: root,
-          start: "top 82%",
-          once: true,
+      gsap.fromTo(
+        cards,
+        { y: 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.65,
+          stagger: 0.08,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: root,
+            start: "top 92%",
+            once: true,
+          },
         },
-      });
+      );
 
       const counters = root.querySelectorAll<HTMLElement>("[data-counter]");
       counters.forEach((el) => {
@@ -70,11 +74,11 @@ export default function ImpactMetrics() {
         const obj = { val: 0 };
         gsap.to(obj, {
           val: end,
-          duration: 1.5,
+          duration: 1.4,
           ease: "power2.out",
           scrollTrigger: {
             trigger: root,
-            start: "top 82%",
+            start: "top 92%",
             once: true,
           },
           onUpdate: () => {

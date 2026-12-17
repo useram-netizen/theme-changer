@@ -88,13 +88,12 @@ export default function AutomationWorkflow() {
           <span
             className="mb-4 inline-flex items-center gap-2 rounded-full px-4 py-1 text-xs font-bold uppercase tracking-wider"
             style={{
-              background: "#FEC503",
-              color: "#18181b",
-              border: "1.5px solid #18181b",
-              boxShadow: "2px 2px 0 #18181b",
+              background: "rgba(0,152,253,0.12)",
+              color: "var(--accent-blue-text)",
+              border: "1px solid rgba(0,152,253,0.24)",
             }}
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-[#18181b] animate-pulse" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#0098FD] animate-pulse" />
             Live System Blueprint
           </span>
           <h2
@@ -163,9 +162,9 @@ export default function AutomationWorkflow() {
                     <span
                       className="inline-flex h-8 w-8 items-center justify-center rounded-xl text-xs font-black"
                       style={{
-                        background: step.color,
-                        color: step.color === "#FEC503" ? "#18181b" : "#ffffff",
-                        border: "1.5px solid #18181b",
+                        background: `${step.color}20`,
+                        color: step.color === "#FEC503" ? "#B45309" : step.color,
+                        border: `1px solid ${step.color}40`,
                       }}
                     >
                       {step.step}
@@ -238,8 +237,8 @@ export default function AutomationWorkflow() {
                 className="shrink-0 rounded-2xl px-6 py-4 text-center"
                 style={{
                   background: "var(--surface-glass)",
-                  border: `1.5px solid ${active.color}`,
-                  boxShadow: `3px 3px 0 ${active.color}`,
+                  border: `1px solid ${active.color}45`,
+                  boxShadow: `0 12px 28px -12px ${active.color}35`,
                 }}
               >
                 <div className="text-2xl font-black text-[var(--text-primary)]">

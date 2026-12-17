@@ -108,9 +108,8 @@ function ScrollingCards() {
             className="relative rounded-2xl p-5 overflow-hidden"
             style={{
               background: "var(--testimonials-item-bg)",
-              border: `1.5px solid ${t.glow}65`,
-              borderLeft: `4px solid ${t.glow}`,
-              boxShadow: `0 6px 20px -10px ${t.glow}30`,
+              border: `1px solid ${t.glow}40`,
+              boxShadow: `0 8px 24px -12px ${t.glow}25`,
             }}
           >
             {/* glow blob */}
@@ -124,9 +123,9 @@ function ScrollingCards() {
               <div
                 className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0"
                 style={{
-                  background: t.glow,
-                  color: t.glow === "#FEC503" ? "#18181b" : "#ffffff",
-                  border: "1.5px solid #18181b",
+                  background: `${t.glow}22`,
+                  color: t.glow === "#FEC503" ? "#B45309" : t.glow,
+                  border: `1px solid ${t.glow}45`,
                 }}
               >
                 {t.name[0].toUpperCase()}
