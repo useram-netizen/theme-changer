@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { motion } from "motion/react";
 import { createClient } from "@/lib/supabase/client";
 import SearchBar from "./SearchBar";
 
@@ -132,8 +133,11 @@ export default function CategoryGrid({ categories }: { categories: Category[] })
         const badgeColors = ["#0098FD", "#FEC503", "#00D001"];
         const badge = badgeColors[idx % badgeColors.length];
         return (
-        <div
+        <motion.div
           key={cat.id}
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, delay: Math.min(idx * 0.03, 0.3) }}
           className="relative rounded-[20px] p-6 flex flex-col gap-4 transition-all duration-300 hover:-translate-y-1"
           style={{
             background: "var(--surface-glass)",
@@ -191,7 +195,7 @@ export default function CategoryGrid({ categories }: { categories: Category[] })
               </>
             )}
           </button>
-        </div>
+        </motion.div>
         );
       })}
       </div>

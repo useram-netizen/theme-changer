@@ -366,8 +366,10 @@ export default function TechStack() {
 
           {/* LEFT ICONS */}
           {LEFT_ICONS.map((icon, i) => (
-            <div
+            <motion.div
               key={`left-${i}`}
+              animate={reduce ? undefined : { y: [0, -5, 0] }}
+              transition={reduce ? undefined : { duration: 3.2 + i * 0.35, repeat: Infinity, ease: "easeInOut", delay: i * 0.2 }}
               className="absolute flex items-center justify-center rounded-[18%] border border-[var(--tech-icon-border)] bg-white transition-all duration-300 hover:scale-110 hover:border-[#37ca37] hover:shadow-[0_0_24px_rgba(55,202,55,0.3)]"
               style={{
                 width: "6.3%",
@@ -399,13 +401,15 @@ export default function TechStack() {
                   opacity: i === 0 || i === 3 ? 1 : 0.5,
                 }}
               />
-            </div>
+            </motion.div>
           ))}
 
           {/* RIGHT ICONS */}
           {RIGHT_ICONS.map((icon, i) => (
-            <div
+            <motion.div
               key={`right-${i}`}
+              animate={reduce ? undefined : { y: [0, -5, 0] }}
+              transition={reduce ? undefined : { duration: 3.2 + i * 0.35, repeat: Infinity, ease: "easeInOut", delay: 0.4 + i * 0.2 }}
               className="absolute flex items-center justify-center rounded-[18%] border border-[var(--tech-icon-border)] bg-white transition-all duration-300 hover:scale-110 hover:border-[#188bf6] hover:shadow-[0_0_24px_rgba(24,139,246,0.3)]"
               style={{
                 width: "6.3%",
@@ -437,7 +441,7 @@ export default function TechStack() {
                   opacity: i === 0 || i === 3 ? 1 : 0.5,
                 }}
               />
-            </div>
+            </motion.div>
           ))}
 
           {/* CENTER LOGO */}
