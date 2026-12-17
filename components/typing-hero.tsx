@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion } from "motion/react";
 import Magnetic from "./magnetic";
+import Hero3DFactory from "./hero-3d-factory";
 
 const CATEGORIES = [
   {
@@ -49,73 +50,6 @@ const CATEGORIES = [
   },
 ];
 
-function MobileTile({
-  cat,
-  active,
-  i,
-  onClick,
-}: {
-  cat: (typeof CATEGORIES)[0];
-  active: boolean;
-  i: number;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="relative flex flex-col items-center gap-2 rounded-2xl p-3 overflow-hidden text-left transition-transform duration-200 active:scale-95 cursor-pointer"
-      style={{
-        background: active
-          ? `${cat.glow}26`
-          : "var(--surface-glass-md)",
-        border: active
-          ? `1.5px solid ${cat.glow}`
-          : "1.5px solid var(--border-glass-strong)",
-        boxShadow: active ? `0 0 20px ${cat.glow}28` : "var(--shadow-tile)",
-      }}
-    >
-      {active && (
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background: `radial-gradient(ellipse 80% 60% at 50% 100%, ${cat.glow}15, transparent 70%)`,
-          }}
-        />
-      )}
-      <motion.img
-        src={cat.icon}
-        alt={cat.label}
-        animate={{ y: [0, -5, 0] }}
-        transition={{
-          duration: 3 + i * 0.3,
-          repeat: Infinity,
-          ease: "easeInOut",
-          delay: i * 0.2,
-        }}
-        style={{
-          width: 52,
-          height: 52,
-          objectFit: "contain",
-          position: "relative",
-        }}
-      />
-      <p className="text-[var(--text-primary)] text-xs font-semibold text-center leading-tight">
-        {cat.label}
-      </p>
-      <p className="text-[var(--text-subtle)] text-[10px] text-center leading-tight">
-        {cat.desc}
-      </p>
-      {active && (
-        <div
-          className="absolute top-2 right-2 h-1.5 w-1.5 rounded-full animate-pulse"
-          style={{ background: cat.glow }}
-        />
-      )}
-    </button>
-  );
-}
-
 export default function TypingHero() {
   const [wordIndex, setWordIndex] = useState(0);
   const [subIndex, setSubIndex] = useState(0);
@@ -150,8 +84,6 @@ export default function TypingHero() {
 
   const typedText = CATEGORIES[wordIndex].label.slice(0, subIndex);
   const active = CATEGORIES[wordIndex];
-  const otherCats = CATEGORIES.filter((_, i) => i !== wordIndex);
-  const isOtherCatsOdd = otherCats.length % 2 === 1;
 
   function selectCategory(idx: number) {
     setWordIndex(idx);
@@ -293,184 +225,56 @@ export default function TypingHero() {
               </a>
             </Magnetic>
           </motion.div>
-        </div>
-
-        {/* ── MOBILE — bento tile grid ── */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.55 }}
-          className="lg:hidden w-full mt-2"
-        >
-          {/* row 1 — 3 tiles */}
-          <div className="grid grid-cols-3 gap-3 mb-3">
-            {CATEGORIES.slice(0, 3).map((cat, i) => (
-              <MobileTile
-                key={cat.label}
-                cat={cat}
-                active={i === wordIndex}
-                i={i}
-                onClick={() => selectCategory(i)}
-              />
-            ))}
-          </div>
-          {/* row 2 — 3 tiles */}
-          <div className="grid grid-cols-3 gap-3">
-            {CATEGORIES.slice(3, 6).map((cat, i) => (
-              <MobileTile
-                key={cat.label}
-                cat={cat}
-                active={3 + i === wordIndex}
-                i={3 + i}
-                onClick={() => selectCategory(3 + i)}
-              />
-            ))}
-          </div>
-        </motion.div>
-
-        {/* ── RIGHT — bento grid (desktop) ── */}
-        <motion.div
-          initial={{ opacity: 0, x: 40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.7, delay: 0.3 }}
-          className="hidden lg:grid w-1/2 shrink-0 gap-3"
-          style={{
-            gridTemplateColumns: "1fr 1fr",
-            gridTemplateRows: "auto auto auto",
-          }}
-        >
-          {/* Large featured card — active category, spans 2 rows (fixed height prevents layout shift) */}
-          <div style={{ gridRow: "1 / 3", gridColumn: "1", height: 290 }}>
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={`featured-${wordIndex}`}
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.35 }}
-              className="relative flex h-full flex-col justify-between rounded-3xl p-6 overflow-hidden"
-              style={{
-                background: isLight ? "#FFFDF9" : "var(--surface-glass-md)",
-                border: isLight ? `1px solid ${active.glow}55` : `1.5px solid ${active.glow}50`,
-                boxShadow: isLight
-                  ? `0 22px 48px -18px ${active.glow}40, 0 4px 12px -2px rgba(28,25,23,0.05)`
-                  : `0 0 40px ${active.glow}20`,
-              }}
-            >
-              {/* ambient glow */}
-              <div
-                className="absolute inset-0 pointer-events-none"
-                style={{
-                  background: `radial-gradient(ellipse 80% 60% at 50% 100%, ${active.glow}18, transparent 70%)`,
-                }}
-              />
-              <div>
-                <span
-                  className="inline-block rounded-full px-3 py-1 text-xs font-semibold mb-4"
+          {/* Clickable category selector pills */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.55 }}
+            className="mt-8 flex flex-wrap items-center gap-2 max-w-lg"
+          >
+            {CATEGORIES.map((cat, i) => {
+              const isSelected = i === wordIndex;
+              return (
+                <button
+                  key={cat.label}
+                  type="button"
+                  onClick={() => selectCategory(i)}
+                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-all duration-200 cursor-pointer"
                   style={{
-                    background: `${active.glow}22`,
-                    color: isLight ? active.lightText : active.glow,
+                    background: isSelected ? `${cat.glow}22` : "var(--surface-glass)",
+                    border: `1px solid ${isSelected ? `${cat.glow}75` : "var(--border-glass)"}`,
+                    color: isSelected
+                      ? isLight
+                        ? cat.lightText
+                        : cat.glow
+                      : "var(--text-muted)",
                   }}
                 >
-                  Active
-                </span>
-                <p className="text-[var(--text-primary)] font-semibold text-lg leading-snug">
-                  {active.label}
-                </p>
-                <p className="text-[var(--text-subtle)] text-sm mt-1">{active.desc}</p>
-              </div>
-              {/* floating icon */}
-              <motion.div
-                animate={{ y: [0, -8, 0] }}
-                transition={{
-                  duration: 3.5,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-                className="relative flex items-end justify-center mt-4"
-              >
-                <div
-                  className="absolute bottom-0 left-1/2 -translate-x-1/2 rounded-full blur-2xl"
-                  style={{
-                    width: 80,
-                    height: 20,
-                    background: active.glow,
-                    opacity: 0.5,
-                  }}
-                />
-                <img
-                  src={active.icon}
-                  alt={active.label}
-                  style={{ width: 110, height: 110, objectFit: "contain" }}
-                />
-              </motion.div>
-            </motion.div>
-          </AnimatePresence>
-          </div>
-
-          {/* smaller cards — every other category */}
-          {otherCats.map((cat, i) => {
-            const catIndex = CATEGORIES.findIndex((c) => c.label === cat.label);
-            return (
-            <motion.button
-              type="button"
-              key={cat.label}
-              onClick={() => selectCategory(catIndex)}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: i * 0.08 }}
-              className="relative flex items-center gap-3 rounded-2xl p-4 overflow-hidden text-left cursor-pointer transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0"
-              style={{
-                background: "var(--surface-glass)",
-                border: "1px solid var(--border-faint)",
-                boxShadow: "var(--shadow-tile)",
-                gridColumn:
-                  isOtherCatsOdd && i === otherCats.length - 1
-                    ? "1 / -1"
-                    : undefined,
-              }}
-            >
-              <motion.div
-                animate={{ y: [0, -4, 0] }}
-                transition={{
-                  duration: 3 + i * 0.4,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: i * 0.3,
-                }}
-                className="relative shrink-0"
-              >
-                <div
-                  className="absolute bottom-0 left-1/2 -translate-x-1/2 rounded-full blur-lg"
-                  style={{
-                    width: 30,
-                    height: 8,
-                    background: cat.glow,
-                    opacity: 0.45,
-                  }}
-                />
-                <img
-                  src={cat.icon}
-                  alt={cat.label}
-                  style={{ width: 48, height: 48, objectFit: "contain" }}
-                />
-              </motion.div>
-              <div className="min-w-0">
-                <p className="text-[var(--text-primary)] text-sm font-medium truncate">
+                  <span
+                    className="h-1.5 w-1.5 rounded-full"
+                    style={{ background: cat.glow, opacity: isSelected ? 1 : 0.45 }}
+                  />
                   {cat.label}
-                </p>
-                <p className="text-[var(--text-subtle)] text-xs truncate mt-0.5">
-                  {cat.desc}
-                </p>
-              </div>
-              {/* subtle glow dot */}
-              <div
-                className="absolute top-3 right-3 h-1.5 w-1.5 rounded-full"
-                style={{ background: cat.glow, opacity: 0.6 }}
-              />
-            </motion.button>
-            );
-          })}
+                </button>
+              );
+            })}
+          </motion.div>
+        </div>
+
+        {/* ── RIGHT — Isometric 3D Automation Engine (desktop & mobile) ── */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.97 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="relative w-full lg:w-1/2 shrink-0 h-[360px] sm:h-[440px] lg:h-[560px]"
+          style={{
+            WebkitMaskImage:
+              "radial-gradient(ellipse 90% 88% at 50% 50%, black 60%, transparent 100%)",
+            maskImage:
+              "radial-gradient(ellipse 90% 88% at 50% 50%, black 60%, transparent 100%)",
+          }}
+        >
+          <Hero3DFactory />
         </motion.div>
       </div>
     </section>
