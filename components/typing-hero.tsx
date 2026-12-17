@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import ThreeNeuralCanvas from "./three-neural-canvas";
+import Magnetic from "./magnetic";
 
 const CATEGORIES = [
   {
@@ -162,11 +162,10 @@ export default function TypingHero() {
   return (
     <section
       id="typing-hero"
-      className="relative w-full bg-[var(--page-bg)] studio-canvas lg:h-screen lg:overflow-hidden"
+      className="relative w-full bg-[var(--page-bg)] studio-canvas lg:min-h-[100dvh] lg:overflow-hidden"
       style={{ fontFamily: "var(--font-outfit)" }}
     >
-      <ThreeNeuralCanvas />
-      <div className="relative z-10 flex flex-col lg:flex-row lg:absolute lg:inset-0 items-center gap-6 px-6 sm:px-10 lg:px-20 pt-48 pb-12 lg:pt-24 lg:pb-0">
+      <div className="relative z-10 flex flex-col lg:flex-row lg:min-h-[100dvh] items-center gap-6 px-6 sm:px-10 lg:px-20 pt-36 pb-12 lg:pt-24 lg:pb-12">
         {/* ── LEFT — text ── */}
         <div className="flex flex-col justify-center w-full lg:w-1/2 shrink-0">
           <motion.div
@@ -232,62 +231,66 @@ export default function TypingHero() {
             transition={{ duration: 0.6, delay: 0.45 }}
             className="flex flex-wrap items-center gap-3"
           >
-            <a
-              href="#work"
-              onClick={(e) => {
-                e.preventDefault();
-                document
-                  .getElementById("work")
-                  ?.scrollIntoView({ behavior: "smooth" });
-              }}
-              className="flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold text-black transition-all duration-300 hover:scale-105 active:scale-95"
-              style={{
-                background: "#FEC503",
-                border: isLight ? "1.5px solid #18181b" : "none",
-                boxShadow: isLight ? "3px 3px 0 #18181b" : "0 0 24px rgba(254,197,3,0.35)",
-              }}
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
+            <Magnetic>
+              <a
+                href="#work"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document
+                    .getElementById("work")
+                    ?.scrollIntoView({ behavior: "smooth" });
+                }}
+                className="flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold text-black transition-all duration-300 hover:scale-105 active:scale-95"
+                style={{
+                  background: "#FEC503",
+                  border: isLight ? "1.5px solid #18181b" : "none",
+                  boxShadow: isLight ? "3px 3px 0 #18181b" : "0 0 24px rgba(254,197,3,0.35)",
+                }}
               >
-                <rect x="2" y="3" width="20" height="14" rx="2" />
-                <path d="M8 21h8M12 17v4" />
-              </svg>
-              See Recent Projects
-            </a>
-            <a
-              href="#contact"
-              className="flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-medium text-[var(--text-primary)] transition-all duration-300 hover:scale-105"
-              style={{
-                background: "var(--surface-glass-strong)",
-                border: "1.5px solid var(--border-glass-strong)",
-                boxShadow: "var(--shadow-tile)",
-                backdropFilter: "blur(12px)",
-              }}
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <rect x="2" y="3" width="20" height="14" rx="2" />
+                  <path d="M8 21h8M12 17v4" />
+                </svg>
+                See Recent Projects
+              </a>
+            </Magnetic>
+            <Magnetic>
+              <a
+                href="#contact"
+                className="flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-medium text-[var(--text-primary)] transition-all duration-300 hover:scale-105"
+                style={{
+                  background: "var(--surface-glass-strong)",
+                  border: "1.5px solid var(--border-glass-strong)",
+                  boxShadow: "var(--shadow-tile)",
+                  backdropFilter: "blur(12px)",
+                }}
               >
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-              </svg>
-              Let's Connect
-            </a>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+                Let's Connect
+              </a>
+            </Magnetic>
           </motion.div>
         </div>
 

@@ -1,0 +1,160 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+const METRICS = [
+  {
+    prefix: "< ",
+    target: 10,
+    suffix: "s",
+    label: "AI Lead Response",
+    detail: "Instant SMS & voice follow-up before competitors even see the notification.",
+    accent: "#0098FD",
+  },
+  {
+    prefix: "",
+    target: 67,
+    suffix: "%",
+    label: "Calls Never Returned",
+    detail: "Industry missed-call drop-off that our 24/7 AI receptionists recover automatically.",
+    accent: "#FEC503",
+  },
+  {
+    prefix: "",
+    target: 100,
+    suffix: "%",
+    label: "CRM Pipeline Sync",
+    detail: "Every conversation, booking, and form routed into GoHighLevel with zero manual entry.",
+    accent: "#00D001",
+  },
+  {
+    prefix: "",
+    target: 50,
+    suffix: "+",
+    label: "Production Systems",
+    detail: "Custom automations, portals, and AI agents deployed for growing service businesses.",
+    accent: "#0098FD",
+  },
+];
+
+export default function ImpactMetrics() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const root = sectionRef.current;
+    if (!root) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const ctx = gsap.context(() => {
+      const cards = root.querySelectorAll<HTMLElement>("[data-metric-card]");
+      gsap.from(cards, {
+        y: 32,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: root,
+          start: "top 82%",
+          once: true,
+        },
+      });
+
+      const counters = root.querySelectorAll<HTMLElement>("[data-counter]");
+      counters.forEach((el) => {
+        const end = Number(el.dataset.target || "0");
+        const obj = { val: 0 };
+        gsap.to(obj, {
+          val: end,
+          duration: 1.5,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: root,
+            start: "top 82%",
+            once: true,
+          },
+          onUpdate: () => {
+            el.textContent = String(Math.round(obj.val));
+          },
+        });
+      });
+    }, root);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section
+      ref={sectionRef}
+      className="relative bg-[var(--page-bg)] studio-canvas px-6 py-20 sm:px-8"
+      style={{ fontFamily: "var(--font-outfit)" }}
+    >
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-12 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p
+              className="mb-2 text-xs font-bold uppercase tracking-[0.16em]"
+              style={{ color: "var(--accent-blue-text)" }}
+            >
+              Why Automation Wins
+            </p>
+            <h2
+              className="font-black tracking-tight text-[var(--text-primary)]"
+              style={{ fontSize: "clamp(1.75rem, 3.2vw, 2.75rem)" }}
+            >
+              Built for{" "}
+              <span
+                className="inline-block px-1.5 rounded"
+                style={{
+                  background: "linear-gradient(transparent 62%, var(--marker-underline) 62%)",
+                }}
+              >
+                Speed &amp; Scale
+              </span>
+            </h2>
+          </div>
+          <p className="max-w-md text-sm leading-relaxed text-[var(--text-muted)]">
+            Every second a lead waits costs conversion. We replace manual bottlenecks with deterministic systems.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {METRICS.map((m) => (
+            <div
+              key={m.label}
+              data-metric-card
+              className="relative flex flex-col justify-between rounded-2xl p-6 transition-transform duration-300 hover:-translate-y-1"
+              style={{
+                background: "var(--surface-glass)",
+                border: "var(--tactile-border)",
+                boxShadow: "var(--tactile-shadow)",
+              }}
+            >
+              <div
+                className="mb-5 h-1.5 w-12 rounded-full"
+                style={{ background: m.accent }}
+              />
+              <div className="mb-2 text-4xl font-black tracking-tight text-[var(--text-primary)]">
+                {m.prefix}
+                <span data-counter data-target={m.target}>
+                  {m.target}
+                </span>
+                {m.suffix}
+              </div>
+              <p className="text-sm font-bold text-[var(--text-primary)]">
+                {m.label}
+              </p>
+              <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)]">
+                {m.detail}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

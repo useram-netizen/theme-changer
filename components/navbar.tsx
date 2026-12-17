@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import ThemeToggle from "./theme-toggle";
+import Magnetic from "./magnetic";
 
 const LOGO_SRC =
   "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/XgKDe6KOSdIG9IWlQxy3/media/694591cc8cae8f7688f413a5.png";
@@ -149,18 +150,20 @@ export default function Navbar() {
 
         <div className="flex items-center gap-2.5 shrink-0">
           <ThemeToggle />
-          <a
-            href="/work"
-            className="shrink-0 rounded-full px-5 py-2 text-sm font-semibold transition-all hover:opacity-90 active:scale-95 cursor-pointer"
-            style={{
-              background: "var(--btn-primary-bg)",
-              color: "var(--btn-primary-fg)",
-              border: "1.5px solid var(--btn-primary-border)",
-              boxShadow: "var(--btn-primary-shadow)",
-            }}
-          >
-            Explore Work
-          </a>
+          <Magnetic strength={0.2}>
+            <a
+              href="/work"
+              className="inline-block shrink-0 rounded-full px-5 py-2 text-sm font-semibold transition-all hover:opacity-90 active:scale-95 cursor-pointer"
+              style={{
+                background: "var(--btn-primary-bg)",
+                color: "var(--btn-primary-fg)",
+                border: "1.5px solid var(--btn-primary-border)",
+                boxShadow: "var(--btn-primary-shadow)",
+              }}
+            >
+              Explore Work
+            </a>
+          </Magnetic>
         </div>
       </div>
     </nav>

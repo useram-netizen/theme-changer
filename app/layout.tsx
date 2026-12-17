@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Caveat, Outfit } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/navbar";
+import ScrollProgress from "@/components/scroll-progress";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -48,6 +49,7 @@ export default function RootLayout({
             __html: `(function(){try{var t=localStorage.getItem('vaf-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}else{document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();`,
           }}
         />
+        <ScrollProgress />
         <Navbar />
         {children}
       </body>

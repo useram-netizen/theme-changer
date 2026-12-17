@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import ProjectCard, { ProjectCardProps } from "@/components/project-card";
+import Magnetic from "@/components/magnetic";
 
 const projects: ProjectCardProps[] = [
   {
@@ -97,29 +98,31 @@ export default function PortfolioProjects() {
 
         {/* View All Projects button */}
         <div className="mt-16 flex justify-center">
-          <a
-            href="/work"
-            className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full px-8 py-4 text-sm font-bold transition-all duration-300 hover:-translate-y-0.5"
-            style={{
-              background: "#FEC503",
-              border: "1.5px solid var(--btn-primary-border)",
-              boxShadow: "var(--tactile-shadow)",
-            }}
-          >
-            <span
-              className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-              style={{ background: "#0098FD" }}
-            />
-            <span className="relative z-10 uppercase tracking-[0.12em] text-black transition-colors duration-300 group-hover:text-white">
-              View All Projects
-            </span>
-            <span className="relative z-10 flex h-7 w-7 items-center justify-center rounded-full bg-black/10 transition-all duration-300 group-hover:bg-white/20 group-hover:translate-x-2">
-              <svg viewBox="0 0 24 24" fill="none" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5 stroke-black transition-colors duration-300 group-hover:stroke-white">
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
-              </svg>
-            </span>
-          </a>
+          <Magnetic strength={0.22}>
+            <a
+              href="/work"
+              className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full px-8 py-4 text-sm font-bold transition-all duration-300 hover:-translate-y-0.5"
+              style={{
+                background: "#FEC503",
+                border: "1.5px solid var(--btn-primary-border)",
+                boxShadow: "var(--tactile-shadow)",
+              }}
+            >
+              <span
+                className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                style={{ background: "#0098FD" }}
+              />
+              <span className="relative z-10 uppercase tracking-[0.12em] text-black transition-colors duration-300 group-hover:text-white">
+                View All Projects
+              </span>
+              <span className="relative z-10 flex h-7 w-7 items-center justify-center rounded-full bg-black/10 transition-all duration-300 group-hover:bg-white/20 group-hover:translate-x-2">
+                <svg viewBox="0 0 24 24" fill="none" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5 stroke-black transition-colors duration-300 group-hover:stroke-white">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </span>
+            </a>
+          </Magnetic>
         </div>
       </div>
     </section>
