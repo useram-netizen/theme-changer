@@ -129,10 +129,7 @@ export default function CategoryGrid({ categories }: { categories: Category[] })
         <p className="text-gray-500 text-sm">No folders match &quot;{query}&quot;</p>
       ) : (
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {filtered.map((cat, idx) => {
-        const badgeColors = ["#0098FD", "#FEC503", "#00D001"];
-        const badge = badgeColors[idx % badgeColors.length];
-        return (
+      {filtered.map((cat, idx) => (
         <motion.div
           key={cat.id}
           initial={{ opacity: 0, y: 14 }}
@@ -155,9 +152,9 @@ export default function CategoryGrid({ categories }: { categories: Category[] })
           <div className="flex items-center gap-3">
             <div
               className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
-              style={{ background: badge, border: "1.5px solid #18181b" }}
+              style={{ background: "var(--surface-icon-box)", border: "1.5px solid var(--border-icon-box)" }}
             >
-              <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" style={{ stroke: badge === "#FEC503" ? "#18181b" : "#ffffff" }}>
+              <svg viewBox="0 0 24 24" fill="none" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 stroke-[var(--text-primary)]">
                 <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
               </svg>
             </div>
@@ -196,8 +193,7 @@ export default function CategoryGrid({ categories }: { categories: Category[] })
             )}
           </button>
         </motion.div>
-        );
-      })}
+      ))}
       </div>
       )}
     </div>
