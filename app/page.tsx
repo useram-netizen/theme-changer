@@ -1,6 +1,5 @@
 import TypingHero from "@/components/typing-hero";
 import BrandMarquee from "@/components/brand-marquee";
-import ImpactMetrics from "@/components/impact-metrics";
 import MeetFounder from "@/components/meet-founder";
 import PortfolioProjects from "@/components/portfolio-projects";
 import TechStack from "@/components/tech-stack";
@@ -13,7 +12,6 @@ export default function Home() {
     <>
       <TypingHero />
       <BrandMarquee />
-      <ImpactMetrics />
       {/* <MeetFounder /> */}
       <PortfolioProjects />
       <TechStack />
