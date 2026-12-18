@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion } from "motion/react";
+import dynamic from "next/dynamic";
+import { AnimatePresence, motion } from "motion/react";
 import gsap from "gsap";
 import Magnetic from "./magnetic";
-import SplineHeroScene from "./spline-hero-scene";
+
+const HeroArteryCanvas = dynamic(() => import("./hero-artery-canvas"), { ssr: false });
 
 const CATEGORIES = [
   {
@@ -51,15 +53,18 @@ const CATEGORIES = [
   },
 ];
 
-// Paste any Spline .splinecode URL here (from app.spline.design -> Export -> Code -> React)
-const SPLINE_SCENE_URL = process.env.NEXT_PUBLIC_SPLINE_HERO_URL || "";
+// Staggered horizontal offsets for the 5 inactive icons along the right-hand helix curve
+const ORBIT_OFFSETS = [0, 26, 40, 26, 0];
 
 export default function TypingHero() {
   const [wordIndex, setWordIndex] = useState(0);
   const [subIndex, setSubIndex] = useState(0);
   const [deleting, setDeleting] = useState(false);
   const [isLight, setIsLight] = useState(false);
+  const [paused, setPaused] = useState(false);
+
   const heroRef = useRef<HTMLElement>(null);
+  const ringTargetRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const sync = () => setIsLight(document.documentElement.getAttribute("data-theme") === "light");
@@ -75,17 +80,18 @@ export default function TypingHero() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         root.querySelectorAll("[data-hero-stagger]"),
-        { y: 22, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.7, stagger: 0.08, ease: "power3.out" },
+        { y: 20, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.85, stagger: 0.1, ease: "power3.out" },
       );
     }, root);
     return () => ctx.revert();
   }, []);
 
   useEffect(() => {
+    if (paused) return;
     const currentWord = CATEGORIES[wordIndex].label;
     if (!deleting && subIndex === currentWord.length) {
-      const t = setTimeout(() => setDeleting(true), 1400);
+      const t = setTimeout(() => setDeleting(true), 2200);
       return () => clearTimeout(t);
     }
     if (deleting && subIndex === 0) {
@@ -95,73 +101,95 @@ export default function TypingHero() {
     }
     const t = setTimeout(
       () => setSubIndex((i) => i + (deleting ? -1 : 1)),
-      deleting ? 40 : 80,
+      deleting ? 36 : 72,
     );
     return () => clearTimeout(t);
-  }, [subIndex, deleting, wordIndex]);
+  }, [subIndex, deleting, wordIndex, paused]);
 
-  const typedText = CATEGORIES[wordIndex].label.slice(0, subIndex);
   const active = CATEGORIES[wordIndex];
+  const typedText = active.label.slice(0, subIndex);
+
+  const otherServices = CATEGORIES.map((cat, idx) => ({ cat, idx })).filter(
+    ({ idx }) => idx !== wordIndex,
+  );
 
   function selectCategory(idx: number) {
     setWordIndex(idx);
     setSubIndex(CATEGORIES[idx].label.length);
     setDeleting(false);
+    setPaused(true);
+    setTimeout(() => setPaused(false), 6000);
   }
 
   return (
     <section
       ref={heroRef}
       id="typing-hero"
-      className="relative w-full bg-[var(--page-bg)] overflow-hidden min-h-[680px] lg:min-h-[100dvh] flex flex-col justify-center"
-      style={{ fontFamily: "var(--font-outfit)" }}
+      className="relative flex flex-col justify-center w-full overflow-hidden bg-[var(--page-bg)] min-h-[100dvh]"
+      style={{
+        fontFamily: "var(--font-outfit)",
+        padding: "clamp(104px, 12vh, 136px) clamp(20px, 4vw, 56px) clamp(32px, 5vh, 52px)",
+      }}
     >
-      {/* Optional Spline 3D scene if NEXT_PUBLIC_SPLINE_HERO_URL is set */}
-      {SPLINE_SCENE_URL && (
-        <div className="pointer-events-none absolute inset-0 z-0 opacity-90">
-          <SplineHeroScene sceneUrl={SPLINE_SCENE_URL} />
-        </div>
-      )}
+      {/* Artery-inspired WebGL Helix, Energy Ring & Bokeh Dust */}
+      <HeroArteryCanvas
+        isLight={isLight}
+        accentHex={active.glow}
+        ringTargetRef={ringTargetRef}
+      />
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pt-32 pb-16 sm:pt-36">
-        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+      {/* Soft ambient radial glow matched to Light (#FFF8E9) or Dark (#000000) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          zIndex: 1,
+          background: isLight
+            ? `radial-gradient(36% 44% at 4% 22%, ${active.glow}22, transparent 70%), radial-gradient(38% 52% at 96% 46%, rgba(0,152,253,0.12), transparent 72%), radial-gradient(45% 30% at 40% 100%, rgba(254,197,3,0.12), transparent 70%)`
+            : `radial-gradient(36% 44% at 4% 22%, ${active.glow}24, transparent 70%), radial-gradient(38% 52% at 96% 46%, rgba(0,152,253,0.18), transparent 72%), radial-gradient(45% 30% at 40% 100%, rgba(254,197,3,0.14), transparent 70%)`,
+        }}
+      />
+
+      <div className="relative z-10 mx-auto w-full max-w-7xl grid grid-cols-1 lg:grid-cols-[1.02fr_0.98fr] items-center gap-12 lg:gap-8">
+        {/* LEFT COLUMN: Editorial Headline, CTAs & Service Ruler */}
+        <div className="max-w-xl">
           <div
             data-hero-stagger
-            className="mb-5 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-[var(--text-muted)]"
+            className="mb-6 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium"
             style={{
-              background: "var(--surface-glass-md)",
-              border: "1px solid var(--border-glass)",
-              backdropFilter: "blur(12px)",
+              background: "var(--surface-glass-strong)",
+              border: "1px solid var(--border-glass-strong)",
+              color: "var(--text-primary)",
+              backdropFilter: "blur(10px)",
             }}
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-[#00D001] animate-pulse" />
+            <span className="h-2 w-2 rounded-full bg-[#00D001] animate-pulse" />
             AI-Powered Agency
           </div>
 
           <h1
             data-hero-stagger
-            className="font-semibold leading-[1.1] tracking-tight text-[var(--text-primary)] mb-5"
-            style={{ fontSize: "clamp(2.35rem, 4.8vw, 4.25rem)" }}
+            className="font-semibold leading-[1.02] tracking-[-0.03em] text-[var(--text-primary)]"
+            style={{ fontSize: "clamp(2.4rem, 4.9vw, 4.4rem)" }}
           >
             The Force Behind
             <br />
-            <span className="inline-flex items-center justify-center gap-3 flex-wrap mt-1.5 min-h-[1.35em]">
+            <span className="inline-flex items-center gap-3 flex-wrap mt-2 min-h-[1.25em]">
               <span>Your</span>
               <span
-                className="inline-flex items-center rounded-2xl min-h-[1.25em] min-w-[2ch]"
+                className="inline-flex items-center rounded-2xl min-h-[1.18em] min-w-[2ch]"
                 style={{
                   background: isLight ? `${active.glow}1A` : "var(--hero-pill-bg)",
                   border: `1px solid ${isLight ? `${active.glow}55` : "var(--border-glass-strong)"}`,
-                  boxShadow: isLight ? "0 8px 24px -10px rgba(28,25,23,0.12)" : "none",
                   backdropFilter: "blur(12px)",
-                  padding: "0.05em 0.42em",
+                  padding: "0.03em 0.36em",
                   whiteSpace: "nowrap",
                   color: isLight ? active.lightText : active.glow,
                 }}
               >
                 {typedText}
                 <span
-                  className="ml-0.5 inline-block w-[2px] h-[0.85em] align-middle animate-pulse"
+                  className="ml-0.5 inline-block w-[2px] h-[0.82em] align-middle animate-pulse"
                   style={{ background: isLight ? active.lightText : active.glow }}
                 />
               </span>
@@ -170,17 +198,13 @@ export default function TypingHero() {
 
           <p
             data-hero-stagger
-            className="text-[var(--text-muted)] leading-relaxed mb-8 max-w-[46ch]"
-            style={{ fontSize: "clamp(0.95rem, 1.15vw, 1.1rem)" }}
+            className="mt-5 mb-8 text-base leading-relaxed text-[var(--text-muted)] max-w-[42ch]"
           >
-            We build the automation, AI, and systems that scale your business —
-            done for you.
+            We build the automation, AI agents, and CRM systems that scale your
+            business — done for you, running 24/7.
           </p>
 
-          <div
-            data-hero-stagger
-            className="flex flex-wrap items-center justify-center gap-3 mb-14"
-          >
+          <div data-hero-stagger className="flex flex-wrap gap-3">
             <Magnetic>
               <a
                 href="#work"
@@ -188,7 +212,7 @@ export default function TypingHero() {
                   e.preventDefault();
                   document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold text-black transition-all duration-300 hover:scale-105 active:scale-95"
+                className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-black transition-transform duration-200 hover:scale-105 active:scale-95"
                 style={{
                   background: "#FEC503",
                   boxShadow: isLight
@@ -196,111 +220,178 @@ export default function TypingHero() {
                     : "0 0 24px rgba(254,197,3,0.35)",
                 }}
               >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <rect x="2" y="3" width="20" height="14" rx="2" />
-                  <path d="M8 21h8M12 17v4" />
-                </svg>
                 See Recent Projects
               </a>
             </Magnetic>
             <Magnetic>
               <a
                 href="#contact"
-                className="flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-medium text-[var(--text-primary)] transition-all duration-300 hover:scale-105"
+                className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-[var(--text-primary)] transition-transform duration-200 hover:scale-105"
                 style={{
                   background: "var(--surface-glass-strong)",
                   border: "1px solid var(--border-glass-strong)",
-                  boxShadow: "var(--shadow-tile)",
                   backdropFilter: "blur(12px)",
                 }}
               >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                </svg>
                 Let&apos;s Connect
               </a>
             </Magnetic>
           </div>
+
+          {/* Artery-style Bottom Ruler & Active Index */}
+          <div data-hero-stagger className="mt-10 max-w-sm">
+            <div className="flex items-center justify-between text-xs mb-2">
+              <span
+                className="inline-flex items-center gap-2 rounded-lg px-2.5 py-1 font-medium"
+                style={{
+                  background: isLight ? `${active.glow}18` : "rgba(255,255,255,0.08)",
+                  border: `1px solid ${active.glow}55`,
+                  color: isLight ? active.lightText : active.glow,
+                }}
+              >
+                0{wordIndex + 1} · {active.label}
+              </span>
+              <span className="text-[var(--text-subtle)]">Click any icon to inspect</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              {CATEGORIES.map((cat, idx) => (
+                <button
+                  key={cat.label}
+                  type="button"
+                  aria-label={`Select ${cat.label}`}
+                  onClick={() => selectCategory(idx)}
+                  className="h-1.5 flex-1 rounded-full transition-all duration-300 cursor-pointer"
+                  style={{
+                    background:
+                      idx === wordIndex
+                        ? cat.glow
+                        : isLight
+                          ? "rgba(20, 20, 22, 0.14)"
+                          : "rgba(255, 255, 255, 0.16)",
+                  }}
+                />
+              ))}
+            </div>
+          </div>
         </div>
 
-        {/* Sleek 6-Service Interactive Dock */}
+        {/* RIGHT COLUMN: Energy Circle (Active Icon + Name) & Blinking Constellation Icons */}
         <div
           data-hero-stagger
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5"
+          className="relative flex flex-col sm:flex-row items-center justify-center lg:justify-between gap-8 sm:gap-6 py-4"
         >
-          {CATEGORIES.map((cat, i) => {
-            const isSelected = i === wordIndex;
-            return (
+          {/* Active Service Energy Circle — WebGL Ring wraps this exact element */}
+          <div
+            ref={ringTargetRef}
+            className="relative flex items-center justify-center rounded-full shrink-0"
+            style={{
+              width: "clamp(240px, 26vw, 320px)",
+              height: "clamp(240px, 26vw, 320px)",
+            }}
+          >
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={active.label}
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.92 }}
+                transition={{ duration: 0.35, ease: "easeOut" }}
+                className="relative z-10 flex flex-col items-center justify-center text-center px-6"
+              >
+                <motion.div
+                  animate={{ y: [0, -6, 0] }}
+                  transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
+                  className="mb-3 flex h-20 w-20 items-center justify-center rounded-2xl"
+                  style={{
+                    background: `${active.glow}1C`,
+                    border: `1px solid ${active.glow}45`,
+                    boxShadow: `0 12px 30px -10px ${active.glow}55`,
+                  }}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={active.icon}
+                    alt={active.label}
+                    className="h-12 w-12 object-contain"
+                  />
+                </motion.div>
+
+                <span
+                  className="text-[10px] font-semibold uppercase tracking-[0.2em] mb-1"
+                  style={{ color: isLight ? active.lightText : active.glow }}
+                >
+                  Core Capability
+                </span>
+                <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--text-primary)] leading-tight">
+                  {active.label}
+                </h2>
+                <p className="mt-1.5 text-xs text-[var(--text-muted)] max-w-[20ch] leading-snug">
+                  {active.desc}
+                </p>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Right-Side Blinking Service Icons along the Helix */}
+          <div className="flex sm:flex-col items-center sm:items-end justify-center gap-3 sm:gap-3.5">
+            {otherServices.map(({ cat, idx }, i) => (
               <motion.button
                 key={cat.label}
                 type="button"
-                onClick={() => selectCategory(i)}
-                whileHover={{ y: -4 }}
-                whileTap={{ scale: 0.98 }}
-                transition={{ duration: 0.2 }}
-                className="group relative flex flex-col items-center rounded-2xl p-4 text-center cursor-pointer transition-colors duration-300"
+                onClick={() => selectCategory(idx)}
+                whileHover={{ scale: 1.06, x: -4 }}
+                whileTap={{ scale: 0.96 }}
+                className="group relative flex items-center gap-3 rounded-2xl px-3 py-2.5 sm:px-3.5 cursor-pointer transition-colors"
                 style={{
-                  background: isSelected
-                    ? isLight
-                      ? "#FFFDF9"
-                      : "rgba(255,255,255,0.08)"
-                    : "var(--surface-glass)",
-                  border: isSelected
-                    ? `1px solid ${cat.glow}`
-                    : "1px solid var(--border-glass)",
-                  boxShadow: isSelected
-                    ? `0 16px 34px -14px ${cat.glow}55`
-                    : "var(--shadow-tile)",
+                  transform: `translateX(-${ORBIT_OFFSETS[i] ?? 0}px)`,
+                  background: isLight
+                    ? "rgba(255, 253, 249, 0.86)"
+                    : "rgba(18, 19, 26, 0.72)",
+                  border: "1px solid var(--border-glass-strong)",
+                  boxShadow: "var(--shadow-tile)",
+                  backdropFilter: "blur(14px)",
                 }}
               >
+                {/* Blinking beacon dot */}
+                <span className="relative flex h-2.5 w-2.5 shrink-0">
+                  <span
+                    className="absolute inline-flex h-full w-full rounded-full opacity-75 animate-ping"
+                    style={{
+                      backgroundColor: cat.glow,
+                      animationDelay: `${i * 0.45}s`,
+                      animationDuration: "2.2s",
+                    }}
+                  />
+                  <span
+                    className="relative inline-flex h-2.5 w-2.5 rounded-full"
+                    style={{ backgroundColor: cat.glow }}
+                  />
+                </span>
+
+                {/* 3D Service Icon */}
                 <div
-                  className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110"
-                  style={{
-                    background: `${cat.glow}18`,
-                  }}
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110"
+                  style={{ background: `${cat.glow}18` }}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={cat.icon}
                     alt={cat.label}
-                    className="h-8 w-8 object-contain"
+                    className="h-6 w-6 object-contain"
                   />
                 </div>
-                <p className="text-xs font-semibold text-[var(--text-primary)] leading-tight">
-                  {cat.label}
-                </p>
-                <p className="mt-1 text-[11px] text-[var(--text-subtle)] leading-snug line-clamp-2">
-                  {cat.desc}
-                </p>
-                {isSelected && (
-                  <span
-                    className="mt-2.5 h-1 w-8 rounded-full"
-                    style={{ background: cat.glow }}
-                  />
-                )}
+
+                <div className="hidden sm:block text-left pr-1">
+                  <p className="text-xs font-semibold text-[var(--text-primary)] leading-tight whitespace-nowrap">
+                    {cat.label}
+                  </p>
+                  <p className="text-[10px] text-[var(--text-subtle)] leading-tight whitespace-nowrap">
+                    Activate
+                  </p>
+                </div>
               </motion.button>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </div>
     </section>
