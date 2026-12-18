@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "motion/react";
 import gsap from "gsap";
 import Magnetic from "./magnetic";
 
-const HeroArteryCanvas = dynamic(() => import("./hero-artery-canvas"), { ssr: false });
+const HeroFintarCanvas = dynamic(() => import("./hero-fintar-canvas"), { ssr: false });
 
 const CATEGORIES = [
   {
@@ -53,18 +53,17 @@ const CATEGORIES = [
   },
 ];
 
-// Staggered horizontal offsets for the 5 inactive icons along the right-hand helix curve
-const ORBIT_OFFSETS = [0, 26, 40, 26, 0];
-
 export default function TypingHero() {
   const [wordIndex, setWordIndex] = useState(0);
   const [subIndex, setSubIndex] = useState(0);
   const [deleting, setDeleting] = useState(false);
   const [isLight, setIsLight] = useState(false);
   const [paused, setPaused] = useState(false);
+  const [pulseNonce, setPulseNonce] = useState(0);
 
   const heroRef = useRef<HTMLElement>(null);
-  const ringTargetRef = useRef<HTMLDivElement>(null);
+  const iconAnchorRef = useRef<HTMLDivElement>(null);
+  const stairRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   useEffect(() => {
     const sync = () => setIsLight(document.documentElement.getAttribute("data-theme") === "light");
@@ -108,59 +107,164 @@ export default function TypingHero() {
 
   const active = CATEGORIES[wordIndex];
   const typedText = active.label.slice(0, subIndex);
-
-  const otherServices = CATEGORIES.map((cat, idx) => ({ cat, idx })).filter(
+  const stairServices = CATEGORIES.map((cat, idx) => ({ cat, idx })).filter(
     ({ idx }) => idx !== wordIndex,
   );
 
-  function selectCategory(idx: number) {
+  const selectCategory = useCallback((idx: number) => {
     setWordIndex(idx);
     setSubIndex(CATEGORIES[idx].label.length);
     setDeleting(false);
     setPaused(true);
+    setPulseNonce((n) => n + 1);
     setTimeout(() => setPaused(false), 6000);
-  }
+  }, []);
+
+  const handlePodiumIconClick = useCallback(() => {
+    setPulseNonce((n) => n + 1);
+    setWordIndex((prev) => {
+      const next = (prev + 1) % CATEGORIES.length;
+      setSubIndex(CATEGORIES[next].label.length);
+      setDeleting(false);
+      return next;
+    });
+    setPaused(true);
+    setTimeout(() => setPaused(false), 6000);
+  }, []);
 
   return (
     <section
       ref={heroRef}
       id="typing-hero"
-      className="relative flex flex-col justify-center w-full overflow-hidden bg-[var(--page-bg)] min-h-[100dvh]"
+      className="relative flex flex-col justify-center w-full overflow-hidden bg-[var(--page-bg)] min-h-[100dvh] pt-28 pb-72 lg:py-24"
       style={{
         fontFamily: "var(--font-outfit)",
-        padding: "clamp(104px, 12vh, 136px) clamp(20px, 4vw, 56px) clamp(32px, 5vh, 52px)",
+        paddingLeft: "clamp(20px, 4vw, 56px)",
+        paddingRight: "clamp(20px, 4vw, 56px)",
       }}
     >
-      {/* Artery-inspired WebGL Helix, Energy Ring & Bokeh Dust */}
-      <HeroArteryCanvas
+      {/* Minimal 5-Tier Podium & Studio Glow (stairs dynamically colored by active service) */}
+      <HeroFintarCanvas
         isLight={isLight}
         accentHex={active.glow}
-        ringTargetRef={ringTargetRef}
+        pulseNonce={pulseNonce}
+        iconAnchorRef={iconAnchorRef}
+        stairRefs={stairRefs}
       />
 
-      {/* Soft ambient radial glow matched to Light (#FFF8E9) or Dark (#000000) */}
+      {/* Active 3D Service Icon + Tagline Floating Above the Podium */}
       <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          zIndex: 1,
-          background: isLight
-            ? `radial-gradient(36% 44% at 4% 22%, ${active.glow}22, transparent 70%), radial-gradient(38% 52% at 96% 46%, rgba(0,152,253,0.12), transparent 72%), radial-gradient(45% 30% at 40% 100%, rgba(254,197,3,0.12), transparent 70%)`
-            : `radial-gradient(36% 44% at 4% 22%, ${active.glow}24, transparent 70%), radial-gradient(38% 52% at 96% 46%, rgba(0,152,253,0.18), transparent 72%), radial-gradient(45% 30% at 40% 100%, rgba(254,197,3,0.14), transparent 70%)`,
-        }}
-      />
+        ref={iconAnchorRef}
+        className="pointer-events-auto absolute left-0 top-0 z-20 flex flex-col items-center cursor-pointer select-none"
+        style={{ willChange: "transform" }}
+        onClick={handlePodiumIconClick}
+      >
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={active.label}
+            initial={{ opacity: 0, y: 16, scale: 0.86 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -12, scale: 0.9 }}
+            transition={{ duration: 0.35, ease: "easeOut" }}
+            className="flex flex-col items-center"
+          >
+            <motion.div
+              animate={{ y: [0, -8, 0] }}
+              transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
+              className="relative flex items-center justify-center"
+            >
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 rounded-full blur-2xl opacity-45"
+                style={{ background: active.glow }}
+              />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={active.icon}
+                alt={active.label}
+                className="relative h-24 w-24 sm:h-32 sm:w-32 lg:h-36 lg:w-36 object-contain drop-shadow-[0_22px_28px_rgba(0,0,0,0.22)]"
+              />
+            </motion.div>
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl grid grid-cols-1 lg:grid-cols-[1.02fr_0.98fr] items-center gap-12 lg:gap-8">
-        {/* LEFT COLUMN: Editorial Headline, CTAs & Service Ruler */}
-        <div className="max-w-xl">
+            <div
+              className="mt-2 flex flex-col items-center rounded-2xl px-4 py-2 text-center backdrop-blur-md"
+              style={{
+                background: isLight ? "rgba(255, 253, 249, 0.86)" : "rgba(15, 18, 28, 0.82)",
+                border: `1px solid ${active.glow}66`,
+                boxShadow: `0 12px 28px -12px ${active.glow}80`,
+              }}
+            >
+              <div
+                className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold"
+                style={{ color: isLight ? active.lightText : active.glow }}
+              >
+                <span
+                  className="h-1.5 w-1.5 rounded-full animate-pulse"
+                  style={{ backgroundColor: active.glow }}
+                />
+                {active.label}
+              </div>
+              <p className="mt-0.5 text-[11px] text-[var(--text-muted)] whitespace-nowrap">
+                {active.desc}
+              </p>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      {/* 5 Other Services Seated Equally Along the 3D Stairs */}
+      {stairServices.map(({ cat, idx }, slotIdx) => (
+        <button
+          key={cat.label}
+          ref={(el) => {
+            stairRefs.current[slotIdx] = el;
+          }}
+          type="button"
+          onClick={() => selectCategory(idx)}
+          className="group pointer-events-auto absolute left-0 top-0 z-10 flex items-center gap-2 rounded-2xl px-2.5 py-2 sm:px-3 sm:py-2 text-left cursor-pointer transition-shadow duration-200 hover:z-30 hover:scale-105 active:scale-95"
+          style={{
+            willChange: "transform",
+            background: isLight
+              ? "rgba(255, 253, 249, 0.84)"
+              : "rgba(15, 18, 28, 0.78)",
+            border: "1px solid var(--border-glass-strong)",
+            boxShadow: `0 10px 24px -12px rgba(0,0,0,0.28), 0 0 0 1px ${cat.glow}22`,
+            backdropFilter: "blur(12px)",
+          }}
+        >
+          <div
+            className="relative flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110"
+            style={{ background: `${cat.glow}1F` }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={cat.icon}
+              alt={cat.label}
+              className="h-5 w-5 sm:h-6 sm:w-6 object-contain"
+            />
+          </div>
+          <div className="min-w-0 pr-0.5">
+            <p className="text-[11px] sm:text-xs font-semibold text-[var(--text-primary)] whitespace-nowrap leading-tight">
+              {cat.label}
+            </p>
+            <p className="hidden md:block text-[10px] text-[var(--text-subtle)] whitespace-nowrap leading-tight mt-0.5">
+              {cat.desc}
+            </p>
+          </div>
+        </button>
+      ))}
+
+      <div className="relative z-10 mx-auto w-full max-w-7xl grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] items-center gap-10 pointer-events-none">
+        {/* LEFT COLUMN: Editorial Headline, CTAs & 3D Service Icon Dock */}
+        <div className="max-w-xl pointer-events-auto">
           <div
             data-hero-stagger
-            className="mb-6 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium"
+            className="mb-5 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium"
             style={{
-              background: "var(--surface-glass-strong)",
+              background: isLight ? "rgba(255, 253, 249, 0.72)" : "rgba(18, 20, 30, 0.65)",
               border: "1px solid var(--border-glass-strong)",
               color: "var(--text-primary)",
-              backdropFilter: "blur(10px)",
+              backdropFilter: "blur(12px)",
             }}
           >
             <span className="h-2 w-2 rounded-full bg-[#00D001] animate-pulse" />
@@ -170,7 +274,7 @@ export default function TypingHero() {
           <h1
             data-hero-stagger
             className="font-semibold leading-[1.02] tracking-[-0.03em] text-[var(--text-primary)]"
-            style={{ fontSize: "clamp(2.4rem, 4.9vw, 4.4rem)" }}
+            style={{ fontSize: "clamp(2.4rem, 4.7vw, 4.25rem)" }}
           >
             The Force Behind
             <br />
@@ -179,8 +283,8 @@ export default function TypingHero() {
               <span
                 className="inline-flex items-center rounded-2xl min-h-[1.18em] min-w-[2ch]"
                 style={{
-                  background: isLight ? `${active.glow}1A` : "var(--hero-pill-bg)",
-                  border: `1px solid ${isLight ? `${active.glow}55` : "var(--border-glass-strong)"}`,
+                  background: isLight ? `${active.glow}1F` : "var(--hero-pill-bg)",
+                  border: `1px solid ${isLight ? `${active.glow}66` : "var(--border-glass-strong)"}`,
                   backdropFilter: "blur(12px)",
                   padding: "0.03em 0.36em",
                   whiteSpace: "nowrap",
@@ -198,7 +302,7 @@ export default function TypingHero() {
 
           <p
             data-hero-stagger
-            className="mt-5 mb-8 text-base leading-relaxed text-[var(--text-muted)] max-w-[42ch]"
+            className="mt-5 mb-7 text-base leading-relaxed text-[var(--text-muted)] max-w-[42ch]"
           >
             We build the automation, AI agents, and CRM systems that scale your
             business — done for you, running 24/7.
@@ -210,6 +314,7 @@ export default function TypingHero() {
                 href="#work"
                 onClick={(e) => {
                   e.preventDefault();
+                  setPulseNonce((n) => n + 1);
                   document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
                 }}
                 className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-black transition-transform duration-200 hover:scale-105 active:scale-95"
@@ -226,9 +331,10 @@ export default function TypingHero() {
             <Magnetic>
               <a
                 href="#contact"
+                onClick={() => setPulseNonce((n) => n + 1)}
                 className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-[var(--text-primary)] transition-transform duration-200 hover:scale-105"
                 style={{
-                  background: "var(--surface-glass-strong)",
+                  background: isLight ? "rgba(255, 253, 249, 0.72)" : "var(--surface-glass-strong)",
                   border: "1px solid var(--border-glass-strong)",
                   backdropFilter: "blur(12px)",
                 }}
@@ -237,232 +343,10 @@ export default function TypingHero() {
               </a>
             </Magnetic>
           </div>
-
-          {/* Artery-style Precision Micro-Tick Ruler & Active Index */}
-          <div data-hero-stagger className="mt-10 max-w-sm">
-            <div className="flex items-center justify-between text-xs mb-2.5">
-              <span
-                className="inline-flex items-center gap-2 rounded-lg px-2.5 py-1 font-medium backdrop-blur-md"
-                style={{
-                  background: isLight ? `${active.glow}18` : "rgba(255,255,255,0.08)",
-                  border: `1px solid ${active.glow}55`,
-                  color: isLight ? active.lightText : active.glow,
-                }}
-              >
-                0{wordIndex + 1} / 0{CATEGORIES.length} · {active.label}
-              </span>
-              <span className="text-[var(--text-subtle)]">Click any node to inspect</span>
-            </div>
-            <div className="relative pt-2">
-              {/* Fine Artery-style tick ruler */}
-              <div
-                aria-hidden="true"
-                className="h-3 w-full pointer-events-none"
-                style={{
-                  WebkitMaskImage: "linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent)",
-                  maskImage: "linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent)",
-                  background: isLight
-                    ? "repeating-linear-gradient(90deg, rgba(20,20,22,0.22) 0 1px, transparent 1px 7px) bottom/100% 52% no-repeat, repeating-linear-gradient(90deg, rgba(20,20,22,0.38) 0 1px, transparent 1px 35px) bottom/100% 100% no-repeat"
-                    : "repeating-linear-gradient(90deg, rgba(255,235,210,0.28) 0 1px, transparent 1px 7px) bottom/100% 52% no-repeat, repeating-linear-gradient(90deg, rgba(255,235,210,0.45) 0 1px, transparent 1px 35px) bottom/100% 100% no-repeat",
-                }}
-              />
-              {/* Glowing active needle */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute top-0 h-5 w-[2px] rounded-full transition-all duration-500 ease-out"
-                style={{
-                  left: `${((wordIndex + 0.5) / CATEGORIES.length) * 100}%`,
-                  transform: "translateX(-50%)",
-                  background: active.glow,
-                  boxShadow: `0 0 10px ${active.glow}`,
-                }}
-              />
-              {/* Clickable segments */}
-              <div className="mt-2 flex items-center gap-1.5">
-                {CATEGORIES.map((cat, idx) => (
-                  <button
-                    key={cat.label}
-                    type="button"
-                    aria-label={`Select ${cat.label}`}
-                    onClick={() => selectCategory(idx)}
-                    className="h-1.5 flex-1 rounded-full transition-all duration-300 cursor-pointer"
-                    style={{
-                      background:
-                        idx === wordIndex
-                          ? cat.glow
-                          : isLight
-                            ? "rgba(20, 20, 22, 0.14)"
-                            : "rgba(255, 255, 255, 0.16)",
-                    }}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
         </div>
 
-        {/* RIGHT COLUMN: Energy Circle (Active Icon + Name) & Blinking Constellation Icons */}
-        <div
-          data-hero-stagger
-          className="relative flex flex-col sm:flex-row items-center justify-center lg:justify-between gap-8 sm:gap-6 py-4"
-        >
-          {/* Active Service Energy Circle — WebGL Ring wraps this exact element */}
-          <div
-            ref={ringTargetRef}
-            className="relative flex items-center justify-center rounded-full shrink-0"
-            style={{
-              width: "clamp(248px, 26.5vw, 330px)",
-              height: "clamp(248px, 26.5vw, 330px)",
-            }}
-          >
-            {/* Precision Rotating HUD Dial Ring */}
-            <motion.svg
-              aria-hidden="true"
-              viewBox="0 0 200 200"
-              className="pointer-events-none absolute inset-3 h-[calc(100%-24px)] w-[calc(100%-24px)]"
-              animate={{ rotate: 360 }}
-              transition={{ duration: 36, repeat: Infinity, ease: "linear" }}
-            >
-              <circle
-                cx="100"
-                cy="100"
-                r="96"
-                fill="none"
-                stroke={isLight ? "rgba(20,20,22,0.12)" : "rgba(255,255,255,0.14)"}
-                strokeWidth="1"
-                strokeDasharray="3 6"
-              />
-              <circle
-                cx="100"
-                cy="100"
-                r="88"
-                fill="none"
-                stroke={active.glow}
-                strokeOpacity={isLight ? 0.35 : 0.4}
-                strokeWidth="1"
-                strokeDasharray="24 114"
-                strokeLinecap="round"
-              />
-            </motion.svg>
-
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={active.label}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.92 }}
-                transition={{ duration: 0.35, ease: "easeOut" }}
-                className="relative z-10 flex flex-col items-center justify-center text-center px-6"
-              >
-                <motion.div
-                  animate={{ y: [0, -6, 0] }}
-                  transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
-                  className="mb-3 flex h-20 w-20 items-center justify-center rounded-2xl"
-                  style={{
-                    background: `${active.glow}1C`,
-                    border: `1px solid ${active.glow}45`,
-                    boxShadow: `0 12px 30px -10px ${active.glow}55`,
-                  }}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={active.icon}
-                    alt={active.label}
-                    className="h-12 w-12 object-contain"
-                  />
-                </motion.div>
-
-                <span
-                  className="text-[10px] font-semibold uppercase tracking-[0.2em] mb-1"
-                  style={{ color: isLight ? active.lightText : active.glow }}
-                >
-                  0{wordIndex + 1} · Core System
-                </span>
-                <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--text-primary)] leading-tight">
-                  {active.label}
-                </h2>
-                <p className="mt-1.5 text-xs text-[var(--text-muted)] max-w-[20ch] leading-snug">
-                  {active.desc}
-                </p>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          {/* Right-Side Blinking Service Icons along the Helix */}
-          <div className="relative flex sm:flex-col items-center sm:items-end justify-center gap-3 sm:gap-3.5">
-            {/* Subtle curved orbital guide behind the right-side nodes on desktop */}
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 80 340"
-              className="pointer-events-none hidden sm:block absolute -left-8 top-2 h-[calc(100%-16px)] w-20 opacity-45"
-              fill="none"
-            >
-              <path
-                d="M70 10 C 12 85, 12 255, 70 330"
-                stroke={isLight ? "rgba(20,20,22,0.18)" : "rgba(255,255,255,0.2)"}
-                strokeWidth="1"
-                strokeDasharray="3 5"
-              />
-            </svg>
-            {otherServices.map(({ cat, idx }, i) => (
-              <motion.button
-                key={cat.label}
-                type="button"
-                onClick={() => selectCategory(idx)}
-                whileHover={{ scale: 1.06, x: -4 }}
-                whileTap={{ scale: 0.96 }}
-                className="group relative flex items-center gap-3 rounded-2xl px-3 py-2.5 sm:px-3.5 cursor-pointer transition-colors"
-                style={{
-                  transform: `translateX(-${ORBIT_OFFSETS[i] ?? 0}px)`,
-                  background: isLight
-                    ? "rgba(255, 253, 249, 0.86)"
-                    : "rgba(18, 19, 26, 0.72)",
-                  border: "1px solid var(--border-glass-strong)",
-                  boxShadow: "var(--shadow-tile)",
-                  backdropFilter: "blur(14px)",
-                }}
-              >
-                {/* Blinking beacon dot */}
-                <span className="relative flex h-2.5 w-2.5 shrink-0">
-                  <span
-                    className="absolute inline-flex h-full w-full rounded-full opacity-75 animate-ping"
-                    style={{
-                      backgroundColor: cat.glow,
-                      animationDelay: `${i * 0.45}s`,
-                      animationDuration: "2.2s",
-                    }}
-                  />
-                  <span
-                    className="relative inline-flex h-2.5 w-2.5 rounded-full"
-                    style={{ backgroundColor: cat.glow }}
-                  />
-                </span>
-
-                {/* 3D Service Icon */}
-                <div
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110"
-                  style={{ background: `${cat.glow}18` }}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={cat.icon}
-                    alt={cat.label}
-                    className="h-6 w-6 object-contain"
-                  />
-                </div>
-
-                <div className="hidden sm:block text-left pr-1">
-                  <p className="text-xs font-semibold text-[var(--text-primary)] leading-tight whitespace-nowrap">
-                    {cat.label}
-                  </p>
-                  <p className="text-[10px] text-[var(--text-subtle)] leading-tight whitespace-nowrap">
-                    Activate
-                  </p>
-                </div>
-              </motion.button>
-            ))}
-          </div>
-        </div>
+        {/* RIGHT COLUMN: Open stage for the 3D Service Icon & 5-Tier Podium */}
+        <div className="hidden lg:block min-h-[420px]" />
       </div>
     </section>
   );
