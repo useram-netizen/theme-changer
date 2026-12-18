@@ -1,69 +1,96 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Magnetic from "./magnetic";
 
-const HeroFintarCanvas = dynamic(() => import("./hero-fintar-canvas"), { ssr: false });
+gsap.registerPlugin(ScrollTrigger);
 
-const CATEGORIES = [
+const SERVICES = [
   {
     label: "GoHighLevel",
     icon: "https://res.cloudinary.com/k73rnh8k/image/upload/v1784647671/kycw5ubzqp7konos4jve.png",
-    glow: "#FEC503",
-    lightText: "#B45309",
+    accent: "#FEC503",
+    lightText: "#92400E",
     desc: "CRM & pipeline automation",
+    rot: -8,
+    depth: 14,
+    offsetY: 26,
+    z: 1,
+    scrub: { x: -220, y: -30, rot: -20 },
   },
   {
     label: "Automations",
     icon: "https://res.cloudinary.com/k73rnh8k/image/upload/v1784645972/snv5cwiwfnryo4jsxvna.png",
-    glow: "#0098FD",
+    accent: "#0098FD",
     lightText: "#0369A1",
     desc: "End-to-end workflow systems",
+    rot: -4,
+    depth: 10,
+    offsetY: 8,
+    z: 3,
+    scrub: { x: -135, y: 40, rot: -12 },
   },
   {
     label: "Integrations",
     icon: "https://res.cloudinary.com/k73rnh8k/image/upload/v1784647154/epv8f94x2un0hlrnlh7t.png",
-    glow: "#00D001",
+    accent: "#00D001",
     lightText: "#15803D",
     desc: "Connect your entire stack",
+    rot: -1,
+    depth: 7,
+    offsetY: -10,
+    z: 5,
+    scrub: { x: -45, y: 95, rot: -4 },
   },
   {
     label: "AI Agents",
     icon: "https://res.cloudinary.com/k73rnh8k/image/upload/v1784647153/lhj6mbdb66kptnayrvne.png",
-    glow: "#FEC503",
-    lightText: "#B45309",
+    accent: "#FEC503",
+    lightText: "#92400E",
     desc: "Intelligent autonomous systems",
+    rot: 2,
+    depth: 8,
+    offsetY: -6,
+    z: 6,
+    scrub: { x: 45, y: 95, rot: 4 },
   },
   {
     label: "Conversational AI",
     icon: "https://res.cloudinary.com/k73rnh8k/image/upload/v1784647153/g96arvfo3x0gokttlvyp.png",
-    glow: "#0098FD",
+    accent: "#0098FD",
     lightText: "#0369A1",
     desc: "AI that talks, sells & supports",
+    rot: 5,
+    depth: 11,
+    offsetY: 12,
+    z: 4,
+    scrub: { x: 135, y: 40, rot: 14 },
   },
   {
     label: "CMS",
     icon: "https://res.cloudinary.com/k73rnh8k/image/upload/v1784665373/hhvio24z2gerdl494a1w.png",
-    glow: "#00D001",
+    accent: "#00D001",
     lightText: "#15803D",
     desc: "CMS website builds & management",
+    rot: 8,
+    depth: 14,
+    offsetY: 28,
+    z: 2,
+    scrub: { x: 220, y: -30, rot: 22 },
   },
 ];
 
 export default function TypingHero() {
-  const [wordIndex, setWordIndex] = useState(0);
-  const [subIndex, setSubIndex] = useState(0);
-  const [deleting, setDeleting] = useState(false);
   const [isLight, setIsLight] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [pulseNonce, setPulseNonce] = useState(0);
 
   const heroRef = useRef<HTMLElement>(null);
-  const iconAnchorRef = useRef<HTMLDivElement>(null);
-  const stairRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const cardsRef = useRef<(HTMLButtonElement | null)[]>([]);
+  const bigWordRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const sync = () => setIsLight(document.documentElement.getAttribute("data-theme") === "light");
@@ -73,280 +100,442 @@ export default function TypingHero() {
     return () => obs.disconnect();
   }, []);
 
-  useEffect(() => {
-    const root = heroRef.current;
-    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        root.querySelectorAll("[data-hero-stagger]"),
-        { y: 20, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.85, stagger: 0.1, ease: "power3.out" },
-      );
-    }, root);
-    return () => ctx.revert();
-  }, []);
-
+  // Auto-cycle active service every 3.2s (fade in/out synced with card highlight)
   useEffect(() => {
     if (paused) return;
-    const currentWord = CATEGORIES[wordIndex].label;
-    if (!deleting && subIndex === currentWord.length) {
-      const t = setTimeout(() => setDeleting(true), 2200);
-      return () => clearTimeout(t);
-    }
-    if (deleting && subIndex === 0) {
-      setDeleting(false);
-      setWordIndex((i) => (i + 1) % CATEGORIES.length);
-      return;
-    }
-    const t = setTimeout(
-      () => setSubIndex((i) => i + (deleting ? -1 : 1)),
-      deleting ? 36 : 72,
-    );
-    return () => clearTimeout(t);
-  }, [subIndex, deleting, wordIndex, paused]);
+    const id = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % SERVICES.length);
+    }, 3200);
+    return () => clearInterval(id);
+  }, [paused]);
 
-  const active = CATEGORIES[wordIndex];
-  const typedText = active.label.slice(0, subIndex);
-  const stairServices = CATEGORIES.map((cat, idx) => ({ cat, idx })).filter(
-    ({ idx }) => idx !== wordIndex,
-  );
+  useEffect(() => {
+    const hero = heroRef.current;
+    if (!hero) return;
 
-  const selectCategory = useCallback((idx: number) => {
-    setWordIndex(idx);
-    setSubIndex(CATEGORIES[idx].label.length);
-    setDeleting(false);
-    setPaused(true);
-    setPulseNonce((n) => n + 1);
-    setTimeout(() => setPaused(false), 6000);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const cards = cardsRef.current.filter((c): c is HTMLButtonElement => Boolean(c));
+
+    let mx = 0;
+    let my = 0;
+    let tx = 0;
+    let ty = 0;
+    let rafId = 0;
+
+    const ctx = gsap.context(() => {
+      if (reduce) {
+        gsap.set(".hero-word-inner", { y: "0%" });
+        gsap.set(".hero-big-letter", { y: 0, opacity: 1 });
+        gsap.set(".hero-subline", { y: 0, opacity: 1 });
+        cards.forEach((card, i) => {
+          gsap.set(card, { y: SERVICES[i].offsetY, rotation: SERVICES[i].rot, opacity: 1, scale: 1 });
+        });
+        return;
+      }
+
+      // Initial off-screen states for smooth, unhurried entrance
+      gsap.set(".hero-word-inner", { y: "105%" });
+      gsap.set(".hero-big-letter", { y: 70, opacity: 0 });
+      gsap.set(".hero-subline", { y: 24, opacity: 0 });
+      cards.forEach((card, i) => {
+        gsap.set(card, {
+          y: -520,
+          rotation: SERVICES[i].rot + 18,
+          opacity: 0,
+          scale: 0.78,
+        });
+      });
+
+      const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
+      intro
+        .to(
+          ".hero-word-inner",
+          {
+            y: "0%",
+            duration: 1.0,
+            stagger: 0.09,
+          },
+          0.15,
+        )
+        .to(
+          ".hero-big-letter",
+          {
+            y: 0,
+            opacity: 1,
+            duration: 1.05,
+            stagger: 0.045,
+            ease: "back.out(1.4)",
+          },
+          0.35,
+        )
+        .to(
+          cards,
+          {
+            y: (i) => SERVICES[i].offsetY,
+            opacity: 1,
+            scale: 1,
+            rotation: (i) => SERVICES[i].rot,
+            duration: 1.55,
+            stagger: { each: 0.14, from: "center" },
+            ease: "power3.out",
+          },
+          0.6,
+        )
+        .to(
+          ".hero-subline",
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.9,
+          },
+          1.45,
+        );
+
+      // Gentle continuous float after drop-in
+      cards.forEach((card, i) => {
+        gsap.to(card, {
+          y: `+=${8 + (i % 3) * 4}`,
+          rotation: SERVICES[i].rot + (i % 2 === 0 ? 1.4 : -1.4),
+          duration: 3.4 + (i % 3) * 0.6,
+          delay: 2.1 + i * 0.12,
+          ease: "sine.inOut",
+          yoyo: true,
+          repeat: -1,
+        });
+      });
+
+      // Scroll-driven fan-out
+      ScrollTrigger.create({
+        trigger: hero,
+        start: "top top",
+        end: "bottom top",
+        scrub: 0.8,
+        onUpdate: (self) => {
+          const p = self.progress;
+          gsap.set(".hero-big-wrap", { scale: 1 + 0.14 * p, opacity: 1 - 0.45 * p });
+          gsap.set(".hero-headline", { y: -55 * p, opacity: 1 - p * 1.4 });
+          gsap.set(".hero-subline", { opacity: 1 - p * 1.8 });
+          cards.forEach((card, i) => {
+            const s = SERVICES[i];
+            gsap.set(card, {
+              x: s.scrub.x * p,
+              y: s.offsetY + s.scrub.y * p,
+              rotation: s.rot + s.scrub.rot * p,
+            });
+          });
+        },
+      });
+    }, hero);
+
+    // Smooth mouse parallax
+    const onMouseMove = (e: MouseEvent) => {
+      const r = hero.getBoundingClientRect();
+      mx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      my = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    };
+    const onMouseLeave = () => {
+      mx = 0;
+      my = 0;
+    };
+    hero.addEventListener("mousemove", onMouseMove);
+    hero.addEventListener("mouseleave", onMouseLeave);
+
+    const tickParallax = () => {
+      tx += (mx - tx) * 0.05;
+      ty += (my - ty) * 0.05;
+      cards.forEach((card, i) => {
+        const d = SERVICES[i].depth;
+        card.style.translate = `${tx * d}px ${ty * d * 0.5}px`;
+      });
+      rafId = requestAnimationFrame(tickParallax);
+    };
+    rafId = requestAnimationFrame(tickParallax);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      hero.removeEventListener("mousemove", onMouseMove);
+      hero.removeEventListener("mouseleave", onMouseLeave);
+      ctx.revert();
+    };
   }, []);
 
-  const handlePodiumIconClick = useCallback(() => {
-    setPulseNonce((n) => n + 1);
-    setWordIndex((prev) => {
-      const next = (prev + 1) % CATEGORIES.length;
-      setSubIndex(CATEGORIES[next].label.length);
-      setDeleting(false);
-      return next;
+  const handleCardHover = (idx: number, e: React.MouseEvent<HTMLButtonElement>) => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const card = cardsRef.current[idx];
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    gsap.to(card, {
+      rotateX: -py * 15,
+      rotateY: px * 15,
+      scale: 1.09,
+      zIndex: 30,
+      duration: 0.4,
+      ease: "power2.out",
+      transformPerspective: 750,
+      overwrite: "auto",
     });
+  };
+
+  const handleCardLeave = (idx: number) => {
+    const card = cardsRef.current[idx];
+    if (!card) return;
+    gsap.to(card, {
+      rotateX: 0,
+      rotateY: 0,
+      scale: 1,
+      zIndex: SERVICES[idx].z,
+      duration: 0.75,
+      ease: "elastic.out(1, 0.6)",
+      overwrite: "auto",
+    });
+  };
+
+  const selectService = (idx: number) => {
+    setActiveIndex(idx);
     setPaused(true);
     setTimeout(() => setPaused(false), 6000);
-  }, []);
+  };
+
+  const handleBigWordEnter = () => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    gsap.to(".hero-big-letter", {
+      y: -8,
+      duration: 0.45,
+      stagger: 0.03,
+      ease: "back.out(1.6)",
+    });
+  };
+
+  const handleBigWordLeave = () => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    gsap.to(".hero-big-letter", {
+      y: 0,
+      duration: 0.55,
+      stagger: 0.03,
+      ease: "elastic.out(1, 0.6)",
+    });
+  };
+
+  const active = SERVICES[activeIndex];
 
   return (
     <section
       ref={heroRef}
       id="typing-hero"
-      className="relative flex flex-col justify-center w-full overflow-hidden bg-[var(--page-bg)] min-h-[100dvh] pt-28 pb-72 lg:py-24"
+      className="relative flex flex-col items-center justify-center w-full overflow-hidden min-h-[100dvh] px-4 sm:px-8 pt-28 pb-16"
       style={{
         fontFamily: "var(--font-outfit)",
-        paddingLeft: "clamp(20px, 4vw, 56px)",
-        paddingRight: "clamp(20px, 4vw, 56px)",
+        background: isLight
+          ? "radial-gradient(120% 70% at 50% 0%, #FFFDF8 0%, #FFF8E9 58%, #F2E7CF 100%)"
+          : "radial-gradient(120% 70% at 50% 0%, #0E1018 0%, #05060B 60%, #000000 100%)",
       }}
     >
-      {/* Minimal 5-Tier Podium & Studio Glow (stairs dynamically colored by active service) */}
-      <HeroFintarCanvas
-        isLight={isLight}
-        accentHex={active.glow}
-        pulseNonce={pulseNonce}
-        iconAnchorRef={iconAnchorRef}
-        stairRefs={stairRefs}
+      {/* Subtle tactile film grain */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-50"
+        style={{
+          opacity: isLight ? 0.045 : 0.035,
+          mixBlendMode: isLight ? "multiply" : "screen",
+          backgroundImage:
+            "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0.6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")",
+        }}
       />
 
-      {/* Active 3D Service Icon + Tagline Floating Above the Podium */}
+      {/* Top Headline (masked word reveal) */}
+      <h1
+        className="hero-headline relative z-20 text-center font-bold tracking-[-0.035em] leading-[1.02] text-[var(--text-primary)]"
+        style={{ fontSize: "clamp(2.35rem, 5.6vw, 5.2rem)" }}
+      >
+        <span className="inline-block overflow-hidden align-top">
+          <span className="hero-word-inner inline-block">The Force</span>
+        </span>{" "}
+        <span className="inline-block overflow-hidden align-top">
+          <span className="hero-word-inner inline-block">Behind</span>
+        </span>{" "}
+        <span className="inline-block overflow-hidden align-top">
+          <span className="hero-word-inner inline-block">Your</span>
+        </span>
+      </h1>
+
+      {/* Giant Italic Fade-In / Fade-Out Active Service Word */}
       <div
-        ref={iconAnchorRef}
-        className="pointer-events-auto absolute left-0 top-0 z-20 flex flex-col items-center cursor-pointer select-none"
-        style={{ willChange: "transform" }}
-        onClick={handlePodiumIconClick}
+        ref={bigWordRef}
+        onMouseEnter={handleBigWordEnter}
+        onMouseLeave={handleBigWordLeave}
+        className="hero-big-wrap relative z-10 w-full flex justify-center items-center -mt-1 sm:-mt-4 select-none min-h-[1.05em]"
+        style={{
+          fontSize:
+            active.label.length > 12
+              ? "clamp(42px, 9.6vw, 150px)"
+              : "clamp(58px, 13.5vw, 200px)",
+        }}
       >
         <AnimatePresence mode="wait">
           <motion.div
             key={active.label}
-            initial={{ opacity: 0, y: 16, scale: 0.86 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -12, scale: 0.9 }}
-            transition={{ duration: 0.35, ease: "easeOut" }}
-            className="flex flex-col items-center"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -16 }}
+            transition={{ duration: 0.5, ease: "easeInOut" }}
+            className="font-extrabold italic tracking-[-0.045em] leading-[0.9] whitespace-nowrap text-center"
+            style={{
+              color: isLight ? "rgba(20, 20, 22, 0.11)" : "rgba(255, 255, 255, 0.09)",
+            }}
           >
-            <motion.div
-              animate={{ y: [0, -8, 0] }}
-              transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
-              className="relative flex items-center justify-center"
-            >
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 rounded-full blur-2xl opacity-45"
-                style={{ background: active.glow }}
-              />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={active.icon}
-                alt={active.label}
-                className="relative h-24 w-24 sm:h-32 sm:w-32 lg:h-36 lg:w-36 object-contain drop-shadow-[0_22px_28px_rgba(0,0,0,0.22)]"
-              />
-            </motion.div>
-
-            <div
-              className="mt-2 flex flex-col items-center rounded-2xl px-4 py-2 text-center backdrop-blur-md"
-              style={{
-                background: isLight ? "rgba(255, 253, 249, 0.86)" : "rgba(15, 18, 28, 0.82)",
-                border: `1px solid ${active.glow}66`,
-                boxShadow: `0 12px 28px -12px ${active.glow}80`,
-              }}
-            >
-              <div
-                className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold"
-                style={{ color: isLight ? active.lightText : active.glow }}
+            {active.label.split("").map((ch, i) => (
+              <span
+                key={`${ch}-${i}`}
+                className="hero-big-letter inline-block origin-bottom"
               >
-                <span
-                  className="h-1.5 w-1.5 rounded-full animate-pulse"
-                  style={{ backgroundColor: active.glow }}
-                />
-                {active.label}
-              </div>
-              <p className="mt-0.5 text-[11px] text-[var(--text-muted)] whitespace-nowrap">
-                {active.desc}
-              </p>
-            </div>
+                {ch === " " ? "\u00A0" : ch}
+              </span>
+            ))}
           </motion.div>
         </AnimatePresence>
       </div>
 
-      {/* 5 Other Services Seated Equally Along the 3D Stairs */}
-      {stairServices.map(({ cat, idx }, slotIdx) => (
-        <button
-          key={cat.label}
-          ref={(el) => {
-            stairRefs.current[slotIdx] = el;
-          }}
-          type="button"
-          onClick={() => selectCategory(idx)}
-          className="group pointer-events-auto absolute left-0 top-0 z-10 flex items-center gap-2 rounded-2xl px-2.5 py-2 sm:px-3 sm:py-2 text-left cursor-pointer transition-shadow duration-200 hover:z-30 hover:scale-105 active:scale-95"
-          style={{
-            willChange: "transform",
-            background: isLight
-              ? "rgba(255, 253, 249, 0.84)"
-              : "rgba(15, 18, 28, 0.78)",
-            border: "1px solid var(--border-glass-strong)",
-            boxShadow: `0 10px 24px -12px rgba(0,0,0,0.28), 0 0 0 1px ${cat.glow}22`,
-            backdropFilter: "blur(12px)",
-          }}
-        >
-          <div
-            className="relative flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110"
-            style={{ background: `${cat.glow}1F` }}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={cat.icon}
-              alt={cat.label}
-              className="h-5 w-5 sm:h-6 sm:w-6 object-contain"
-            />
-          </div>
-          <div className="min-w-0 pr-0.5">
-            <p className="text-[11px] sm:text-xs font-semibold text-[var(--text-primary)] whitespace-nowrap leading-tight">
-              {cat.label}
-            </p>
-            <p className="hidden md:block text-[10px] text-[var(--text-subtle)] whitespace-nowrap leading-tight mt-0.5">
-              {cat.desc}
-            </p>
-          </div>
-        </button>
-      ))}
-
-      <div className="relative z-10 mx-auto w-full max-w-7xl grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] items-center gap-10 pointer-events-none">
-        {/* LEFT COLUMN: Editorial Headline, CTAs & 3D Service Icon Dock */}
-        <div className="max-w-xl pointer-events-auto">
-          <div
-            data-hero-stagger
-            className="mb-5 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium"
-            style={{
-              background: isLight ? "rgba(255, 253, 249, 0.72)" : "rgba(18, 20, 30, 0.65)",
-              border: "1px solid var(--border-glass-strong)",
-              color: "var(--text-primary)",
-              backdropFilter: "blur(12px)",
-            }}
-          >
-            <span className="h-2 w-2 rounded-full bg-[#00D001] animate-pulse" />
-            AI-Powered Agency
-          </div>
-
-          <h1
-            data-hero-stagger
-            className="font-semibold leading-[1.02] tracking-[-0.03em] text-[var(--text-primary)]"
-            style={{ fontSize: "clamp(2.4rem, 4.7vw, 4.25rem)" }}
-          >
-            The Force Behind
-            <br />
-            <span className="inline-flex items-center gap-3 flex-wrap mt-2 min-h-[1.25em]">
-              <span>Your</span>
-              <span
-                className="inline-flex items-center rounded-2xl min-h-[1.18em] min-w-[2ch]"
+      {/* Fanned 3D Service Cards Row */}
+      <div className="relative z-20 -mt-4 sm:-mt-10 lg:-mt-14 flex items-center justify-center w-full max-w-6xl py-8">
+        <div className="flex items-center justify-center flex-wrap sm:flex-nowrap gap-3 sm:gap-0">
+          {SERVICES.map((svc, idx) => {
+            const isSelected = idx === activeIndex;
+            return (
+              <button
+                key={svc.label}
+                ref={(el) => {
+                  cardsRef.current[idx] = el;
+                }}
+                type="button"
+                onClick={() => selectService(idx)}
+                onMouseMove={(e) => handleCardHover(idx, e)}
+                onMouseLeave={() => handleCardLeave(idx)}
+                className="group relative flex flex-col justify-between items-center text-center rounded-[20px] p-4 sm:p-5 cursor-pointer select-none sm:-mx-2.5 lg:-mx-3 transition-shadow duration-300"
                 style={{
-                  background: isLight ? `${active.glow}1F` : "var(--hero-pill-bg)",
-                  border: `1px solid ${isLight ? `${active.glow}66` : "var(--border-glass-strong)"}`,
+                  zIndex: isSelected ? 25 : svc.z,
+                  width: "clamp(138px, 14.5vw, 196px)",
+                  height: "clamp(192px, 20vw, 268px)",
+                  background: isLight
+                    ? `linear-gradient(175deg, #FFFDF9 0%, ${svc.accent}1A 55%, ${svc.accent}36 100%)`
+                    : `linear-gradient(175deg, rgba(28,31,42,0.95) 0%, rgba(16,18,26,0.96) 55%, ${svc.accent}2E 100%)`,
+                  border: isSelected
+                    ? `2px solid ${svc.accent}`
+                    : isLight
+                      ? "1px solid rgba(20, 20, 22, 0.09)"
+                      : "1px solid rgba(255, 255, 255, 0.12)",
+                  boxShadow: isSelected
+                    ? isLight
+                      ? `0 28px 50px -16px ${svc.accent}66, 0 0 0 4px ${svc.accent}24, inset 0 1.5px 0 rgba(255,255,255,0.9)`
+                      : `0 28px 52px -14px ${svc.accent}77, 0 0 0 4px ${svc.accent}2E, inset 0 1px 0 rgba(255,255,255,0.2)`
+                    : isLight
+                      ? `0 26px 46px -18px rgba(40, 30, 10, 0.22), 0 10px 22px -8px ${svc.accent}33, inset 0 1.5px 0 rgba(255,255,255,0.8)`
+                      : `0 28px 50px -16px rgba(0, 0, 0, 0.75), 0 12px 26px -10px ${svc.accent}44, inset 0 1px 0 rgba(255,255,255,0.14)`,
                   backdropFilter: "blur(12px)",
-                  padding: "0.03em 0.36em",
-                  whiteSpace: "nowrap",
-                  color: isLight ? active.lightText : active.glow,
                 }}
               >
-                {typedText}
-                <span
-                  className="ml-0.5 inline-block w-[2px] h-[0.82em] align-middle animate-pulse"
-                  style={{ background: isLight ? active.lightText : active.glow }}
-                />
+                {/* Top pill indicator */}
+                <div className="w-full flex items-center justify-between">
+                  <span
+                    className="text-[10px] font-semibold tracking-wider uppercase"
+                    style={{ color: isLight ? svc.lightText : svc.accent }}
+                  >
+                    0{idx + 1}
+                  </span>
+                  <span
+                    className="h-2 w-2 rounded-full transition-transform duration-300 group-hover:scale-125"
+                    style={{
+                      backgroundColor: svc.accent,
+                      boxShadow: `0 0 8px ${svc.accent}`,
+                    }}
+                  />
+                </div>
+
+                {/* 3D Service Icon */}
+                <div className="relative my-auto flex items-center justify-center">
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-full blur-xl opacity-35 group-hover:opacity-60 transition-opacity"
+                    style={{ background: svc.accent }}
+                  />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={svc.icon}
+                    alt={svc.label}
+                    className="relative h-16 w-16 sm:h-20 sm:w-20 lg:h-24 lg:w-24 object-contain transition-transform duration-300 group-hover:scale-110"
+                  />
+                </div>
+
+                {/* Service Title & Tagline */}
+                <div className="w-full">
+                  <p className="text-xs sm:text-sm font-bold text-[var(--text-primary)] leading-tight">
+                    {svc.label}
+                  </p>
+                  <p className="mt-1 text-[10px] sm:text-[11px] text-[var(--text-muted)] leading-snug line-clamp-2">
+                    {svc.desc}
+                  </p>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Subline & Magnetic CTAs */}
+      <div className="hero-subline relative z-20 mt-6 sm:mt-8 flex flex-col items-center text-center">
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <Magnetic>
+            <a
+              href="#work"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
+              }}
+              className="group inline-flex items-center gap-3 rounded-full pl-6 pr-2.5 py-2.5 text-sm font-semibold text-black transition-transform duration-300 hover:-translate-y-0.5"
+              style={{
+                background: "#FEC503",
+                boxShadow: isLight
+                  ? "0 14px 26px -10px rgba(254,197,3,0.55)"
+                  : "0 0 26px rgba(254,197,3,0.38)",
+              }}
+            >
+              <span>See Recent Projects</span>
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-black text-white transition-transform duration-300 group-hover:rotate-45">
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                >
+                  <line x1="7" y1="17" x2="17" y2="7" />
+                  <polyline points="7 7 17 7 17 17" />
+                </svg>
               </span>
-            </span>
-          </h1>
+            </a>
+          </Magnetic>
 
-          <p
-            data-hero-stagger
-            className="mt-5 mb-7 text-base leading-relaxed text-[var(--text-muted)] max-w-[42ch]"
-          >
-            We build the automation, AI agents, and CRM systems that scale your
-            business — done for you, running 24/7.
-          </p>
-
-          <div data-hero-stagger className="flex flex-wrap gap-3">
-            <Magnetic>
-              <a
-                href="#work"
-                onClick={(e) => {
-                  e.preventDefault();
-                  setPulseNonce((n) => n + 1);
-                  document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
-                }}
-                className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-black transition-transform duration-200 hover:scale-105 active:scale-95"
-                style={{
-                  background: "#FEC503",
-                  boxShadow: isLight
-                    ? "0 10px 26px -8px rgba(254,197,3,0.45)"
-                    : "0 0 24px rgba(254,197,3,0.35)",
-                }}
-              >
-                See Recent Projects
-              </a>
-            </Magnetic>
-            <Magnetic>
-              <a
-                href="#contact"
-                onClick={() => setPulseNonce((n) => n + 1)}
-                className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-[var(--text-primary)] transition-transform duration-200 hover:scale-105"
-                style={{
-                  background: isLight ? "rgba(255, 253, 249, 0.72)" : "var(--surface-glass-strong)",
-                  border: "1px solid var(--border-glass-strong)",
-                  backdropFilter: "blur(12px)",
-                }}
-              >
-                Let&apos;s Connect
-              </a>
-            </Magnetic>
-          </div>
+          <Magnetic>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-[var(--text-primary)] transition-transform duration-300 hover:-translate-y-0.5"
+              style={{
+                background: "var(--surface-glass-strong)",
+                border: "1px solid var(--border-glass-strong)",
+                backdropFilter: "blur(12px)",
+              }}
+            >
+              Let&apos;s Connect
+            </a>
+          </Magnetic>
         </div>
 
-        {/* RIGHT COLUMN: Open stage for the 3D Service Icon & 5-Tier Podium */}
-        <div className="hidden lg:block min-h-[420px]" />
+        <p className="mt-5 text-xs tracking-[0.08em] uppercase text-[var(--text-subtle)]">
+          {active.label} · {active.desc} — 60+ shipped workflows
+        </p>
       </div>
     </section>
   );

@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 export interface ProjectStat {
   icon: "users" | "eye" | "trending";
@@ -60,6 +61,37 @@ export default function ProjectCard({
   const [mediaHovered, setMediaHovered] = useState(false);
   const [cardHovered, setCardHovered] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
+  const mediaRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const media = mediaRef.current;
+    if (!media) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    gsap.registerPlugin(ScrollTrigger);
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        media,
+        {
+          clipPath: "inset(14% 0% 0% 0% round 14px)",
+          scale: 1.1,
+        },
+        {
+          clipPath: "inset(0% 0% 0% 0% round 14px)",
+          scale: 1,
+          duration: 0.95,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: media,
+            start: "top 88%",
+            once: true,
+          },
+        },
+      );
+    }, media);
+
+    return () => ctx.revert();
+  }, []);
 
   function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
     const el = cardRef.current;
@@ -126,6 +158,7 @@ export default function ProjectCard({
       <div className={horizontal ? "md:flex md:items-stretch md:gap-6" : ""}>
         {/* Media */}
         <div
+          ref={mediaRef}
           className={
             horizontal
               ? "relative mx-[22px] mt-4 rounded-[14px] overflow-hidden md:mt-[18px] md:mb-[18px] md:w-[42%] md:flex-shrink-0"
@@ -135,12 +168,12 @@ export default function ProjectCard({
           onMouseEnter={() => setMediaHovered(true)}
           onMouseLeave={() => setMediaHovered(false)}
         >
-          {/* photo lifts on media hover */}
+          {/* photo zooms subtly on media hover while filling the box */}
           <div
             className="absolute inset-0 transition-transform duration-300 ease-out will-change-transform"
-            style={{ transform: mediaHovered ? "translateY(-8px)" : "translateY(0)" }}
+            style={{ transform: mediaHovered ? "scale(1.04)" : "scale(1)" }}
           >
-            <img src={image} alt={title} className="w-full h-full object-contain object-center block" />
+            <img src={image} alt={title} className="w-full h-full object-cover object-center block" />
           </div>
         </div>
 

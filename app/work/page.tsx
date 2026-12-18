@@ -21,11 +21,14 @@ export default async function WorkPage() {
   );
 
   return (
-    <main className="min-h-screen bg-[var(--page-bg)] studio-canvas px-8 pb-24 pt-36">
+    <main
+      className="min-h-screen bg-[var(--page-bg)] studio-canvas px-8 pb-24 pt-36"
+      style={{ fontFamily: "var(--font-outfit)" }}
+    >
       <div className="mx-auto max-w-7xl">
         <Link
           href="/"
-          className="mb-12 inline-flex items-center gap-2 text-sm text-[var(--text-subtle)] transition-colors hover:text-[var(--text-primary)]"
+          className="mb-10 inline-flex items-center gap-2 text-sm text-[var(--text-subtle)] transition-colors hover:text-[var(--text-primary)]"
         >
           <svg viewBox="0 0 24 24" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 stroke-current">
             <line x1="19" y1="12" x2="5" y2="12" />
@@ -34,8 +37,17 @@ export default async function WorkPage() {
           Back home
         </Link>
 
-        <div className="mb-16">
-          <h1 className="text-6xl font-black leading-none tracking-tight text-[var(--text-primary)] lg:text-7xl">
+        <div className="mb-14">
+          <p
+            className="mb-2 text-xs font-semibold uppercase tracking-[0.18em]"
+            style={{ color: "var(--accent-blue-text)" }}
+          >
+            Portfolio Archive
+          </p>
+          <h1
+            className="font-bold leading-[1.02] tracking-[-0.035em] text-[var(--text-primary)]"
+            style={{ fontSize: "clamp(2.75rem, 5.5vw, 4.75rem)" }}
+          >
             Our{" "}
             <span
               className="inline-block"
@@ -44,6 +56,9 @@ export default async function WorkPage() {
               Work
             </span>
           </h1>
+          <p className="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-[var(--text-muted)]">
+            Explore our live client systems, automations, and builds organized by category.
+          </p>
         </div>
 
         <CategoryGrid categories={categories ?? []} />

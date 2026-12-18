@@ -91,7 +91,10 @@ export default function TechStack() {
   const INNER_BEGIN = "1s";
 
   return (
-    <section className="relative bg-[var(--page-bg)] studio-canvas px-4 py-20 sm:px-8" style={{ borderTop: "1px solid var(--section-divider)" }}>
+    <section
+      className="relative bg-[var(--page-bg)] studio-canvas px-4 py-20 sm:px-8"
+      style={{ borderTop: "1px solid var(--section-divider)", fontFamily: "var(--font-outfit)" }}
+    >
       <div className="mx-auto max-w-[1780px] text-center">
         <motion.h2
           {...(reduce
@@ -102,7 +105,8 @@ export default function TechStack() {
                 viewport: { once: true },
                 transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
               })}
-          className="mb-4 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-5xl"
+          className="mb-4 font-bold tracking-[-0.035em] leading-[1.04] text-[var(--text-primary)]"
+          style={{ fontSize: "clamp(2rem, 3.8vw, 3.25rem)" }}
         >
           Deep Expertise.
           <br />
@@ -147,12 +151,14 @@ export default function TechStack() {
           >
             <defs>
               <linearGradient id="ts-gradL" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#188bf6" />
-                <stop offset="100%" stopColor="#37ca37" />
+                <stop offset="0%" stopColor="#0098FD" />
+                <stop offset="50%" stopColor="#FEC503" />
+                <stop offset="100%" stopColor="#00D001" />
               </linearGradient>
               <linearGradient id="ts-gradR" x1="100%" y1="0%" x2="0%" y2="0%">
-                <stop offset="0%" stopColor="#188bf6" />
-                <stop offset="100%" stopColor="#37ca37" />
+                <stop offset="0%" stopColor="#0098FD" />
+                <stop offset="50%" stopColor="#FEC503" />
+                <stop offset="100%" stopColor="#00D001" />
               </linearGradient>
               <filter
                 id="ts-dotGlow"
@@ -191,7 +197,7 @@ export default function TechStack() {
               y1="340"
               x2="690"
               y2="340"
-              stroke="#188bf6"
+              stroke="#0098FD"
               strokeWidth="1.5"
               strokeLinecap="round"
               opacity="0.45"
@@ -201,7 +207,7 @@ export default function TechStack() {
               y1="560"
               x2="690"
               y2="560"
-              stroke="#37ca37"
+              stroke="#00D001"
               strokeWidth="1.5"
               strokeLinecap="round"
               opacity="0.45"
@@ -231,7 +237,7 @@ export default function TechStack() {
               y1="340"
               x2="1090"
               y2="340"
-              stroke="#188bf6"
+              stroke="#0098FD"
               strokeWidth="1.5"
               strokeLinecap="round"
               opacity="0.45"
@@ -241,7 +247,7 @@ export default function TechStack() {
               y1="560"
               x2="1090"
               y2="560"
-              stroke="#37ca37"
+              stroke="#00D001"
               strokeWidth="1.5"
               strokeLinecap="round"
               opacity="0.45"
@@ -253,7 +259,7 @@ export default function TechStack() {
             {!reduce && (
               <>
                 {/* LEFT row-1 — OUTER group */}
-                <circle r="5" fill="#188bf6" filter="url(#ts-dotGlow)">
+                <circle r="5" fill="#0098FD" filter="url(#ts-dotGlow)">
                   <animateMotion
                     dur={OUTER_DUR}
                     begin={OUTER_BEGIN}
@@ -271,7 +277,7 @@ export default function TechStack() {
                 </circle>
 
                 {/* LEFT row-4 — OUTER group */}
-                <circle r="5" fill="#37ca37" filter="url(#ts-dotGlow)">
+                <circle r="5" fill="#FEC503" filter="url(#ts-dotGlow)">
                   <animateMotion
                     dur={OUTER_DUR}
                     begin={OUTER_BEGIN}
@@ -289,7 +295,7 @@ export default function TechStack() {
                 </circle>
 
                 {/* RIGHT row-1 — OUTER group */}
-                <circle r="5" fill="#188bf6" filter="url(#ts-dotGlow)">
+                <circle r="5" fill="#0098FD" filter="url(#ts-dotGlow)">
                   <animateMotion
                     dur={OUTER_DUR}
                     begin={OUTER_BEGIN}
@@ -307,7 +313,7 @@ export default function TechStack() {
                 </circle>
 
                 {/* RIGHT row-4 — OUTER group */}
-                <circle r="5" fill="#37ca37" filter="url(#ts-dotGlow)">
+                <circle r="5" fill="#FEC503" filter="url(#ts-dotGlow)">
                   <animateMotion
                     dur={OUTER_DUR}
                     begin={OUTER_BEGIN}
@@ -325,7 +331,7 @@ export default function TechStack() {
                 </circle>
 
                 {/* LEFT row-2 — INNER group */}
-                <circle r="5" fill="#188bf6" filter="url(#ts-dotGlow)">
+                <circle r="5" fill="#0098FD" filter="url(#ts-dotGlow)">
                   <animateMotion
                     dur={INNER_DUR}
                     begin={INNER_BEGIN}
@@ -343,7 +349,7 @@ export default function TechStack() {
                 </circle>
 
                 {/* LEFT row-3 — INNER group */}
-                <circle r="5" fill="#37ca37" filter="url(#ts-dotGlow)">
+                <circle r="5" fill="#FEC503" filter="url(#ts-dotGlow)">
                   <animateMotion
                     dur={INNER_DUR}
                     begin={INNER_BEGIN}
@@ -361,7 +367,7 @@ export default function TechStack() {
                 </circle>
 
                 {/* RIGHT row-2 — INNER group */}
-                <circle r="5" fill="#188bf6" filter="url(#ts-dotGlow)">
+                <circle r="5" fill="#0098FD" filter="url(#ts-dotGlow)">
                   <animateMotion
                     dur={INNER_DUR}
                     begin={INNER_BEGIN}
@@ -379,7 +385,7 @@ export default function TechStack() {
                 </circle>
 
                 {/* RIGHT row-3 — INNER group */}
-                <circle r="5" fill="#37ca37" filter="url(#ts-dotGlow)">
+                <circle r="5" fill="#FEC503" filter="url(#ts-dotGlow)">
                   <animateMotion
                     dur={INNER_DUR}
                     begin={INNER_BEGIN}
@@ -404,7 +410,7 @@ export default function TechStack() {
             <div
               key={`left-${i}`}
               data-tech-tile
-              className="absolute flex items-center justify-center rounded-[18%] border border-[var(--tech-icon-border)] bg-white transition-all duration-300 hover:scale-110 hover:border-[#37ca37] hover:shadow-[0_0_24px_rgba(55,202,55,0.3)]"
+              className="absolute flex items-center justify-center rounded-[18%] border border-[var(--tech-icon-border)] bg-white transition-all duration-300 hover:scale-110 hover:border-[#FEC503] hover:shadow-[0_0_24px_rgba(254,197,3,0.35)]"
               style={{
                 width: "6.3%",
                 aspectRatio: "1/1",
@@ -433,7 +439,7 @@ export default function TechStack() {
                   width: 8,
                   height: 8,
                   borderRadius: "50%",
-                  background: i < 2 ? "#188bf6" : "#37ca37",
+                  background: i < 2 ? "#0098FD" : "#00D001",
                   opacity: i === 0 || i === 3 ? 1 : 0.5,
                 }}
               />
@@ -445,7 +451,7 @@ export default function TechStack() {
             <div
               key={`right-${i}`}
               data-tech-tile
-              className="absolute flex items-center justify-center rounded-[18%] border border-[var(--tech-icon-border)] bg-white transition-all duration-300 hover:scale-110 hover:border-[#188bf6] hover:shadow-[0_0_24px_rgba(24,139,246,0.3)]"
+              className="absolute flex items-center justify-center rounded-[18%] border border-[var(--tech-icon-border)] bg-white transition-all duration-300 hover:scale-110 hover:border-[#0098FD] hover:shadow-[0_0_24px_rgba(0,152,253,0.35)]"
               style={{
                 width: "6.3%",
                 aspectRatio: "1/1",
@@ -474,7 +480,7 @@ export default function TechStack() {
                   width: 8,
                   height: 8,
                   borderRadius: "50%",
-                  background: i < 2 ? "#188bf6" : "#37ca37",
+                  background: i < 2 ? "#0098FD" : "#00D001",
                   opacity: i === 0 || i === 3 ? 1 : 0.5,
                 }}
               />
@@ -506,7 +512,7 @@ export default function TechStack() {
                   width: "80%",
                   height: "80%",
                   background:
-                    "linear-gradient(135deg, #37ca37 0%, #188bf6 100%)",
+                    "linear-gradient(135deg, #FEC503 0%, #0098FD 50%, #00D001 100%)",
                   border: "1px solid var(--tech-icon-border)",
                   boxShadow:
                     "0 8px 30px rgba(55,202,55,0.22), 0 8px 30px rgba(24,139,246,0.18)",
