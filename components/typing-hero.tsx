@@ -238,39 +238,65 @@ export default function TypingHero() {
             </Magnetic>
           </div>
 
-          {/* Artery-style Bottom Ruler & Active Index */}
+          {/* Artery-style Precision Micro-Tick Ruler & Active Index */}
           <div data-hero-stagger className="mt-10 max-w-sm">
-            <div className="flex items-center justify-between text-xs mb-2">
+            <div className="flex items-center justify-between text-xs mb-2.5">
               <span
-                className="inline-flex items-center gap-2 rounded-lg px-2.5 py-1 font-medium"
+                className="inline-flex items-center gap-2 rounded-lg px-2.5 py-1 font-medium backdrop-blur-md"
                 style={{
                   background: isLight ? `${active.glow}18` : "rgba(255,255,255,0.08)",
                   border: `1px solid ${active.glow}55`,
                   color: isLight ? active.lightText : active.glow,
                 }}
               >
-                0{wordIndex + 1} · {active.label}
+                0{wordIndex + 1} / 0{CATEGORIES.length} · {active.label}
               </span>
-              <span className="text-[var(--text-subtle)]">Click any icon to inspect</span>
+              <span className="text-[var(--text-subtle)]">Click any node to inspect</span>
             </div>
-            <div className="flex items-center gap-1.5">
-              {CATEGORIES.map((cat, idx) => (
-                <button
-                  key={cat.label}
-                  type="button"
-                  aria-label={`Select ${cat.label}`}
-                  onClick={() => selectCategory(idx)}
-                  className="h-1.5 flex-1 rounded-full transition-all duration-300 cursor-pointer"
-                  style={{
-                    background:
-                      idx === wordIndex
-                        ? cat.glow
-                        : isLight
-                          ? "rgba(20, 20, 22, 0.14)"
-                          : "rgba(255, 255, 255, 0.16)",
-                  }}
-                />
-              ))}
+            <div className="relative pt-2">
+              {/* Fine Artery-style tick ruler */}
+              <div
+                aria-hidden="true"
+                className="h-3 w-full pointer-events-none"
+                style={{
+                  WebkitMaskImage: "linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent)",
+                  maskImage: "linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent)",
+                  background: isLight
+                    ? "repeating-linear-gradient(90deg, rgba(20,20,22,0.22) 0 1px, transparent 1px 7px) bottom/100% 52% no-repeat, repeating-linear-gradient(90deg, rgba(20,20,22,0.38) 0 1px, transparent 1px 35px) bottom/100% 100% no-repeat"
+                    : "repeating-linear-gradient(90deg, rgba(255,235,210,0.28) 0 1px, transparent 1px 7px) bottom/100% 52% no-repeat, repeating-linear-gradient(90deg, rgba(255,235,210,0.45) 0 1px, transparent 1px 35px) bottom/100% 100% no-repeat",
+                }}
+              />
+              {/* Glowing active needle */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 h-5 w-[2px] rounded-full transition-all duration-500 ease-out"
+                style={{
+                  left: `${((wordIndex + 0.5) / CATEGORIES.length) * 100}%`,
+                  transform: "translateX(-50%)",
+                  background: active.glow,
+                  boxShadow: `0 0 10px ${active.glow}`,
+                }}
+              />
+              {/* Clickable segments */}
+              <div className="mt-2 flex items-center gap-1.5">
+                {CATEGORIES.map((cat, idx) => (
+                  <button
+                    key={cat.label}
+                    type="button"
+                    aria-label={`Select ${cat.label}`}
+                    onClick={() => selectCategory(idx)}
+                    className="h-1.5 flex-1 rounded-full transition-all duration-300 cursor-pointer"
+                    style={{
+                      background:
+                        idx === wordIndex
+                          ? cat.glow
+                          : isLight
+                            ? "rgba(20, 20, 22, 0.14)"
+                            : "rgba(255, 255, 255, 0.16)",
+                    }}
+                  />
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -285,10 +311,40 @@ export default function TypingHero() {
             ref={ringTargetRef}
             className="relative flex items-center justify-center rounded-full shrink-0"
             style={{
-              width: "clamp(240px, 26vw, 320px)",
-              height: "clamp(240px, 26vw, 320px)",
+              width: "clamp(248px, 26.5vw, 330px)",
+              height: "clamp(248px, 26.5vw, 330px)",
             }}
           >
+            {/* Precision Rotating HUD Dial Ring */}
+            <motion.svg
+              aria-hidden="true"
+              viewBox="0 0 200 200"
+              className="pointer-events-none absolute inset-3 h-[calc(100%-24px)] w-[calc(100%-24px)]"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 36, repeat: Infinity, ease: "linear" }}
+            >
+              <circle
+                cx="100"
+                cy="100"
+                r="96"
+                fill="none"
+                stroke={isLight ? "rgba(20,20,22,0.12)" : "rgba(255,255,255,0.14)"}
+                strokeWidth="1"
+                strokeDasharray="3 6"
+              />
+              <circle
+                cx="100"
+                cy="100"
+                r="88"
+                fill="none"
+                stroke={active.glow}
+                strokeOpacity={isLight ? 0.35 : 0.4}
+                strokeWidth="1"
+                strokeDasharray="24 114"
+                strokeLinecap="round"
+              />
+            </motion.svg>
+
             <AnimatePresence mode="wait">
               <motion.div
                 key={active.label}
@@ -320,7 +376,7 @@ export default function TypingHero() {
                   className="text-[10px] font-semibold uppercase tracking-[0.2em] mb-1"
                   style={{ color: isLight ? active.lightText : active.glow }}
                 >
-                  Core Capability
+                  0{wordIndex + 1} · Core System
                 </span>
                 <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--text-primary)] leading-tight">
                   {active.label}
@@ -333,7 +389,21 @@ export default function TypingHero() {
           </div>
 
           {/* Right-Side Blinking Service Icons along the Helix */}
-          <div className="flex sm:flex-col items-center sm:items-end justify-center gap-3 sm:gap-3.5">
+          <div className="relative flex sm:flex-col items-center sm:items-end justify-center gap-3 sm:gap-3.5">
+            {/* Subtle curved orbital guide behind the right-side nodes on desktop */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 80 340"
+              className="pointer-events-none hidden sm:block absolute -left-8 top-2 h-[calc(100%-16px)] w-20 opacity-45"
+              fill="none"
+            >
+              <path
+                d="M70 10 C 12 85, 12 255, 70 330"
+                stroke={isLight ? "rgba(20,20,22,0.18)" : "rgba(255,255,255,0.2)"}
+                strokeWidth="1"
+                strokeDasharray="3 5"
+              />
+            </svg>
             {otherServices.map(({ cat, idx }, i) => (
               <motion.button
                 key={cat.label}
